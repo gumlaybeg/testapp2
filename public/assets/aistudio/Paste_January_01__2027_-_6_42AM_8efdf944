@@ -1,0 +1,879 @@
+2026-12-31T22:36:04.8181537Z Current runner version: '2.338.2'
+2026-12-31T22:36:04.8200715Z ##[group]Runner Image Provisioner
+2026-12-31T22:36:04.8201380Z Hosted Compute Agent
+2026-12-31T22:36:04.8201827Z Version: 20261207.648
+2026-12-31T22:36:04.8202284Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-31T22:36:04.8202806Z Build Date: 2026-12-07T12:11:09Z
+2026-12-31T22:36:04.8203387Z Worker ID: {408a9b08-7120-4a5c-9ef1-575ca6c13bd6}
+2026-12-31T22:36:04.8203892Z Region: us-west-2
+2026-12-31T22:36:04.8204266Z Cloud: AWS
+2026-12-31T22:36:04.8204674Z ##[endgroup]
+2026-12-31T22:36:04.8205682Z ##[group]Operating System
+2026-12-31T22:36:04.8206304Z Ubuntu
+2026-12-31T22:36:04.8206716Z 26.04.1
+2026-12-31T22:36:04.8207073Z LTS
+2026-12-31T22:36:04.8207750Z ##[endgroup]
+2026-12-31T22:36:04.8208179Z ##[group]Runner Image
+2026-12-31T22:36:04.8208609Z Image: ubuntu-26.04
+2026-12-31T22:36:04.8209018Z Version: 20261214.36.1
+2026-12-31T22:36:04.8209941Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-31T22:36:04.8211055Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-31T22:36:04.8211735Z ##[endgroup]
+2026-12-31T22:36:04.8212537Z ##[group]GITHUB_TOKEN Permissions
+2026-12-31T22:36:04.8214278Z Contents: read
+2026-12-31T22:36:04.8214699Z Metadata: read
+2026-12-31T22:36:04.8215108Z ##[endgroup]
+2026-12-31T22:36:04.8216607Z Secret source: Actions
+2026-12-31T22:36:04.8217275Z Cache mode: write
+2026-12-31T22:36:04.8218081Z Prepare workflow directory
+2026-12-31T22:36:04.8453886Z Prepare all required actions
+2026-12-31T22:36:04.8491311Z Getting action download info
+2026-12-31T22:36:05.3435496Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-31T22:36:06.2893325Z Download action repository 'actions/setup-java@v5' (SHA:b6effb05e454b25005698d916606bdc6ffcbf961)
+2026-12-31T22:36:06.6310887Z Download action repository 'gradle/actions@v4' (SHA:ed408507eac070d1f99cc633dbcf757c94c7933a)
+2026-12-31T22:36:07.2346649Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-31T22:36:07.4388647Z Complete job name: Build Release APK
+2026-12-31T22:36:07.4981508Z ##[group]Run actions/checkout@v4
+2026-12-31T22:36:07.4982000Z with:
+2026-12-31T22:36:07.4982269Z   repository: gumlaybeg/testapp2
+2026-12-31T22:36:07.4984304Z   token: ***
+2026-12-31T22:36:07.4984585Z   ssh-strict: true
+2026-12-31T22:36:07.4984873Z   ssh-user: git
+2026-12-31T22:36:07.4985149Z   persist-credentials: true
+2026-12-31T22:36:07.4985440Z   clean: true
+2026-12-31T22:36:07.4985744Z   sparse-checkout-cone-mode: true
+2026-12-31T22:36:07.4986048Z   fetch-depth: 1
+2026-12-31T22:36:07.4986299Z   fetch-tags: false
+2026-12-31T22:36:07.4986584Z   show-progress: true
+2026-12-31T22:36:07.4986842Z   lfs: false
+2026-12-31T22:36:07.4987089Z   submodules: false
+2026-12-31T22:36:07.4987701Z   set-safe-directory: true
+2026-12-31T22:36:07.4988004Z   allow-unsafe-pr-checkout: false
+2026-12-31T22:36:07.4988702Z ##[endgroup]
+2026-12-31T22:36:07.5755786Z Syncing repository: gumlaybeg/testapp2
+2026-12-31T22:36:07.5757051Z ##[group]Getting Git version info
+2026-12-31T22:36:07.5759409Z Working directory is '/home/runner/work/testapp2/testapp2'
+2026-12-31T22:36:07.5760176Z [command]/usr/bin/git version
+2026-12-31T22:36:07.5760475Z git version 2.56.1
+2026-12-31T22:36:07.5765090Z ##[endgroup]
+2026-12-31T22:36:07.5776297Z Temporarily overriding HOME='/home/runner/work/_temp/10f176f1-af09-489c-b62e-b9f3b37fc835' before making global git config changes
+2026-12-31T22:36:07.5789095Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T22:36:07.5790075Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/testapp2/testapp2
+2026-12-31T22:36:07.6168884Z Deleting the contents of '/home/runner/work/testapp2/testapp2'
+2026-12-31T22:36:07.6172586Z ##[group]Initializing the repository
+2026-12-31T22:36:07.6176746Z [command]/usr/bin/git init /home/runner/work/testapp2/testapp2
+2026-12-31T22:36:07.6911939Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-31T22:36:07.6912819Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-31T22:36:07.6913358Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-31T22:36:07.6913748Z hint: call:
+2026-12-31T22:36:07.6914070Z hint:
+2026-12-31T22:36:07.6914451Z hint: 	git config --global init.defaultBranch <name>
+2026-12-31T22:36:07.6914789Z hint:
+2026-12-31T22:36:07.6915174Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-31T22:36:07.6915638Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-31T22:36:07.6916044Z hint:
+2026-12-31T22:36:07.6916383Z hint: 	git branch -m <name>
+2026-12-31T22:36:07.6916672Z hint:
+2026-12-31T22:36:07.6917043Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-31T22:36:07.6924461Z Initialized empty Git repository in /home/runner/work/testapp2/testapp2/.git/
+2026-12-31T22:36:07.6933203Z [command]/usr/bin/git remote add origin https://github.com/gumlaybeg/testapp2
+2026-12-31T22:36:07.6982400Z ##[endgroup]
+2026-12-31T22:36:07.6983134Z ##[group]Disabling automatic garbage collection
+2026-12-31T22:36:07.6985130Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-31T22:36:07.7007625Z ##[endgroup]
+2026-12-31T22:36:07.7008346Z ##[group]Setting up auth
+2026-12-31T22:36:07.7012910Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T22:36:07.7037001Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T22:36:08.0261788Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T22:36:08.0287870Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T22:36:08.0470795Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T22:36:08.0496801Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T22:36:08.0670667Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-31T22:36:08.0698545Z ##[endgroup]
+2026-12-31T22:36:08.0699153Z ##[group]Fetching the repository
+2026-12-31T22:36:08.0705998Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +fb9788d4a989b1b6ff225240646bf30bacf064a3:refs/remotes/origin/main
+2026-12-31T22:36:09.2462125Z From https://github.com/gumlaybeg/testapp2
+2026-12-31T22:36:09.2462734Z  * [new ref]         fb9788d4a989b1b6ff225240646bf30bacf064a3 -> origin/main
+2026-12-31T22:36:09.2486260Z ##[endgroup]
+2026-12-31T22:36:09.2486772Z ##[group]Determining the checkout info
+2026-12-31T22:36:09.2488750Z ##[endgroup]
+2026-12-31T22:36:09.2489173Z [command]/usr/bin/git sparse-checkout disable
+2026-12-31T22:36:09.2521856Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-31T22:36:09.2543755Z ##[group]Checking out the ref
+2026-12-31T22:36:09.2553701Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-31T22:36:09.3393114Z Switched to a new branch 'main'
+2026-12-31T22:36:09.3396445Z branch 'main' set up to track 'origin/main'.
+2026-12-31T22:36:09.3444009Z ##[endgroup]
+2026-12-31T22:36:09.3446671Z [command]/usr/bin/git log -1 --format=%H
+2026-12-31T22:36:09.3466787Z fb9788d4a989b1b6ff225240646bf30bacf064a3
+2026-12-31T22:36:09.3685263Z ##[group]Run actions/setup-java@v5
+2026-12-31T22:36:09.3685549Z with:
+2026-12-31T22:36:09.3685735Z   distribution: temurin
+2026-12-31T22:36:09.3685908Z   java-version: 21
+2026-12-31T22:36:09.3686225Z   java-package: jdk
+2026-12-31T22:36:09.3686430Z   check-latest: false
+2026-12-31T22:36:09.3686599Z   set-default: true
+2026-12-31T22:36:09.3686774Z   verify-signature: false
+2026-12-31T22:36:09.3686963Z   server-id: github
+2026-12-31T22:36:09.3687135Z   server-username: GITHUB_ACTOR
+2026-12-31T22:36:09.3687335Z   server-password: GITHUB_TOKEN
+2026-12-31T22:36:09.3687805Z   overwrite-settings: true
+2026-12-31T22:36:09.3687994Z   job-status: success
+2026-12-31T22:36:09.3689887Z   token: ***
+2026-12-31T22:36:09.3690077Z   show-download-progress: false
+2026-12-31T22:36:09.3690297Z ##[endgroup]
+2026-12-31T22:36:09.4831192Z ##[group]Installed distributions
+2026-12-31T22:36:09.5178175Z Resolved Java 21.0.13+2 from tool-cache
+2026-12-31T22:36:09.5178728Z Setting Java 21.0.13+2 as the default
+2026-12-31T22:36:09.5185725Z Creating toolchains.xml for JDK version 21 from temurin
+2026-12-31T22:36:09.5236987Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-31T22:36:09.5237268Z 
+2026-12-31T22:36:09.5237406Z Java configuration:
+2026-12-31T22:36:09.5237908Z   Distribution: temurin
+2026-12-31T22:36:09.5238209Z   Version: 21.0.13+2
+2026-12-31T22:36:09.5238628Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-31T22:36:09.5238970Z 
+2026-12-31T22:36:09.5239418Z ##[endgroup]
+2026-12-31T22:36:09.5267277Z Creating settings.xml with server-id: github
+2026-12-31T22:36:09.5286852Z Writing to /home/runner/.m2/settings.xml
+2026-12-31T22:36:09.5289531Z Configured MAVEN_ARGS to include -ntp to suppress Maven transfer progress logs. Set 'show-download-progress: true' to keep the download progress output.
+2026-12-31T22:36:09.5385191Z ##[group]Run SDKMANAGER="${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin/sdkmanager"
+2026-12-31T22:36:09.5385786Z [36;1mSDKMANAGER="${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin/sdkmanager"[0m
+2026-12-31T22:36:09.5386152Z [36;1mif [ ! -x "$SDKMANAGER" ]; then[0m
+2026-12-31T22:36:09.5386393Z [36;1m  SDKMANAGER="$(command -v sdkmanager)"[0m
+2026-12-31T22:36:09.5386643Z [36;1mfi[0m
+2026-12-31T22:36:09.5386805Z [36;1mset +o pipefail[0m
+2026-12-31T22:36:09.5387034Z [36;1myes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true[0m
+2026-12-31T22:36:09.5387294Z [36;1mset -o pipefail[0m
+2026-12-31T22:36:09.5388022Z [36;1m"$SDKMANAGER" "platform-tools" "platforms;android-37.0" || "$SDKMANAGER" "platform-tools" "platforms;android-37" || true[0m
+2026-12-31T22:36:09.8418354Z shell: /usr/bin/bash -e {0}
+2026-12-31T22:36:09.8418662Z env:
+2026-12-31T22:36:09.8418995Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-31T22:36:09.8419371Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-31T22:36:09.8419652Z   MAVEN_ARGS: -ntp
+2026-12-31T22:36:09.8419822Z ##[endgroup]
+2026-12-31T22:36:20.4072633Z yes: standard output: Broken pipe
+2026-12-31T22:36:21.0298882Z Loading package information...                                                  
+2026-12-31T22:36:21.1019712Z Loading local repository...                                                     
+2026-12-31T22:36:21.1038770Z [                                       ] 3% Loading local repository...        
+2026-12-31T22:36:21.1049498Z [                                       ] 3% Fetch remote repository...         
+2026-12-31T22:36:21.2769465Z [=                                      ] 3% Fetch remote repository...         
+2026-12-31T22:36:21.3414874Z [=                                      ] 4% Fetch remote repository...         
+2026-12-31T22:36:21.3579547Z [=                                      ] 5% Fetch remote repository...         
+2026-12-31T22:36:21.3919503Z [==                                     ] 5% Fetch remote repository...         
+2026-12-31T22:36:21.4490024Z [==                                     ] 6% Fetch remote repository...         
+2026-12-31T22:36:21.4789018Z [==                                     ] 7% Fetch remote repository...         
+2026-12-31T22:36:21.4832065Z [==                                     ] 7% Computing updates...               
+2026-12-31T22:36:21.4869964Z [===                                    ] 8% Computing updates...               
+2026-12-31T22:36:21.4925916Z [===                                    ] 10% Computing updates...              
+2026-12-31T22:36:21.4938365Z [=======================================] 100% Computing updates...             
+2026-12-31T22:36:21.4941631Z 
+2026-12-31T22:36:21.5248065Z ##[group]Run gradle/actions/setup-gradle@v4
+2026-12-31T22:36:21.5248314Z with:
+2026-12-31T22:36:21.5248494Z   gradle-home-cache-cleanup: true
+2026-12-31T22:36:21.5248700Z   cache-disabled: false
+2026-12-31T22:36:21.5248879Z   cache-read-only: false
+2026-12-31T22:36:21.5249060Z   cache-write-only: false
+2026-12-31T22:36:21.5249251Z   cache-overwrite-existing: false
+2026-12-31T22:36:21.5249525Z   cache-cleanup: on-success
+2026-12-31T22:36:21.5249755Z   gradle-home-cache-includes: caches
+notifications
+
+2026-12-31T22:36:21.5249993Z   add-job-summary: always
+2026-12-31T22:36:21.5250199Z   add-job-summary-as-pr-comment: never
+2026-12-31T22:36:21.5250413Z   dependency-graph: disabled
+2026-12-31T22:36:21.5250644Z   dependency-graph-report-dir: dependency-graph-reports
+2026-12-31T22:36:21.5250914Z   dependency-graph-continue-on-failure: true
+2026-12-31T22:36:21.5251161Z   build-scan-publish: false
+2026-12-31T22:36:21.5251344Z   validate-wrappers: true
+2026-12-31T22:36:21.5251585Z   allow-snapshot-wrappers: false
+2026-12-31T22:36:21.5251794Z   gradle-home-cache-strict-match: false
+2026-12-31T22:36:21.5252003Z   workflow-job-context: null
+2026-12-31T22:36:21.5253835Z   github-token: ***
+2026-12-31T22:36:21.5253997Z env:
+2026-12-31T22:36:21.5254230Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-31T22:36:21.5254618Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-31T22:36:21.5254929Z   MAVEN_ARGS: -ntp
+2026-12-31T22:36:21.5255116Z ##[endgroup]
+2026-12-31T22:36:21.7958129Z Merged default JDK locations into /home/runner/.m2/toolchains.xml
+2026-12-31T22:36:21.7959499Z Preparing cache for cleanup.
+2026-12-31T22:36:21.7962071Z ##[group]Restore Gradle state from cache
+2026-12-31T22:36:22.0683031Z Gradle User Home cache not found. Will initialize empty.
+2026-12-31T22:36:22.0683672Z ##[endgroup]
+2026-12-31T22:36:22.0785947Z ##[group]All Gradle Wrapper jars are valid
+2026-12-31T22:36:22.0786860Z ✓ Found known Gradle Wrapper JAR files:
+2026-12-31T22:36:22.0787399Z   381dff8aa434499aa93bc25572b049c8c586a67faff2c02f375e4f23e17e49de gradle/wrapper/gradle-wrapper.jar
+2026-12-31T22:36:22.0788498Z ##[endgroup]
+2026-12-31T22:36:22.0864604Z ##[group]Run chmod +x ./gradlew
+2026-12-31T22:36:22.0864838Z [36;1mchmod +x ./gradlew[0m
+2026-12-31T22:36:22.0893912Z shell: /usr/bin/bash -e {0}
+2026-12-31T22:36:22.0894138Z env:
+2026-12-31T22:36:22.0894388Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-31T22:36:22.0894765Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-31T22:36:22.0895071Z   MAVEN_ARGS: -ntp
+2026-12-31T22:36:22.0895261Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-31T22:36:22.0895497Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-31T22:36:22.0895717Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-31T22:36:22.0895938Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-31T22:36:22.0896295Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-31T22:36:22.0896649Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-31T22:36:22.0896944Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-31T22:36:22.0897138Z ##[endgroup]
+2026-12-31T22:36:22.0989157Z ##[group]Run ./gradlew :app:assembleRelease --no-daemon --stacktrace
+2026-12-31T22:36:22.0989531Z [36;1m./gradlew :app:assembleRelease --no-daemon --stacktrace[0m
+2026-12-31T22:36:22.1013769Z shell: /usr/bin/bash -e {0}
+2026-12-31T22:36:22.1013978Z env:
+2026-12-31T22:36:22.1014217Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-31T22:36:22.1014701Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-31T22:36:22.1014983Z   MAVEN_ARGS: -ntp
+2026-12-31T22:36:22.1015181Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-31T22:36:22.1015414Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-31T22:36:22.1015632Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-31T22:36:22.1015856Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-31T22:36:22.1016184Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-31T22:36:22.1016816Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-31T22:36:22.1017079Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-31T22:36:22.1017281Z ##[endgroup]
+2026-12-31T22:36:22.1898311Z Downloading https://services.gradle.org/distributions/gradle-9.3.1-bin.zip
+2026-12-31T22:36:23.7510618Z ..................................................................................................................................
+2026-12-31T22:36:23.7512766Z Unzipping /home/runner/.gradle/wrapper/dists/gradle-9.3.1-bin/23ovyewtku6u96viwx3xl3oks/gradle-9.3.1-bin.zip to /home/runner/.gradle/wrapper/dists/gradle-9.3.1-bin/23ovyewtku6u96viwx3xl3oks
+2026-12-31T22:36:24.4235741Z Set executable permissions for: /home/runner/.gradle/wrapper/dists/gradle-9.3.1-bin/23ovyewtku6u96viwx3xl3oks/gradle-9.3.1/bin/gradle
+2026-12-31T22:36:24.8754268Z 
+2026-12-31T22:36:24.8754847Z Welcome to Gradle 9.3.1!
+2026-12-31T22:36:24.8755072Z 
+2026-12-31T22:36:24.8755203Z Here are the highlights of this release:
+2026-12-31T22:36:24.8755484Z  - Test reporting improvements
+2026-12-31T22:36:24.8755767Z  - Error and warning improvements
+2026-12-31T22:36:24.8756018Z  - Build authoring improvements
+2026-12-31T22:36:24.8756181Z 
+2026-12-31T22:36:24.8756373Z For more details see https://docs.gradle.org/9.3.1/release-notes.html
+2026-12-31T22:36:24.8756631Z 
+2026-12-31T22:36:24.9744047Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-12-31T22:36:26.1741310Z Daemon will be stopped at the end of the build 
+2026-12-31T22:36:45.6799322Z Type-safe project accessors is an incubating feature.
+2026-12-31T22:37:07.3748722Z 
+2026-12-31T22:37:07.3783263Z > Configure project :app
+2026-12-31T22:37:07.3792082Z WARNING: The option setting 'android.nonFinalResIds=false' is deprecated.
+2026-12-31T22:37:07.3792899Z The current default is 'true'.
+2026-12-31T22:37:07.3793442Z It will be removed in version 10.0 of the Android Gradle plugin.
+2026-12-31T22:37:11.2740632Z 
+2026-12-31T22:37:11.2741763Z > Configure project :kugou
+2026-12-31T22:37:11.2743206Z w: file:///home/runner/work/testapp2/testapp2/kugou/build.gradle.kts:3:15: Suppression of error 'DSL_SCOPE_VIOLATION' might compile and work, but the compiler behavior is UNSPECIFIED and WILL NOT BE PRESERVED. Please report your use case to the Kotlin issue tracker instead: https://kotl.in/issue
+2026-12-31T22:37:11.9778947Z 
+2026-12-31T22:37:11.9789098Z > Configure project :lrclib
+2026-12-31T22:37:11.9849754Z w: file:///home/runner/work/testapp2/testapp2/lrclib/build.gradle.kts:3:15: Suppression of error 'DSL_SCOPE_VIOLATION' might compile and work, but the compiler behavior is UNSPECIFIED and WILL NOT BE PRESERVED. Please report your use case to the Kotlin issue tracker instead: https://kotl.in/issue
+2026-12-31T22:37:21.7740683Z 
+2026-12-31T22:37:21.7741832Z > Task :material-color-utilities:compileJava
+2026-12-31T22:37:21.7742963Z > Task :material-color-utilities:processResources NO-SOURCE
+2026-12-31T22:37:21.8741123Z > Task :material-color-utilities:classes
+2026-12-31T22:37:21.8741515Z > Task :material-color-utilities:jar
+2026-12-31T22:37:21.8741852Z > Task :kugou:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-31T22:37:29.0761366Z > Task :kugou:processResources NO-SOURCE
+2026-12-31T22:37:29.0788914Z > Task :lrclib:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-31T22:37:29.4749053Z > Task :lrclib:processResources NO-SOURCE
+2026-12-31T22:37:29.4793618Z > Task :kizzy:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-31T22:37:29.6744086Z > Task :kizzy:processResources NO-SOURCE
+2026-12-31T22:37:29.6759174Z > Task :jossredconnect:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-31T22:37:35.6749424Z > Task :jossredconnect:compileKotlin
+2026-12-31T22:37:35.6818535Z > Task :jossredconnect:compileJava NO-SOURCE
+2026-12-31T22:37:35.6848602Z > Task :jossredconnect:processResources NO-SOURCE
+2026-12-31T22:37:35.6908191Z > Task :jossredconnect:classes UP-TO-DATE
+2026-12-31T22:37:35.6938376Z > Task :jossredconnect:jar
+2026-12-31T22:37:35.6998156Z > Task :app:preBuild UP-TO-DATE
+2026-12-31T22:37:35.7028084Z > Task :app:preReleaseBuild UP-TO-DATE
+2026-12-31T22:37:35.8748021Z > Task :app:mergeReleaseJniLibFolders
+2026-12-31T22:37:36.5748257Z 
+2026-12-31T22:37:36.5756807Z > Task :kugou:compileKotlin
+2026-12-31T22:37:36.5758474Z w: file:///home/runner/work/testapp2/testapp2/kugou/src/main/java/com/arturo254/kugou/KuGou.kt:57:75 'fun String.decodeBase64String(): String' is deprecated. Ambiguous and lenient. Use `Base64.Default.decode()` from the Kotlin standard library.
+2026-12-31T22:37:36.5760805Z w: file:///home/runner/work/testapp2/testapp2/kugou/src/main/java/com/arturo254/kugou/KuGou.kt:69:79 'fun String.decodeBase64String(): String' is deprecated. Ambiguous and lenient. Use `Base64.Default.decode()` from the Kotlin standard library.
+2026-12-31T22:37:36.5763090Z w: file:///home/runner/work/testapp2/testapp2/kugou/src/main/java/com/arturo254/kugou/KuGou.kt:75:71 'fun String.decodeBase64String(): String' is deprecated. Ambiguous and lenient. Use `Base64.Default.decode()` from the Kotlin standard library.
+2026-12-31T22:37:37.2742124Z 
+2026-12-31T22:37:37.2778886Z > Task :lrclib:compileKotlin
+2026-12-31T22:37:37.7745982Z > Task :kizzy:compileKotlin
+2026-12-31T22:37:49.4742939Z > Task :kugou:compileJava NO-SOURCE
+2026-12-31T22:37:49.4743373Z > Task :kugou:classes UP-TO-DATE
+2026-12-31T22:37:49.4743631Z > Task :app:mergeReleaseArtProfile
+2026-12-31T22:37:49.4743829Z > Task :kugou:jar
+2026-12-31T22:37:49.4744016Z > Task :lrclib:compileJava NO-SOURCE
+2026-12-31T22:37:49.4744242Z > Task :lrclib:classes UP-TO-DATE
+2026-12-31T22:37:49.4744453Z > Task :lrclib:jar
+2026-12-31T22:37:49.4744621Z > Task :kizzy:compileJava NO-SOURCE
+2026-12-31T22:37:49.4744841Z > Task :kizzy:classes UP-TO-DATE
+2026-12-31T22:37:49.4745024Z > Task :kizzy:jar
+2026-12-31T22:37:54.9759342Z > Task :app:expandReleaseL8ArtProfileWildcards
+2026-12-31T22:37:56.5740866Z > Task :app:mergeReleaseNativeLibs
+2026-12-31T22:37:57.1761826Z > Task :app:generateReleaseBuildConfig
+2026-12-31T22:37:57.1763191Z > Task :app:checkReleaseDuplicateClasses
+2026-12-31T22:37:57.1763474Z 
+2026-12-31T22:37:57.1763619Z > Task :app:stripReleaseDebugSymbols
+2026-12-31T22:37:57.1764494Z Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so. Run with --info option to learn more.
+2026-12-31T22:37:57.1765169Z 
+2026-12-31T22:37:57.1765291Z > Task :app:generateReleaseResources
+2026-12-31T22:37:57.2741827Z > Task :app:extractReleaseNativeSymbolTables
+2026-12-31T22:37:57.6744152Z > Task :app:packageReleaseResources
+2026-12-31T22:37:57.6770655Z > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+2026-12-31T22:37:57.7740731Z > Task :app:processReleaseNavigationResources
+2026-12-31T22:37:57.8740928Z > Task :app:parseReleaseLocalResources
+2026-12-31T22:37:59.3740547Z > Task :app:javaPreCompileRelease
+2026-12-31T22:38:00.1745901Z > Task :app:generateReleaseRFile
+2026-12-31T22:38:00.1747123Z > Task :app:checkReleaseAarMetadata
+2026-12-31T22:38:04.8748937Z > Task :app:mapReleaseSourceSetPaths
+2026-12-31T22:38:05.1779189Z > Task :app:compileReleaseNavigationResources
+2026-12-31T22:38:06.2741818Z > Task :app:createReleaseCompatibleScreenManifests
+2026-12-31T22:38:06.2789044Z > Task :app:extractDeepLinksRelease
+2026-12-31T22:38:07.3745554Z > Task :app:mergeReleaseResources
+2026-12-31T22:38:07.4768989Z > Task :app:processReleaseMainManifest
+2026-12-31T22:38:07.6749975Z > Task :app:processReleaseManifest
+2026-12-31T22:38:07.6779263Z > Task :app:extractProguardFiles
+2026-12-31T22:38:07.6809300Z > Task :app:mergeReleaseStartupProfile
+2026-12-31T22:38:07.6879387Z > Task :app:generateReleaseAssets UP-TO-DATE
+2026-12-31T22:38:07.8759143Z > Task :app:mergeReleaseAssets
+2026-12-31T22:38:07.8760220Z > Task :app:processReleaseManifestForPackage
+2026-12-31T22:38:07.8788671Z > Task :app:compressReleaseAssets
+2026-12-31T22:38:08.7741585Z > Task :app:extractReleaseVersionControlInfo
+2026-12-31T22:38:08.8748996Z > Task :app:writeReleaseAppMetadata
+2026-12-31T22:38:08.8778627Z > Task :app:writeReleaseSigningConfigVersions
+2026-12-31T22:38:09.2749674Z > Task :app:processReleaseResources
+2026-12-31T22:38:16.9778668Z 
+2026-12-31T22:38:16.9779600Z > Task :app:kspReleaseKotlin
+2026-12-31T22:38:16.9782300Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:345: The query returns some columns [songCountListened, timeListened] which are not used by io.github.gumlaybeg.op.db.entities.Song. You can use @ColumnInfo annotation on the properties to specify the mapping. You can annotate the function with @RewriteQueriesToDropUnusedColumns to direct Room to rewrite your query to avoid fetching unused columns.  You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, title, duration, thumbnailUrl, albumId, albumName, year, date, dateModified, liked, likedDate, totalPlayTime, inLibrary, dateDownload, songCountListened, timeListened.
+2026-12-31T22:38:16.9787198Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:422: The query returns some columns [downloadCount] which are not used by io.github.gumlaybeg.op.db.entities.Album. You can use @ColumnInfo annotation on the properties to specify the mapping. You can annotate the function with @RewriteQueriesToDropUnusedColumns to direct Room to rewrite your query to avoid fetching unused columns.  You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, playlistId, title, year, thumbnailUrl, themeColor, songCount, duration, lastUpdateTime, bookmarkedAt, likedDate, inLibrary, downloadCount, songCountListened, timeListened.
+2026-12-31T22:38:16.9812780Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:527:  io.github.gumlaybeg.op.db.entities.Artist has some properties [timeListened] which are not returned by the query. If they are not supposed to be read from the result, you can mark them with @Ignore annotation. You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, name, thumbnailUrl, channelId, songCount, lastUpdateTime, bookmarkedAt, songCount.
+2026-12-31T22:38:16.9815719Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:561:  io.github.gumlaybeg.op.db.entities.Artist has some properties [timeListened] which are not returned by the query. If they are not supposed to be read from the result, you can mark them with @Ignore annotation. You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, name, thumbnailUrl, channelId, songCount, lastUpdateTime, bookmarkedAt, songCount.
+2026-12-31T22:38:16.9819574Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:567:  io.github.gumlaybeg.op.db.entities.Artist has some properties [timeListened] which are not returned by the query. If they are not supposed to be read from the result, you can mark them with @Ignore annotation. You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, name, thumbnailUrl, channelId, songCount, lastUpdateTime, bookmarkedAt, songCount.
+2026-12-31T22:38:16.9823080Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:573:  io.github.gumlaybeg.op.db.entities.Artist has some properties [timeListened] which are not returned by the query. If they are not supposed to be read from the result, you can mark them with @Ignore annotation. You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, name, thumbnailUrl, channelId, songCount, lastUpdateTime, bookmarkedAt, songCount.
+2026-12-31T22:38:16.9840972Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:579:  io.github.gumlaybeg.op.db.entities.Artist has some properties [timeListened] which are not returned by the query. If they are not supposed to be read from the result, you can mark them with @Ignore annotation. You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, name, thumbnailUrl, channelId, songCount, lastUpdateTime, bookmarkedAt.
+2026-12-31T22:38:16.9844609Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:601:  io.github.gumlaybeg.op.db.entities.Artist has some properties [timeListened] which are not returned by the query. If they are not supposed to be read from the result, you can mark them with @Ignore annotation. You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, name, thumbnailUrl, channelId, songCount, lastUpdateTime, bookmarkedAt, songCount.
+2026-12-31T22:38:16.9869749Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:607:  io.github.gumlaybeg.op.db.entities.Artist has some properties [timeListened] which are not returned by the query. If they are not supposed to be read from the result, you can mark them with @Ignore annotation. You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, name, thumbnailUrl, channelId, songCount, lastUpdateTime, bookmarkedAt, songCount.
+2026-12-31T22:38:16.9885589Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:613:  io.github.gumlaybeg.op.db.entities.Artist has some properties [timeListened] which are not returned by the query. If they are not supposed to be read from the result, you can mark them with @Ignore annotation. You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, name, thumbnailUrl, channelId, songCount, lastUpdateTime, bookmarkedAt, songCount.
+2026-12-31T22:38:16.9899347Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:619:  io.github.gumlaybeg.op.db.entities.Artist has some properties [timeListened] which are not returned by the query. If they are not supposed to be read from the result, you can mark them with @Ignore annotation. You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, name, thumbnailUrl, channelId, songCount, lastUpdateTime, bookmarkedAt, songCount.
+2026-12-31T22:38:16.9910555Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:641:  io.github.gumlaybeg.op.db.entities.Artist has some properties [timeListened] which are not returned by the query. If they are not supposed to be read from the result, you can mark them with @Ignore annotation. You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, name, thumbnailUrl, channelId, songCount, lastUpdateTime, bookmarkedAt, songCount.
+2026-12-31T22:38:16.9939354Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:696:  io.github.gumlaybeg.op.db.entities.Artist has some properties [timeListened] which are not returned by the query. If they are not supposed to be read from the result, you can mark them with @Ignore annotation. You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, name, thumbnailUrl, channelId, songCount, lastUpdateTime, bookmarkedAt, songCount.
+2026-12-31T22:38:16.9943661Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:711:  io.github.gumlaybeg.op.db.entities.Album has some properties [songCountListened, timeListened] which are not returned by the query. If they are not supposed to be read from the result, you can mark them with @Ignore annotation. You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, playlistId, title, year, thumbnailUrl, themeColor, songCount, duration, lastUpdateTime, bookmarkedAt, likedDate, inLibrary, songCount.
+2026-12-31T22:38:16.9978506Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:715:  io.github.gumlaybeg.op.db.entities.Album has some properties [songCountListened, timeListened] which are not returned by the query. If they are not supposed to be read from the result, you can mark them with @Ignore annotation. You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, playlistId, title, year, thumbnailUrl, themeColor, songCount, duration, lastUpdateTime, bookmarkedAt, likedDate, inLibrary.
+2026-12-31T22:38:16.9982764Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:719:  io.github.gumlaybeg.op.db.entities.Album has some properties [songCountListened, timeListened] which are not returned by the query. If they are not supposed to be read from the result, you can mark them with @Ignore annotation. You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, playlistId, title, year, thumbnailUrl, themeColor, songCount, duration, lastUpdateTime, bookmarkedAt, likedDate, inLibrary.
+2026-12-31T22:38:16.9986568Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:723:  io.github.gumlaybeg.op.db.entities.Album has some properties [songCountListened, timeListened] which are not returned by the query. If they are not supposed to be read from the result, you can mark them with @Ignore annotation. You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, playlistId, title, year, thumbnailUrl, themeColor, songCount, duration, lastUpdateTime, bookmarkedAt, likedDate, inLibrary.
+2026-12-31T22:38:16.9990646Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:727:  io.github.gumlaybeg.op.db.entities.Album has some properties [songCountListened, timeListened] which are not returned by the query. If they are not supposed to be read from the result, you can mark them with @Ignore annotation. You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, playlistId, title, year, thumbnailUrl, themeColor, songCount, duration, lastUpdateTime, bookmarkedAt, likedDate, inLibrary.
+2026-12-31T22:38:16.9994360Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:731:  io.github.gumlaybeg.op.db.entities.Album has some properties [songCountListened, timeListened] which are not returned by the query. If they are not supposed to be read from the result, you can mark them with @Ignore annotation. You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, playlistId, title, year, thumbnailUrl, themeColor, songCount, duration, lastUpdateTime, bookmarkedAt, likedDate, inLibrary.
+2026-12-31T22:38:16.9998523Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:745:  io.github.gumlaybeg.op.db.entities.Album has some properties [songCountListened, timeListened] which are not returned by the query. If they are not supposed to be read from the result, you can mark them with @Ignore annotation. You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, playlistId, title, year, thumbnailUrl, themeColor, songCount, duration, lastUpdateTime, bookmarkedAt, likedDate, inLibrary.
+2026-12-31T22:38:17.0002540Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:749:  io.github.gumlaybeg.op.db.entities.Album has some properties [songCountListened, timeListened] which are not returned by the query. If they are not supposed to be read from the result, you can mark them with @Ignore annotation. You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, playlistId, title, year, thumbnailUrl, themeColor, songCount, duration, lastUpdateTime, bookmarkedAt, likedDate, inLibrary.
+2026-12-31T22:38:17.0006793Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:753:  io.github.gumlaybeg.op.db.entities.Album has some properties [songCountListened, timeListened] which are not returned by the query. If they are not supposed to be read from the result, you can mark them with @Ignore annotation. You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, playlistId, title, year, thumbnailUrl, themeColor, songCount, duration, lastUpdateTime, bookmarkedAt, likedDate, inLibrary.
+2026-12-31T22:38:17.0041325Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:757:  io.github.gumlaybeg.op.db.entities.Album has some properties [songCountListened, timeListened] which are not returned by the query. If they are not supposed to be read from the result, you can mark them with @Ignore annotation. You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, playlistId, title, year, thumbnailUrl, themeColor, songCount, duration, lastUpdateTime, bookmarkedAt, likedDate, inLibrary.
+2026-12-31T22:38:17.0045450Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:761:  io.github.gumlaybeg.op.db.entities.Album has some properties [songCountListened, timeListened] which are not returned by the query. If they are not supposed to be read from the result, you can mark them with @Ignore annotation. You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, playlistId, title, year, thumbnailUrl, themeColor, songCount, duration, lastUpdateTime, bookmarkedAt, likedDate, inLibrary.
+2026-12-31T22:38:17.0050103Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:765:  io.github.gumlaybeg.op.db.entities.Album has some properties [songCountListened, timeListened] which are not returned by the query. If they are not supposed to be read from the result, you can mark them with @Ignore annotation. You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, playlistId, title, year, thumbnailUrl, themeColor, songCount, duration, lastUpdateTime, bookmarkedAt, likedDate, inLibrary.
+2026-12-31T22:38:17.0054319Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:779:  io.github.gumlaybeg.op.db.entities.Album has some properties [songCountListened, timeListened] which are not returned by the query. If they are not supposed to be read from the result, you can mark them with @Ignore annotation. You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, playlistId, title, year, thumbnailUrl, themeColor, songCount, duration, lastUpdateTime, bookmarkedAt, likedDate, inLibrary.
+2026-12-31T22:38:17.0058655Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:833:  io.github.gumlaybeg.op.db.entities.Album has some properties [songCountListened, timeListened] which are not returned by the query. If they are not supposed to be read from the result, you can mark them with @Ignore annotation. You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, playlistId, title, year, thumbnailUrl, themeColor, songCount, duration, lastUpdateTime, bookmarkedAt, likedDate, inLibrary.
+2026-12-31T22:38:17.0062795Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:929:  io.github.gumlaybeg.op.db.entities.Artist has some properties [timeListened] which are not returned by the query. If they are not supposed to be read from the result, you can mark them with @Ignore annotation. You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, name, thumbnailUrl, channelId, songCount, lastUpdateTime, bookmarkedAt, songCount.
+2026-12-31T22:38:17.0066880Z w: [ksp] /home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/DatabaseDao.kt:938:  io.github.gumlaybeg.op.db.entities.Album has some properties [songCountListened, timeListened] which are not returned by the query. If they are not supposed to be read from the result, you can mark them with @Ignore annotation. You can suppress this warning by annotating the function with @SuppressWarnings(RoomWarnings.QUERY_MISMATCH). Columns returned by the query: id, playlistId, title, year, thumbnailUrl, themeColor, songCount, duration, lastUpdateTime, bookmarkedAt, likedDate, inLibrary.
+2026-12-31T22:38:52.5768266Z 
+2026-12-31T22:38:52.5769409Z > Task :app:compileReleaseKotlin
+2026-12-31T22:39:07.0759758Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/MusicDatabase.kt:133:30 The corresponding parameter in the supertype 'Migration' is named 'db'. This may cause problems when calling this function with named arguments.
+2026-12-31T22:39:07.0761263Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/MusicDatabase.kt:195:30 Unused return value of 'map'.
+2026-12-31T22:39:07.0799432Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/entities/ArtistEntity.kt:52:59 'static fun random(p0: Int, p1: Boolean, p2: Boolean): String!' is deprecated. Deprecated in Java.
+2026-12-31T22:39:07.0829379Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/db/entities/PlaylistEntity.kt:35:61 'static fun random(p0: Int, p1: Boolean, p2: Boolean): String!' is deprecated. Deprecated in Java.
+2026-12-31T22:39:07.0871165Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/innertube/YouTube.kt:208:13 Unused return value of 'runCatching'.
+2026-12-31T22:39:07.0888657Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/innertube/YouTube.kt:209:13 Unused return value of 'runCatching'.
+2026-12-31T22:39:07.0918677Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/innertube/pages/PageModels.kt:167:15 Unnecessary safe call on a receiver of non-null type 'String'.
+2026-12-31T22:39:07.0920572Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/innertube/pages/PageModels.kt:200:33 Elvis operator (?:) always returns the left operand of non-nullable type 'String'.
+2026-12-31T22:39:07.0922624Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/component/ChangelogButton.kt:135:26 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+2026-12-31T22:39:07.0924524Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/component/CustomAvatarSelector.kt:285:24 Unused return value of 'fold'.
+2026-12-31T22:39:07.0926454Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/component/CustomAvatarSelector.kt:465:22 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+2026-12-31T22:39:07.0959082Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/component/EnhancedPreferenceEntry.kt:177:29 'fun Divider(modifier: Modifier = ..., thickness: Dp = ..., color: Color = ...): Unit' is deprecated. Renamed to HorizontalDivider.
+2026-12-31T22:39:07.0989398Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/component/IconButton.kt:1:36 Suppression of error 'INVISIBLE_REFERENCE' might compile and work, but the compiler behavior is UNSPECIFIED and WILL NOT BE PRESERVED. Please report your use case to the Kotlin issue tracker instead: https://kotl.in/issue
+2026-12-31T22:39:07.1018679Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/component/Lyrics.kt:392:43 Unnecessary safe call on a receiver of non-null type '() -> Unit'.
+2026-12-31T22:39:07.1029616Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/component/Lyrics.kt:609:55 Unnecessary safe call on a receiver of non-null type '() -> Unit'.
+2026-12-31T22:39:07.1060030Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/component/Lyrics.kt:758:33 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
+2026-12-31T22:39:07.1090028Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/component/Preference.kt:326:21 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
+2026-12-31T22:39:07.1119813Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/component/SearchBar.kt:1:36 Suppression of error 'INVISIBLE_REFERENCE' might compile and work, but the compiler behavior is UNSPECIFIED and WILL NOT BE PRESERVED. Please report your use case to the Kotlin issue tracker instead: https://kotl.in/issue
+2026-12-31T22:39:07.1153899Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/component/SearchBar.kt:269:9 'fun BasicTextField(value: TextFieldValue, onValueChange: (TextFieldValue) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ..., keyboardOptions: KeyboardOptions = ..., keyboardActions: KeyboardActions = ..., singleLine: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., visualTransformation: VisualTransformation = ..., onTextLayout: (TextLayoutResult) -> Unit = ..., interactionSource: MutableInteractionSource? = ..., cursorBrush: Brush = ..., decorationBox: ComposableFunction1<ComposableFunction0<Unit>, Unit> = ...): Unit' is deprecated. Use the BasicTextField(state: TextFieldState, ...) overload instead. To migrate: create a TextFieldState via rememberTextFieldState(initialText, initialSelection) in composition or TextFieldState(initialText, initialSelection) in a state holder; read text and selection from state.text and state.selection, and update them programmatically via state.edit { ... } or state.setTextAndPlaceCursorAtEnd(text); observe changes for side effects via snapshotFlow { state.text }.collect { ... }; and replace onValueChange input filtering with InputTransformation, visualTransformation with OutputTransformation (or BasicSecureTextField for passwords), singleLine/maxLines/minLines with TextFieldLineLimits, decorationBox with TextFieldDecorator, and keyboardActions with KeyboardActionHandler. See https://developer.android.com/develop/ui/compose/text/migrate-state-based for full migration guidance.
+2026-12-31T22:39:07.1189141Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/component/SearchBar.kt:310:44 'fun interface VisualTransformation : Any' is deprecated. The TextField flavors that use VisualTransformation are deprecated. Please refer to OutputTransformation.
+2026-12-31T22:39:07.1219244Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/component/ShapeSelector.kt:69:30 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+2026-12-31T22:39:07.1239538Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/component/ShapeSelector.kt:265:22 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+2026-12-31T22:39:07.1269220Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/component/ShareLyrics.kt:319:40 This is a delicate API and its use requires care. Make sure you fully read and understand documentation of the declaration that is marked as a delicate API.
+2026-12-31T22:39:07.1299307Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/component/ShareLyricsDialog.kt:107:22 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+2026-12-31T22:39:07.1309395Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/component/ShareLyricsDialog.kt:310:26 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+2026-12-31T22:39:07.1359654Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/component/ShareLyricsDialog.kt:399:22 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+2026-12-31T22:39:07.1363109Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/component/ShareLyricsDialog.kt:1072:9 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
+2026-12-31T22:39:07.1389718Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/component/ThumbnailCornerRadiusSelector.kt:374:29 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
+2026-12-31T22:39:07.1392723Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/menu/PlayerMenu.kt:116:28 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+2026-12-31T22:39:07.1395877Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/menu/PlayerMenu.kt:319:21 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
+2026-12-31T22:39:07.1420269Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/menu/SongMenu.kt:167:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+2026-12-31T22:39:07.1430389Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/menu/SongMenu.kt:377:13 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+2026-12-31T22:39:07.1445258Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/menu/SongMenu.kt:392:13 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+2026-12-31T22:39:07.1480578Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/menu/SongMenu.kt:406:13 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+2026-12-31T22:39:07.1489780Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/menu/SongMenu.kt:421:13 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+2026-12-31T22:39:07.1494209Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/menu/SongMenu.kt:448:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+2026-12-31T22:39:07.1499080Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/menu/SongMenu.kt:467:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+2026-12-31T22:39:07.1503572Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/menu/SongMenu.kt:503:21 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+2026-12-31T22:39:07.1508078Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/menu/SongMenu.kt:528:21 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+2026-12-31T22:39:07.1512806Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/menu/SongMenu.kt:548:21 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+2026-12-31T22:39:07.1517612Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/menu/SongMenu.kt:575:13 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+2026-12-31T22:39:07.1522257Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/menu/SongMenu.kt:595:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+2026-12-31T22:39:07.1526335Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/menu/SongMenu.kt:611:13 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+2026-12-31T22:39:07.1531091Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/menu/SongMenu.kt:636:13 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+2026-12-31T22:39:07.1535283Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/menu/YouTubeArtistMenu.kt:187:13 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+2026-12-31T22:39:07.1538626Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/player/Player.kt:173:28 'val LocalClipboardManager: ProvidableCompositionLocal<ClipboardManager>' is deprecated. Use LocalClipboard instead which supports suspend functions.
+2026-12-31T22:39:07.1541815Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/player/Player.kt:484:21 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
+2026-12-31T22:39:07.1544551Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/player/Player.kt:701:47 Unused return value of 'DEFAULT'. It was coerced to 'Unit' due to a functional parameter type.
+2026-12-31T22:39:07.1547243Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/player/Player.kt:1052:21 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
+2026-12-31T22:39:07.1550678Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/player/Queue.kt:142:28 'val LocalClipboardManager: ProvidableCompositionLocal<ClipboardManager>' is deprecated. Use LocalClipboard instead which supports suspend functions.
+2026-12-31T22:39:07.1554194Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/player/Queue.kt:393:29 'fun rememberSwipeToDismissBoxState(initialValue: SwipeToDismissBoxValue = ..., confirmValueChange: (SwipeToDismissBoxValue) -> Boolean = ..., positionalThreshold: (Float) -> Float = ...): SwipeToDismissBoxState' is deprecated. confirmValueChange is deprecated without replacement. Rather than relying on a callback to veto state changes, the anchor set should not include disallowed anchors. See androidx.compose.foundation.samples.AnchoredDraggableDynamicAnchorsSample for an example of using dynamic anchors over confirmValueChange.
+2026-12-31T22:39:07.1558986Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/screens/AlbumScreen.kt:253:29 'fun ClickableText(text: AnnotatedString, modifier: Modifier = ..., style: TextStyle = ..., softWrap: Boolean = ..., overflow: TextOverflow = ..., maxLines: Int = ..., onTextLayout: (TextLayoutResult) -> Unit = ..., onClick: (Int) -> Unit): Unit' is deprecated. Use Text or BasicText and pass an AnnotatedString that contains a LinkAnnotation. Check LinkAnnotation's documentation for more details and samples.
+2026-12-31T22:39:07.1562076Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/screens/artist/ArtistScreen.kt:327:72 Unnecessary safe call on a receiver of non-null type 'String'.
+2026-12-31T22:39:07.1563551Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/screens/library/CachePlaylistScreen.kt:99:44 Redundant call of conversion method.
+2026-12-31T22:39:07.1565063Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/screens/playlist/LocalPlaylistScreen.kt:498:74 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
+2026-12-31T22:39:07.1568825Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/screens/playlist/LocalPlaylistScreen.kt:534:33 'fun rememberSwipeToDismissBoxState(initialValue: SwipeToDismissBoxValue = ..., confirmValueChange: (SwipeToDismissBoxValue) -> Boolean = ..., positionalThreshold: (Float) -> Float = ...): SwipeToDismissBoxState' is deprecated. confirmValueChange is deprecated without replacement. Rather than relying on a callback to veto state changes, the anchor set should not include disallowed anchors. See androidx.compose.foundation.samples.AnchoredDraggableDynamicAnchorsSample for an example of using dynamic anchors over confirmValueChange.
+2026-12-31T22:39:07.1574567Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/screens/playlist/LocalPlaylistScreen.kt:673:33 'fun rememberSwipeToDismissBoxState(initialValue: SwipeToDismissBoxValue = ..., confirmValueChange: (SwipeToDismissBoxValue) -> Boolean = ..., positionalThreshold: (Float) -> Float = ...): SwipeToDismissBoxState' is deprecated. confirmValueChange is deprecated without replacement. Rather than relying on a callback to veto state changes, the anchor set should not include disallowed anchors. See androidx.compose.foundation.samples.AnchoredDraggableDynamicAnchorsSample for an example of using dynamic anchors over confirmValueChange.
+2026-12-31T22:39:07.1578216Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/screens/playlist/OnlinePlaylistScreen.kt:268:103 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
+2026-12-31T22:39:07.1580033Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/screens/playlist/OnlinePlaylistScreen.kt:269:115 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
+2026-12-31T22:39:07.1582960Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/screens/settings/AppearanceSettings.kt:218:21 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
+2026-12-31T22:39:07.1586411Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/screens/settings/BackupAndRestore.kt:638:13 'fun CircularProgressIndicator(progress: Float, modifier: Modifier = ..., color: Color = ..., strokeWidth: Dp = ..., trackColor: Color = ..., strokeCap: StrokeCap = ...): Unit' is deprecated. Use the overload that takes `progress` as a lambda.
+2026-12-31T22:39:07.1589034Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/screens/settings/ContentSettings.kt:212:74 'val current: Locale' is deprecated. This method of accessing locale isn't backed by snapshot state, meaning
+2026-12-31T22:39:07.1590370Z                 that updates to the locale won't notify any readers of this API. To correctly
+2026-12-31T22:39:07.1591054Z                 read and observe the current locale for situations where it may change, you
+2026-12-31T22:39:07.1591663Z                 should read from the composition local LocalLocale.
+2026-12-31T22:39:07.1592194Z                 If you are in a composable function, call LocalLocale.current instead.
+2026-12-31T22:39:07.1592996Z                 If you are not in a composable function, pass through the locale down to this usage
+2026-12-31T22:39:07.1593686Z                 from an observable source, and ensure that the usage is invalidated correctly if
+2026-12-31T22:39:07.1594237Z                 the locale changes.
+2026-12-31T22:39:07.1595480Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/screens/settings/ContentSettings.kt:213:70 'val current: Locale' is deprecated. This method of accessing locale isn't backed by snapshot state, meaning
+2026-12-31T22:39:07.1596733Z                 that updates to the locale won't notify any readers of this API. To correctly
+2026-12-31T22:39:07.1597654Z                 read and observe the current locale for situations where it may change, you
+2026-12-31T22:39:07.1598551Z                 should read from the composition local LocalLocale.
+2026-12-31T22:39:07.1599114Z                 If you are in a composable function, call LocalLocale.current instead.
+2026-12-31T22:39:07.1599735Z                 If you are not in a composable function, pass through the locale down to this usage
+2026-12-31T22:39:07.1600391Z                 from an observable source, and ensure that the usage is invalidated correctly if
+2026-12-31T22:39:07.1600941Z                 the locale changes.
+2026-12-31T22:39:07.1603381Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/screens/settings/DiscordSettings.kt:762:17 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
+2026-12-31T22:39:07.1606715Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/screens/settings/SettingsScreen.kt:916:26 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+2026-12-31T22:39:07.1609658Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/screens/settings/StorageSettings.kt:443:22 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+2026-12-31T22:39:07.1611786Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/screens/settings/StorageSettings.kt:449:35 Redundant call of conversion method.
+2026-12-31T22:39:07.1615979Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/theme/Theme.kt:106:5 'constructor(primary: Color, onPrimary: Color, primaryContainer: Color, onPrimaryContainer: Color, inversePrimary: Color, secondary: Color, onSecondary: Color, secondaryContainer: Color, onSecondaryContainer: Color, tertiary: Color, onTertiary: Color, tertiaryContainer: Color, onTertiaryContainer: Color, background: Color, onBackground: Color, surface: Color, onSurface: Color, surfaceVariant: Color, onSurfaceVariant: Color, surfaceTint: Color, inverseSurface: Color, inverseOnSurface: Color, error: Color, onError: Color, errorContainer: Color, onErrorContainer: Color, outline: Color, outlineVariant: Color, scrim: Color, surfaceBright: Color, surfaceDim: Color, surfaceContainer: Color, surfaceContainerHigh: Color, surfaceContainerHighest: Color, surfaceContainerLow: Color, surfaceContainerLowest: Color): ColorScheme' is deprecated. Use constructor with additional 'fixed' container roles.
+2026-12-31T22:39:07.1621401Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/ui/utils/LazyGridSnapLayoutInfoProvider.kt:1:36 Suppression of error 'INVISIBLE_REFERENCE' might compile and work, but the compiler behavior is UNSPECIFIED and WILL NOT BE PRESERVED. Please report your use case to the Kotlin issue tracker instead: https://kotl.in/issue
+2026-12-31T22:39:07.1623579Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/utils/SyncUtils.kt:135:26 Unused return value of 'onEach'. It was coerced to 'Unit' due to a functional parameter type.
+2026-12-31T22:39:07.1625203Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/utils/potoken/PoTokenWebView.kt:298:34 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ResponseBody'.
+2026-12-31T22:39:07.1626722Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/viewmodels/BackupRestoreViewModel.kt:101:9 Unused return value of 'runCatching'.
+2026-12-31T22:39:07.1628420Z w: file:///home/runner/work/testapp2/testapp2/app/src/main/java/io/github/gumlaybeg/op/viewmodels/BackupRestoreViewModel.kt:143:9 Unused return value of 'runCatching'.
+2026-12-31T22:39:16.9808901Z 
+2026-12-31T22:39:16.9848804Z > Task :app:compileReleaseJavaWithJavac
+2026-12-31T22:39:16.9898499Z > Task :app:hiltCollectClassesRelease
+2026-12-31T22:39:17.8749681Z > Task :app:hiltAggregateDepsRelease
+2026-12-31T22:39:17.8750415Z > Task :app:processReleaseJavaRes
+2026-12-31T22:39:21.4741450Z > Task :app:hiltJavaCompileRelease
+2026-12-31T22:39:22.3740808Z > Task :app:transformReleaseClassesWithAsm
+2026-12-31T22:39:23.6754948Z > Task :app:mergeReleaseGeneratedProguardFiles
+2026-12-31T22:39:24.4758333Z > Task :app:mergeReleaseJavaResource
+2026-12-31T22:39:25.5759137Z > Task :app:expandReleaseArtProfileWildcards
+2026-12-31T22:39:28.5745207Z > Task :app:generateReleaseLintVitalReportModel
+2026-12-31T22:39:29.0745554Z > Task :app:produceReleaseComposeMapping
+2026-12-31T22:39:29.7741441Z > Task :app:reportReleaseComposeMappingErrors
+2026-12-31T22:39:29.7742770Z > Task :app:minifyReleaseWithR8 FAILED
+2026-12-31T22:39:59.7758992Z > Task :app:lintVitalAnalyzeRelease
+2026-12-31T22:40:10.3759533Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798756589035.json
+2026-12-31T22:40:10.3778178Z 
+2026-12-31T22:40:10.3779470Z [Incubating] Problems report is available at: file:///home/runner/work/testapp2/testapp2/build/reports/problems/problems-report.html
+2026-12-31T22:40:10.4740266Z 
+2026-12-31T22:40:10.4741715Z FAILURE: Build failed with an exception.
+2026-12-31T22:40:10.4742471Z 
+2026-12-31T22:40:10.4742810Z * What went wrong:
+2026-12-31T22:40:10.4743298Z Execution failed for task ':app:minifyReleaseWithR8'.
+2026-12-31T22:40:10.4744150Z > A failure occurred while executing com.android.build.gradle.internal.tasks.R8Task$R8Runnable
+2026-12-31T22:40:10.4753780Z    > Optimized resource shrinking requires non-final IDs.
+2026-12-31T22:40:10.4754934Z      Suggestion: opt back in to non-final resource IDs by setting android.nonFinalResIds=true in gradle.properties.
+2026-12-31T22:40:10.4756204Z      Alternative: temporarily opt out of optimized resource shrinking until you're ready to migrate by setting android.r8.optimizedResourceShrinking=false
+2026-12-31T22:40:10.4757017Z 
+2026-12-31T22:40:10.4757211Z * Try:
+2026-12-31T22:40:10.4758016Z > Run with --info or --debug option to get more log output.
+2026-12-31T22:40:10.4758721Z > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+2026-12-31T22:40:10.4759436Z > Get more help at https://help.gradle.org.
+2026-12-31T22:40:10.4759806Z 
+2026-12-31T22:40:10.4760079Z * Exception is:
+2026-12-31T22:40:10.4760695Z org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:minifyReleaseWithR8'.
+2026-12-31T22:40:10.4761948Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:135)
+2026-12-31T22:40:10.4763040Z 	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
+2026-12-31T22:40:10.4764137Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:133)
+2026-12-31T22:40:10.4765414Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:121)
+2026-12-31T22:40:10.4766762Z 	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:41)
+2026-12-31T22:40:10.4768573Z 	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+2026-12-31T22:40:10.4770012Z 	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+2026-12-31T22:40:10.4771368Z 	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+2026-12-31T22:40:10.4772524Z 	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+2026-12-31T22:40:10.4773690Z 	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+2026-12-31T22:40:10.4774885Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+2026-12-31T22:40:10.4776073Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+2026-12-31T22:40:10.4777733Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+2026-12-31T22:40:10.4779050Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+2026-12-31T22:40:10.4780432Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+2026-12-31T22:40:10.4781801Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-31T22:40:10.4783055Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-31T22:40:10.4784208Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+2026-12-31T22:40:10.4785350Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-31T22:40:10.4786464Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+2026-12-31T22:40:10.4787814Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+2026-12-31T22:40:10.4789001Z 	at org.gradle.execution.plan.DefaultNodeExecutor.executeLocalTaskNode(DefaultNodeExecutor.java:55)
+2026-12-31T22:40:10.4790029Z 	at org.gradle.execution.plan.DefaultNodeExecutor.execute(DefaultNodeExecutor.java:34)
+2026-12-31T22:40:10.4791121Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:355)
+2026-12-31T22:40:10.4792422Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:343)
+2026-12-31T22:40:10.4793760Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:339)
+2026-12-31T22:40:10.4794984Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
+2026-12-31T22:40:10.4796220Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:339)
+2026-12-31T22:40:10.4797833Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:328)
+2026-12-31T22:40:10.4799114Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
+2026-12-31T22:40:10.4800034Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+2026-12-31T22:40:10.4800895Z 	at org.gradle.execution.plan.DefaultPlanExecutor.process(DefaultPlanExecutor.java:111)
+2026-12-31T22:40:10.4801939Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.executeWithServices(DefaultTaskExecutionGraph.java:146)
+2026-12-31T22:40:10.4803036Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.execute(DefaultTaskExecutionGraph.java:131)
+2026-12-31T22:40:10.4804331Z 	at org.gradle.execution.SelectedTaskExecutionAction.execute(SelectedTaskExecutionAction.java:35)
+2026-12-31T22:40:10.4805528Z 	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:54)
+2026-12-31T22:40:10.4806809Z 	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:43)
+2026-12-31T22:40:10.4808519Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+2026-12-31T22:40:10.4809881Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+2026-12-31T22:40:10.4811228Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-31T22:40:10.4812333Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-31T22:40:10.4813642Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+2026-12-31T22:40:10.4814831Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-31T22:40:10.4815988Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+2026-12-31T22:40:10.4817310Z 	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor.execute(BuildOperationFiringBuildWorkerExecutor.java:40)
+2026-12-31T22:40:10.4818854Z 	at org.gradle.internal.build.DefaultBuildLifecycleController.lambda$executeTasks$10(DefaultBuildLifecycleController.java:313)
+2026-12-31T22:40:10.4820132Z 	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:276)
+2026-12-31T22:40:10.4822893Z 	at org.gradle.internal.model.StateTransitionController.lambda$tryTransition$8(StateTransitionController.java:187)
+2026-12-31T22:40:10.4849192Z 	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:45)
+2026-12-31T22:40:10.4849994Z 56 actionable tasks: 56 executed
+2026-12-31T22:40:10.4875780Z 	at org.gradle.internal.model.StateTransitionController.tryTransition(StateTransitionController.java:187)
+2026-12-31T22:40:10.4896135Z 	at org.gradle.internal.build.DefaultBuildLifecycleController.executeTasks(DefaultBuildLifecycleController.java:304)
+2026-12-31T22:40:10.4897787Z 	at org.gradle.internal.build.DefaultBuildWorkGraphController$DefaultBuildWorkGraph.runWork(DefaultBuildWorkGraphController.java:220)
+2026-12-31T22:40:10.4899226Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$withLocksAcquired$0(DefaultWorkerLeaseService.java:269)
+2026-12-31T22:40:10.4910563Z 	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:42)
+2026-12-31T22:40:10.4916948Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:267)
+2026-12-31T22:40:10.4923645Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:259)
+2026-12-31T22:40:10.4924875Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)
+2026-12-31T22:40:10.4926136Z 	at org.gradle.composite.internal.DefaultBuildController.doRun(DefaultBuildController.java:181)
+2026-12-31T22:40:10.4927134Z 	at org.gradle.composite.internal.DefaultBuildController.access$000(DefaultBuildController.java:50)
+2026-12-31T22:40:10.4928560Z 	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.lambda$run$0(DefaultBuildController.java:198)
+2026-12-31T22:40:10.4929773Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
+2026-12-31T22:40:10.4930919Z 	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.run(DefaultBuildController.java:198)
+2026-12-31T22:40:10.4932110Z 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+2026-12-31T22:40:10.4933146Z 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+2026-12-31T22:40:10.4934463Z Caused by: org.gradle.workers.internal.DefaultWorkerExecutor$WorkExecutionException: A failure occurred while executing com.android.build.gradle.internal.tasks.R8Task$R8Runnable
+2026-12-31T22:40:10.4935936Z 	at org.gradle.workers.internal.DefaultWorkerExecutor$WorkItemExecution.waitForCompletion(DefaultWorkerExecutor.java:289)
+2026-12-31T22:40:10.4937150Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.lambda$waitForItemsAndGatherFailures$2(DefaultAsyncWorkTracker.java:130)
+2026-12-31T22:40:10.4938331Z 	at org.gradle.internal.Factories$1.create(Factories.java:30)
+2026-12-31T22:40:10.4939230Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$withoutLocks$2(DefaultWorkerLeaseService.java:344)
+2026-12-31T22:40:10.4940292Z 	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:42)
+2026-12-31T22:40:10.4941516Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLocks(DefaultWorkerLeaseService.java:342)
+2026-12-31T22:40:10.4952199Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLocks(DefaultWorkerLeaseService.java:326)
+2026-12-31T22:40:10.4953613Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLock(DefaultWorkerLeaseService.java:331)
+2026-12-31T22:40:10.4955043Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForItemsAndGatherFailures(DefaultAsyncWorkTracker.java:126)
+2026-12-31T22:40:10.4956316Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForItemsAndGatherFailures(DefaultAsyncWorkTracker.java:92)
+2026-12-31T22:40:10.4957758Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForAll(DefaultAsyncWorkTracker.java:78)
+2026-12-31T22:40:10.4959953Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForCompletion(DefaultAsyncWorkTracker.java:66)
+2026-12-31T22:40:10.4961085Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:267)
+2026-12-31T22:40:10.4962050Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:29)
+2026-12-31T22:40:10.4963090Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:26)
+2026-12-31T22:40:10.4964190Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-31T22:40:10.4965329Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-31T22:40:10.5018812Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+2026-12-31T22:40:10.5048195Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-31T22:40:10.5096971Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:47)
+2026-12-31T22:40:10.5134899Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:244)
+2026-12-31T22:40:10.5158599Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:227)
+2026-12-31T22:40:10.5178884Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:210)
+2026-12-31T22:40:10.5188481Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:176)
+2026-12-31T22:40:10.5199086Z 	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:110)
+2026-12-31T22:40:10.5228488Z 	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:47)
+2026-12-31T22:40:10.5244306Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:64)
+2026-12-31T22:40:10.5278323Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:61)
+2026-12-31T22:40:10.5288780Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+2026-12-31T22:40:10.5318624Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+2026-12-31T22:40:10.5328496Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-31T22:40:10.5354667Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-31T22:40:10.5356467Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+2026-12-31T22:40:10.5388455Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-31T22:40:10.5418689Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+2026-12-31T22:40:10.5420222Z 	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:61)
+2026-12-31T22:40:10.5428393Z 	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:47)
+2026-12-31T22:40:10.5448715Z 	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
+2026-12-31T22:40:10.5449821Z 	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
+2026-12-31T22:40:10.5451176Z 	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+2026-12-31T22:40:10.5452233Z 	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:51)
+2026-12-31T22:40:10.5453357Z 	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:29)
+2026-12-31T22:40:10.5454612Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:70)
+2026-12-31T22:40:10.5455859Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:40)
+2026-12-31T22:40:10.5457736Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:25)
+2026-12-31T22:40:10.5459577Z 	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:62)
+2026-12-31T22:40:10.5460880Z 	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:27)
+2026-12-31T22:40:10.5462208Z 	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
+2026-12-31T22:40:10.5463583Z 	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
+2026-12-31T22:40:10.5464936Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:39)
+2026-12-31T22:40:10.5466137Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:28)
+2026-12-31T22:40:10.5467240Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:25)
+2026-12-31T22:40:10.5468496Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:192)
+2026-12-31T22:40:10.5469666Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:76)
+2026-12-31T22:40:10.5470538Z 	at org.gradle.internal.Either$Right.fold(Either.java:176)
+2026-12-31T22:40:10.5471268Z 	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+2026-12-31T22:40:10.5472121Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:74)
+2026-12-31T22:40:10.5473122Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:49)
+2026-12-31T22:40:10.5474118Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:46)
+2026-12-31T22:40:10.5475245Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:35)
+2026-12-31T22:40:10.5476388Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+2026-12-31T22:40:10.5477635Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+2026-12-31T22:40:10.5478708Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+2026-12-31T22:40:10.5479729Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+2026-12-31T22:40:10.5481000Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+2026-12-31T22:40:10.5482486Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+2026-12-31T22:40:10.5483950Z 	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:49)
+2026-12-31T22:40:10.5485514Z 	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:27)
+2026-12-31T22:40:10.5486796Z 	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:71)
+2026-12-31T22:40:10.5488642Z 	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:39)
+2026-12-31T22:40:10.5489868Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:63)
+2026-12-31T22:40:10.5491012Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:34)
+2026-12-31T22:40:10.5492013Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:25)
+2026-12-31T22:40:10.5492854Z 	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:64)
+2026-12-31T22:40:10.5493767Z 	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:42)
+2026-12-31T22:40:10.5494904Z 	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:77)
+2026-12-31T22:40:10.5496439Z 	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:46)
+2026-12-31T22:40:10.5498045Z 	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.executeWithNonEmptySources(AbstractSkipEmptyWorkStep.java:133)
+2026-12-31T22:40:10.5499348Z 	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:59)
+2026-12-31T22:40:10.5500503Z 	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:36)
+2026-12-31T22:40:10.5501764Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+2026-12-31T22:40:10.5503168Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:36)
+2026-12-31T22:40:10.5504375Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:23)
+2026-12-31T22:40:10.5505559Z 	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:77)
+2026-12-31T22:40:10.5506855Z 	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:43)
+2026-12-31T22:40:10.5508119Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:25)
+2026-12-31T22:40:10.5509366Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$execute$0(AssignMutableWorkspaceStep.java:35)
+2026-12-31T22:40:10.5510606Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:305)
+2026-12-31T22:40:10.5511746Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:31)
+2026-12-31T22:40:10.5512976Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:22)
+2026-12-31T22:40:10.5514111Z 	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+2026-12-31T22:40:10.5515174Z 	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+2026-12-31T22:40:10.5516410Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+2026-12-31T22:40:10.5518034Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+2026-12-31T22:40:10.5519474Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+2026-12-31T22:40:10.5520709Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+2026-12-31T22:40:10.5521873Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+2026-12-31T22:40:10.5522875Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:44)
+2026-12-31T22:40:10.5523809Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:31)
+2026-12-31T22:40:10.5524791Z 	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
+2026-12-31T22:40:10.5526147Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
+2026-12-31T22:40:10.5527052Z 	... 61 more
+2026-12-31T22:40:10.5527871Z Caused by: java.lang.IllegalStateException: Optimized resource shrinking requires non-final IDs.
+2026-12-31T22:40:10.5528890Z Suggestion: opt back in to non-final resource IDs by setting android.nonFinalResIds=true in gradle.properties.
+2026-12-31T22:40:10.5530075Z Alternative: temporarily opt out of optimized resource shrinking until you're ready to migrate by setting android.r8.optimizedResourceShrinking=false
+2026-12-31T22:40:10.5531163Z 	at com.android.build.gradle.internal.tasks.R8Task$Companion.shrink(R8Task.kt:660)
+2026-12-31T22:40:10.5532024Z 	at com.android.build.gradle.internal.tasks.R8Task$R8Runnable.execute(R8Task.kt:807)
+2026-12-31T22:40:10.5532901Z 	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:68)
+2026-12-31T22:40:10.5533880Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:64)
+2026-12-31T22:40:10.5534912Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:61)
+2026-12-31T22:40:10.5535957Z 	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:102)
+2026-12-31T22:40:10.5537023Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:61)
+2026-12-31T22:40:10.5538207Z 	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
+2026-12-31T22:40:10.5539016Z 	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
+2026-12-31T22:40:10.5540140Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+2026-12-31T22:40:10.5541524Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+2026-12-31T22:40:10.5542827Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-31T22:40:10.5543927Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-31T22:40:10.5545081Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+2026-12-31T22:40:10.5546212Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-31T22:40:10.5547372Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+2026-12-31T22:40:10.5549104Z 	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
+2026-12-31T22:40:10.5550052Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:58)
+2026-12-31T22:40:10.5551087Z 	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:176)
+2026-12-31T22:40:10.5552167Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:194)
+2026-12-31T22:40:10.5554022Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$700(DefaultConditionalExecutionQueue.java:127)
+2026-12-31T22:40:10.5555193Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:169)
+2026-12-31T22:40:10.5556189Z 	at org.gradle.internal.Factories$1.create(Factories.java:30)
+2026-12-31T22:40:10.5557048Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$withLocksAcquired$0(DefaultWorkerLeaseService.java:269)
+2026-12-31T22:40:10.5558257Z 	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:42)
+2026-12-31T22:40:10.5559283Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:267)
+2026-12-31T22:40:10.5560291Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:259)
+2026-12-31T22:40:10.5561255Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)
+2026-12-31T22:40:10.5562312Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:132)
+2026-12-31T22:40:10.5563416Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:164)
+2026-12-31T22:40:10.5564541Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:133)
+2026-12-31T22:40:10.5565372Z 	... 2 more
+2026-12-31T22:40:10.5565524Z 
+2026-12-31T22:40:10.5565531Z 
+2026-12-31T22:40:10.5565719Z BUILD FAILED in 3m 48s
+2026-12-31T22:40:10.8681306Z ##[error]Process completed with exit code 1.
+2026-12-31T22:40:10.8733112Z ##[group]Run rm -f "$RUNNER_TEMP/release.keystore"
+2026-12-31T22:40:10.8733484Z [36;1mrm -f "$RUNNER_TEMP/release.keystore"[0m
+2026-12-31T22:40:10.8762137Z shell: /usr/bin/bash -e {0}
+2026-12-31T22:40:10.8762411Z env:
+2026-12-31T22:40:10.8762718Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-31T22:40:10.8763170Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-31T22:40:10.8763533Z   MAVEN_ARGS: -ntp
+2026-12-31T22:40:10.8763787Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-31T22:40:10.8764110Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-31T22:40:10.8764390Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-31T22:40:10.8764714Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-31T22:40:10.8765109Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-31T22:40:10.8765496Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-31T22:40:10.8765898Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-31T22:40:10.8766144Z ##[endgroup]
+2026-12-31T22:40:10.8928186Z Post job cleanup.
+2026-12-31T22:40:11.0815494Z ##[warning]This job uses deprecated functionality from the 'gradle/actions/setup-gradle' action. Consult the Job Summary for more details.
+2026-12-31T22:40:11.0818521Z DEPRECATION: The `gradle-home-cache-cleanup` input parameter has been replaced by `cache-cleanup`. See https://github.com/gradle/actions/blob/main/docs/deprecation-upgrade-guide.md#the-gradle-home-cache-cleanup-input-parameter-has-been-replaced-by-cache-cleanup
+2026-12-31T22:40:11.0819771Z In post-action step
+2026-12-31T22:40:11.0820499Z ##[group]Stopping Gradle daemons
+2026-12-31T22:40:11.0821162Z Stopping Gradle daemons for /home/runner/.gradle/wrapper/dists/gradle-9.3.1-bin/23ovyewtku6u96viwx3xl3oks/gradle-9.3.1
+2026-12-31T22:40:11.0826771Z [command]/home/runner/.gradle/wrapper/dists/gradle-9.3.1-bin/23ovyewtku6u96viwx3xl3oks/gradle-9.3.1/bin/gradle --stop
+2026-12-31T22:40:11.5804367Z No Gradle daemons are running.
+2026-12-31T22:40:11.5879739Z ##[endgroup]
+2026-12-31T22:40:11.5899625Z ##[group]Provision Gradle >= 9.3.1
+2026-12-31T22:40:14.0051329Z Gradle version 9.9.4 is available at /usr/bin/gradle and >= 9.3.1. Not installing.
+2026-12-31T22:40:14.0052381Z ##[endgroup]
+2026-12-31T22:40:14.0053495Z ##[group]Executing Gradle to clean up caches
+2026-12-31T22:40:14.0054009Z Cleaning up caches last used before 1798756581795
+2026-12-31T22:40:14.0056462Z [command]/usr/bin/gradle -g /home/runner/.gradle -I init.gradle --info --no-daemon --no-scan --build-cache -DGITHUB_DEPENDENCY_GRAPH_ENABLED=false -DGRADLE_ACTIONS_SKIP_BUILD_RESULT_CAPTURE=true noop
+2026-12-31T22:40:14.3017012Z Initialized native services in: /home/runner/.gradle/native
+2026-12-31T22:40:14.3034169Z Initialized jansi services in: /home/runner/.gradle/native
+2026-12-31T22:40:14.4288428Z The current JVM process isn't compatible with build requirement. The maximum heap size is insufficient.
+2026-12-31T22:40:14.4289439Z 
+2026-12-31T22:40:14.5234570Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-12-31T22:40:14.5251494Z Starting process 'Gradle build daemon'. Working directory: /home/runner/.gradle/daemon/9.9.4 Command: /usr/lib/jvm/temurin-21-jdk-amd64/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.prefs/java.util.prefs=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED --add-opens=java.base/java.nio.charset=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.xml/javax.xml.namespace=ALL-UNNAMED --add-opens=java.base/java.time=ALL-UNNAMED -XX:MaxMetaspaceSize=384m -XX:+HeapDumpOnOutOfMemoryError -Xms256m -Xmx512m -Dfile.encoding=UTF-8 -Duser.country -Duser.language=en -Duser.variant -cp /usr/share/gradle-9.9.4/lib/gradle-daemon-main-9.9.4.jar -javaagent:/usr/share/gradle-9.9.4/lib/agents/gradle-instrumentation-agent-9.9.4.jar org.gradle.launcher.daemon.bootstrap.GradleDaemon 9.9.4
+2026-12-31T22:40:14.6243094Z Successfully started process 'Gradle build daemon'
+2026-12-31T22:40:16.7231197Z An attempt to start the daemon took 2.112 secs.
+2026-12-31T22:40:16.7233475Z The client will now receive all logging from the daemon (pid: 3234). The daemon log file: /home/runner/.gradle/daemon/9.9.4/daemon-3234.out.log
+2026-12-31T22:40:16.7236757Z Daemon will be stopped at the end of the build 
+2026-12-31T22:40:17.2246962Z Using 4 worker leases.
+2026-12-31T22:40:17.2265434Z Operational build model parameters: {cachingModelBuilding=false, configurationCache=false, configurationCacheDisabledReason=null, configurationCacheParallelLoad=false, configurationCacheParallelStore=false, configureOnDemand=false, invalidateCoupledProjects=false, isolatedProjects=false, isolatedProjectsDiagnostics=false, isolatedProjectsDangerouslyIgnoreProblems=false, modelAsProjectDependency=false, modelBuilding=false, parallelModelBuilding=false, parallelProjectConfiguration=false, parallelProjectExecution=false, vintage=true}
+2026-12-31T22:40:17.6250465Z Received JVM installation metadata from '/usr/lib/jvm/temurin-21-jdk-amd64': {JAVA_HOME=/usr/lib/jvm/temurin-21-jdk-amd64, JAVA_VERSION=21.0.13.1, JAVA_VENDOR=Eclipse Adoptium, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=21.0.13.1+2-LTS, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=21.0.13.1+2-LTS, VM_VENDOR=Eclipse Adoptium, OS_ARCH=amd64}
+2026-12-31T22:40:17.8231736Z Watching the file system is configured to be enabled if available
+2026-12-31T22:40:17.8232531Z Now considering [/home/runner/work/_temp/dummy-cleanup-project] as hierarchies to watch
+2026-12-31T22:40:17.8233066Z File system watching is active
+2026-12-31T22:40:18.2250567Z Caching disabled for Groovy DSL script compilation (cp_init) because:
+2026-12-31T22:40:18.2258264Z   Build cache is disabled
+2026-12-31T22:40:18.2258909Z   Not worth caching.
+2026-12-31T22:40:18.2259659Z Compiling initialization script '/home/runner/work/_temp/dummy-cleanup-project/init.gradle' using SubsetScriptTransformer.
+2026-12-31T22:40:18.8239827Z Caching disabled for Groovy DSL script compilation (init) because:
+2026-12-31T22:40:18.8240557Z   Build cache is disabled
+2026-12-31T22:40:18.8249187Z   Not worth caching.
+2026-12-31T22:40:18.8249999Z Compiling initialization script '/home/runner/work/_temp/dummy-cleanup-project/init.gradle' using BuildScriptTransformer.
+2026-12-31T22:40:19.2259309Z Caching disabled for Groovy DSL script compilation (cp_init) because:
+2026-12-31T22:40:19.2288549Z   Build cache is disabled
+2026-12-31T22:40:19.2325711Z   Not worth caching.
+2026-12-31T22:40:19.2339251Z Compiling initialization script '/home/runner/.gradle/init.d/gradle-actions.build-result-capture.init.gradle' using SubsetScriptTransformer.
+2026-12-31T22:40:19.8255480Z Caching disabled for Groovy DSL script compilation (init) because:
+2026-12-31T22:40:19.8256620Z   Build cache is disabled
+2026-12-31T22:40:19.8257276Z   Not worth caching.
+2026-12-31T22:40:19.8258571Z Compiling initialization script '/home/runner/.gradle/init.d/gradle-actions.build-result-capture.init.gradle' using BuildScriptTransformer.
+2026-12-31T22:40:20.1237990Z gradle/actions: Not capturing build results
+2026-12-31T22:40:20.1259188Z Caching disabled for Groovy DSL script compilation (cp_init) because:
+2026-12-31T22:40:20.1268716Z   Build cache is disabled
+2026-12-31T22:40:20.1269539Z   Not worth caching.
+2026-12-31T22:40:20.1270844Z Compiling initialization script '/home/runner/.gradle/init.d/gradle-actions.github-dependency-graph.init.gradle' using SubsetScriptTransformer.
+2026-12-31T22:40:20.2246098Z Caching disabled for Groovy DSL script compilation (init) because:
+2026-12-31T22:40:20.2247072Z   Build cache is disabled
+2026-12-31T22:40:20.2247879Z   Not worth caching.
+2026-12-31T22:40:20.2248906Z Compiling initialization script '/home/runner/.gradle/init.d/gradle-actions.github-dependency-graph.init.gradle' using BuildScriptTransformer.
+2026-12-31T22:40:20.2250022Z Caching disabled for Groovy DSL script compilation (cp_init) because:
+2026-12-31T22:40:20.2250642Z   Build cache is disabled
+2026-12-31T22:40:20.2251122Z   Not worth caching.
+2026-12-31T22:40:20.2252859Z Compiling initialization script '/home/runner/.gradle/init.d/gradle-actions.inject-develocity.init.gradle' using SubsetScriptTransformer.
+2026-12-31T22:40:20.8264085Z Caching disabled for Groovy DSL script compilation (init) because:
+2026-12-31T22:40:20.8278833Z   Build cache is disabled
+2026-12-31T22:40:20.8302897Z   Not worth caching.
+2026-12-31T22:40:20.8327793Z Compiling initialization script '/home/runner/.gradle/init.d/gradle-actions.inject-develocity.init.gradle' using BuildScriptTransformer.
+2026-12-31T22:40:21.0262158Z Starting Build
+2026-12-31T22:40:21.0264922Z Caching disabled for Groovy DSL script compilation (cp_settings) because:
+2026-12-31T22:40:21.0265925Z   Build cache is disabled
+2026-12-31T22:40:21.0266421Z   Not worth caching.
+2026-12-31T22:40:21.0267158Z Compiling settings file '/home/runner/work/_temp/dummy-cleanup-project/settings.gradle' using SubsetScriptTransformer.
+2026-12-31T22:40:21.0268388Z Caching disabled for Groovy DSL script compilation (settings) because:
+2026-12-31T22:40:21.0269120Z   Build cache is disabled
+2026-12-31T22:40:21.0269615Z   Not worth caching.
+2026-12-31T22:40:21.0270366Z Compiling settings file '/home/runner/work/_temp/dummy-cleanup-project/settings.gradle' using BuildScriptTransformer.
+2026-12-31T22:40:21.1244191Z Settings evaluated using settings file '/home/runner/work/_temp/dummy-cleanup-project/settings.gradle'.
+2026-12-31T22:40:21.1245465Z Using local directory build cache for the root build (location = /home/runner/.gradle/caches/build-cache-1, remove unused entries = older than 2026-12-31 22:36:21 UTC).
+2026-12-31T22:40:21.1246328Z Projects loaded. Root project using build file '/home/runner/work/_temp/dummy-cleanup-project/build.gradle'.
+2026-12-31T22:40:21.2261412Z Included projects: [root project 'dummy-cleanup-project']
+2026-12-31T22:40:21.4231212Z 
+2026-12-31T22:40:21.4261132Z > Configure project :
+2026-12-31T22:40:21.4262362Z Evaluating root project 'dummy-cleanup-project' using build file '/home/runner/work/_temp/dummy-cleanup-project/build.gradle'.
+2026-12-31T22:40:21.4263331Z Caching disabled for Groovy DSL script compilation (cp_proj) because:
+2026-12-31T22:40:21.4263856Z   Not worth caching.
+2026-12-31T22:40:21.4264545Z Compiling build file '/home/runner/work/_temp/dummy-cleanup-project/build.gradle' using SubsetScriptTransformer.
+2026-12-31T22:40:21.4265494Z Caching disabled for Groovy DSL script compilation (proj) because:
+2026-12-31T22:40:21.4266058Z   Not worth caching.
+2026-12-31T22:40:21.4266707Z Compiling build file '/home/runner/work/_temp/dummy-cleanup-project/build.gradle' using BuildScriptTransformer.
+2026-12-31T22:40:21.4268159Z All projects evaluated.
+2026-12-31T22:40:21.4268659Z Task name matched 'noop'
+2026-12-31T22:40:21.4269287Z Selected primary task 'noop' from project :
+2026-12-31T22:40:21.4269798Z Tasks to be executed: [task ':noop']
+2026-12-31T22:40:21.4270245Z Tasks that were excluded: []
+2026-12-31T22:40:21.4270877Z Resolve mutations for :noop (Thread[#52,Execution worker Thread 2,5,main]) started.
+2026-12-31T22:40:21.4271537Z :noop (Thread[#52,Execution worker Thread 2,5,main]) started.
+2026-12-31T22:40:21.4271912Z 
+2026-12-31T22:40:21.4272097Z > Task :noop UP-TO-DATE
+2026-12-31T22:40:21.4272593Z Skipping task ':noop' as it has no actions.
+2026-12-31T22:40:21.5231248Z 
+2026-12-31T22:40:21.5233852Z BUILD SUCCESSFUL in 7s
+2026-12-31T22:40:21.5238297Z Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html
+2026-12-31T22:40:21.5241030Z jars (/home/runner/.gradle/caches/jars-9) cleanup deleted 0 files/directories.
+2026-12-31T22:40:21.5242623Z jars (/home/runner/.gradle/caches/jars-9) removing files not accessed on or after Thu Dec 31 22:36:21 UTC 2026.
+2026-12-31T22:40:21.5244753Z jars (/home/runner/.gradle/caches/jars-9) cleanup deleted 0 files/directories.
+2026-12-31T22:40:21.5245728Z jars (/home/runner/.gradle/caches/jars-9) cleaned up in 0.004 secs.
+2026-12-31T22:40:21.5246401Z artifact cache (/home/runner/.gradle/caches/modules-2) cleanup deleted 0 files/directories.
+2026-12-31T22:40:21.5247081Z artifact cache (/home/runner/.gradle/caches/modules-2) [subdir: /home/runner/.gradle/caches/modules-2/resources-2.1] cleanup deleted 0 files/directories.
+2026-12-31T22:40:21.5248336Z artifact cache (/home/runner/.gradle/caches/modules-2) [subdir: /home/runner/.gradle/caches/modules-2/resources-2.1] removing files not accessed on or after Thu Dec 31 22:36:21 UTC 2026.
+2026-12-31T22:40:21.5249587Z artifact cache (/home/runner/.gradle/caches/modules-2) [subdir: /home/runner/.gradle/caches/modules-2/resources-2.1] cleanup deleted 0 files/directories.
+2026-12-31T22:40:21.5251060Z artifact cache (/home/runner/.gradle/caches/modules-2) [subdir: /home/runner/.gradle/caches/modules-2/files-2.1] cleanup deleted 0 files/directories.
+2026-12-31T22:40:21.5252462Z artifact cache (/home/runner/.gradle/caches/modules-2) [subdir: /home/runner/.gradle/caches/modules-2/files-2.1] removing files not accessed on or after Thu Dec 31 22:36:21 UTC 2026.
+2026-12-31T22:40:21.5833826Z artifact cache (/home/runner/.gradle/caches/modules-2) [subdir: /home/runner/.gradle/caches/modules-2/files-2.1] cleanup deleted 0 files/directories.
+2026-12-31T22:40:21.5836152Z artifact cache (/home/runner/.gradle/caches/modules-2) [subdir: /home/runner/.gradle/caches/modules-2/metadata-2.107] cleanup deleted 0 files/directories.
+2026-12-31T22:40:21.5838569Z artifact cache (/home/runner/.gradle/caches/modules-2) cleanup deleted 0 files/directories.
+2026-12-31T22:40:21.5839391Z artifact cache (/home/runner/.gradle/caches/modules-2) cleaned up in 0.108 secs.
+2026-12-31T22:40:21.6710617Z ##[endgroup]
+2026-12-31T22:40:21.6711210Z ##[group]Caching Gradle state
+2026-12-31T22:40:21.7181403Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/testapp2/testapp2 --files-from manifest.txt --use-compress-program zstdmt
+2026-12-31T22:40:21.7182617Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/testapp2/testapp2 --files-from manifest.txt --use-compress-program zstdmt
+2026-12-31T22:40:22.2548138Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/testapp2/testapp2 --files-from manifest.txt --use-compress-program zstdmt
+2026-12-31T22:40:22.2945136Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/testapp2/testapp2 --files-from manifest.txt --use-compress-program zstdmt
+2026-12-31T22:40:22.3058197Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/testapp2/testapp2 --files-from manifest.txt --use-compress-program zstdmt
+2026-12-31T22:40:22.6863980Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/testapp2/testapp2 --files-from manifest.txt --use-compress-program zstdmt
+2026-12-31T22:40:23.0501602Z Sent 70156 of 70156 (100.0%), 0.1 MBs/sec
+2026-12-31T22:40:23.1237768Z Sent 110232 of 110232 (100.0%), 0.2 MBs/sec
+2026-12-31T22:40:23.1408254Z Sent 153869 of 153869 (100.0%), 0.3 MBs/sec
+2026-12-31T22:40:23.3819188Z Saved cache entry with key gradle-groovy-dsl-v1-4342b2db0997ba2ff9874d6efbb683e1 from /home/runner/.gradle/caches/*/groovy-dsl/*/ in 1119ms
+2026-12-31T22:40:23.3979313Z Saved cache entry with key gradle-instrumented-jars-v1-5e17df616b0eb2cc2b4ef8b1a254ba93 from /home/runner/.gradle/caches/jars-*/*/ in 1203ms
+2026-12-31T22:40:23.4390610Z Saved cache entry with key gradle-kotlin-dsl-v1-d7f76373af2be3386caa4b7020253eca from /home/runner/.gradle/caches/*/kotlin-dsl/accessors/*/,/home/runner/.gradle/caches/*/kotlin-dsl/scripts/*/ in 1202ms
+2026-12-31T22:40:23.4392634Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/testapp2/testapp2 --files-from manifest.txt --use-compress-program zstdmt
+2026-12-31T22:40:23.5873487Z Sent 2146641 of 136364369 (1.6%), 2.0 MBs/sec
+2026-12-31T22:40:23.6638838Z Sent 10420224 of 41993394 (24.8%), 9.9 MBs/sec
+2026-12-31T22:40:24.5860804Z Sent 2146641 of 136364369 (1.6%), 1.0 MBs/sec
+2026-12-31T22:40:24.5956416Z Sent 41993394 of 41993394 (100.0%), 20.7 MBs/sec
+2026-12-31T22:40:24.8820664Z Saved cache entry with key gradle-generated-gradle-jars-v1-cb4b032a7d08b9bf1e84e9eacaebcc29 from /home/runner/.gradle/caches/9.3.1/generated-gradle-jars/gradle-api-9.3.1.jar in 3191ms
+2026-12-31T22:40:25.0379623Z Sent 136364369 of 136364369 (100.0%), 52.9 MBs/sec
+2026-12-31T22:40:25.3279564Z Saved cache entry with key gradle-wrapper-zips-v1-8c0de4c6bda6041d6e054bf825a89c98 from /home/runner/.gradle/wrapper/dists/gradle-9.3.1-bin/23ovyewtku6u96viwx3xl3oks in 3634ms
+2026-12-31T22:40:25.5618268Z Sent 0 of 519994535 (0.0%), 0.0 MBs/sec
+2026-12-31T22:40:26.5614358Z Sent 0 of 519994535 (0.0%), 0.0 MBs/sec
+2026-12-31T22:40:26.6149275Z Sent 0 of 214541520 (0.0%), 0.0 MBs/sec
+2026-12-31T22:40:27.5622676Z Sent 519994535 of 519994535 (100.0%), 165.3 MBs/sec
+2026-12-31T22:40:27.6168988Z Sent 13214928 of 214541520 (6.2%), 6.3 MBs/sec
+2026-12-31T22:40:27.9329047Z Saved cache entry with key gradle-dependencies-v1-f0861a6b0bfd13e562620c0a1dae09b2 from /home/runner/.gradle/caches/modules-*/files-*/*/*/*/* in 5760ms
+2026-12-31T22:40:28.0178161Z Sent 214541520 of 214541520 (100.0%), 85.1 MBs/sec
+2026-12-31T22:40:28.3342775Z Saved cache entry with key gradle-transforms-v1-16906afed5367d14f36b0445f65fd9fd from /home/runner/.gradle/caches/transforms-4/*/,/home/runner/.gradle/caches/*/transforms/*/ in 5463ms
+2026-12-31T22:40:28.6275142Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/testapp2/testapp2 --files-from manifest.txt --use-compress-program zstdmt
+2026-12-31T22:40:30.0253725Z Sent 8573330 of 8573330 (100.0%), 8.2 MBs/sec
+2026-12-31T22:40:30.4692722Z Saved cache entry with key gradle-home-v1|Linux-X64|build-release[c4346d2f90cb10f39259e32865a43598]-fb9788d4a989b1b6ff225240646bf30bacf064a3 from /home/runner/.gradle/caches,/home/runner/.gradle/notifications,/home/runner/.gradle/.setup-gradle in 1853ms
+2026-12-31T22:40:30.4694320Z ##[endgroup]
+2026-12-31T22:40:30.4702057Z Generating Job Summary
+2026-12-31T22:40:30.4712754Z Completed post-action step
+2026-12-31T22:40:30.4932607Z Post job cleanup.
+2026-12-31T22:40:30.6051210Z Post job cleanup.
+2026-12-31T22:40:30.6736163Z [command]/usr/bin/git version
+2026-12-31T22:40:30.6775276Z git version 2.56.1
+2026-12-31T22:40:30.6821391Z Temporarily overriding HOME='/home/runner/work/_temp/b9d12575-f82d-48b4-943e-0fd869f833eb' before making global git config changes
+2026-12-31T22:40:30.6822756Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T22:40:30.6824130Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/testapp2/testapp2
+2026-12-31T22:40:30.6858305Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T22:40:30.6910247Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T22:40:30.7133307Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T22:40:30.7150801Z http.https://github.com/.extraheader
+2026-12-31T22:40:30.7170179Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-31T22:40:30.7191670Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T22:40:30.7386736Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T22:40:30.7407118Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T22:40:30.7704424Z Cleaning up orphan processes
+2026-12-31T22:40:30.7946929Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, gradle/actions/setup-gradle@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
