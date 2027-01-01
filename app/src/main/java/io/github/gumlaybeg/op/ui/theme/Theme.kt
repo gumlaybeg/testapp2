@@ -24,7 +24,10 @@ import com.google.material.color.hct.Hct
 import com.google.material.color.scheme.SchemeTonalSpot
 import com.google.material.color.score.Score
 import ui.feice.mochi.effect.overscroll.ProvideMochiOverscroll
-import ui.feice.mochi.ios.MochiIosTheme
+import ui.feice.mochi.m3.Material
+import ui.feice.mochi.theme.MochiLookColors
+import ui.feice.mochi.theme.MochiLooks
+import ui.feice.mochi.theme.MochiTheme
 
 val DefaultThemeColor = Color(0xFF4285F4)
 
@@ -53,6 +56,17 @@ fun OpenTuneTheme(
         }
     }
 
+    val mochiLook = remember(themeColor, pureBlack) {
+        MochiLooks.Material.customize {
+            colors = if (themeColor == DefaultThemeColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                MochiLookColors.wallpaper(tonalSurfaces = true)
+            } else {
+                MochiLookColors.seed(color = themeColor, tonalSurfaces = true)
+            }
+            pureBlackDark = pureBlack
+        }
+    }
+
     val motionScheme = if (expressive) {
         MotionScheme.expressive()
     } else {
@@ -65,11 +79,9 @@ fun OpenTuneTheme(
         shapes = MaterialTheme.shapes,
         motionScheme = motionScheme,
     ) {
-        MochiIosTheme(
+        MochiTheme(
+            look = mochiLook,
             isDark = darkTheme,
-            pureBlackDark = pureBlack,
-            glass = true,
-            blur = true,
         ) {
             ProvideMochiOverscroll {
                 content()

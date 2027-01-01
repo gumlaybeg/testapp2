@@ -4,6 +4,7 @@
  */
 package io.github.gumlaybeg.op.innertube.models
 
+import io.github.gumlaybeg.op.ui.utils.upgradeThumbnailUrl
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonNames
@@ -22,7 +23,11 @@ data class ThumbnailRenderer(
         val thumbnailCrop: String?,
         val thumbnailScale: String?,
     ) {
-        fun getThumbnailUrl() = thumbnail.thumbnails.lastOrNull()?.url
+        fun getThumbnailUrl(): String? =
+            thumbnail.thumbnails
+                .maxByOrNull { (it.width ?: 0) * (it.height ?: 0) }
+                ?.url
+                ?.upgradeThumbnailUrl(1200)
     }
 
     @Serializable

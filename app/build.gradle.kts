@@ -112,7 +112,8 @@ dependencies {
     implementation(libs.material3)
     implementation(libs.mochi.compose)
     implementation(libs.mochi.material3)
-    implementation(libs.mochi.ios)
+    implementation(libs.mochi.m3)
+    // implementation(libs.mochi.ios) // Replaced by MochiLooks.Material
     implementation(libs.palette)
     implementation(projects.materialColorUtilities)
 

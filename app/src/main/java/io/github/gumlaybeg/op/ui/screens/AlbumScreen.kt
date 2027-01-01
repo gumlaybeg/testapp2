@@ -117,6 +117,7 @@ import io.github.gumlaybeg.op.db.entities.AlbumWithSongs
 import io.github.gumlaybeg.op.extensions.togglePlayPause
 import io.github.gumlaybeg.op.playback.ExoDownloadService
 import io.github.gumlaybeg.op.playback.queues.LocalAlbumRadio
+import io.github.gumlaybeg.op.ui.utils.upgradeThumbnailUrl
 import io.github.gumlaybeg.op.ui.component.LocalMenuState
 import io.github.gumlaybeg.op.ui.component.SongListItem
 import io.github.gumlaybeg.op.ui.component.YouTubeGridItem
@@ -1026,7 +1027,7 @@ private fun AlbumExpressiveShimmer() {
 suspend fun saveAlbumImageToGallery(context: Context, imageUrl: String, albumTitle: String) {
     try {
         val request = ImageRequest.Builder(context)
-            .data(imageUrl)
+            .data(imageUrl.upgradeThumbnailUrl(1200))
             .build()
 
         val drawable = context.imageLoader.execute(request).drawable ?: run {

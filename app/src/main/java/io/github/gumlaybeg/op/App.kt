@@ -9,7 +9,9 @@ import androidx.datastore.preferences.core.edit
 import coil.ImageLoader
 import coil.ImageLoaderFactory
 import coil.disk.DiskCache
+import coil.intercept.Interceptor
 import coil.request.CachePolicy
+import io.github.gumlaybeg.op.ui.utils.upgradeThumbnailUrl
 import io.github.gumlaybeg.op.innertube.YouTube
 import io.github.gumlaybeg.op.innertube.models.YouTubeLocale
 import com.arturo254.kugou.KuGou
@@ -152,10 +154,26 @@ class App : Application(), ImageLoaderFactory {
 
     override fun newImageLoader(): ImageLoader {
         val cacheSize = dataStore[MaxImageCacheSizeKey]
+        val highResInterceptor = Interceptor { chain ->
+            val request = chain.request
+            val data = request.data
+            if (data is String) {
+                val upgraded = data.upgradeThumbnailUrl(1200)
+                if (upgraded != data) {
+                    return@Interceptor chain.proceed(
+                        request.newBuilder()
+                            .data(upgraded)
+                            .build()
+                    )
+                }
+            }
+            chain.proceed(request)
+        }
 
         // will crash app if you set to 0 after cache starts being used
         if (cacheSize == 0) {
             return ImageLoader.Builder(this)
+                .components { add(highResInterceptor) }
                 .crossfade(true)
                 .respectCacheHeaders(false)
                 .allowHardware(Build.VERSION.SDK_INT >= Build.VERSION_CODES.P)
@@ -164,6 +182,7 @@ class App : Application(), ImageLoaderFactory {
         }
 
         return ImageLoader.Builder(this)
+            .components { add(highResInterceptor) }
             .crossfade(true)
             .respectCacheHeaders(false)
             .allowHardware(Build.VERSION.SDK_INT >= Build.VERSION_CODES.P)

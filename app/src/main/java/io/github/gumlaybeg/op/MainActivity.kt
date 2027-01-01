@@ -208,6 +208,15 @@ import io.github.gumlaybeg.op.utils.reportException
 import io.github.gumlaybeg.op.viewmodels.NewReleaseViewModel
 import com.valentinilk.shimmer.LocalShimmerTheme
 import dagger.hilt.android.AndroidEntryPoint
+import androidx.compose.ui.platform.testTag
+import kotlinx.collections.immutable.toImmutableList
+import ui.feice.mochi.basic.MochiTabBar
+import ui.feice.mochi.basic.MochiTabBarDefaults
+import ui.feice.mochi.basic.MochiTabItem
+import ui.feice.mochi.effect.glass.mochiBackdropSource
+import ui.feice.mochi.effect.glass.rememberMochiBackdrop
+import ui.feice.mochi.theme.MochiGlassDefaults
+import ui.feice.mochi.theme.MochiTheme
 import ui.feice.mochi.utils.mochiEnableEdgeToEdge
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -685,6 +694,7 @@ class MainActivity : ComponentActivity() {
                     }
                     val baseBg = if (pureBlack) Color.Black else MaterialTheme.colorScheme.surfaceContainer
                     val insetBg = if (playerBottomSheetState.progress > 0f) Color.Transparent else baseBg
+                    val navBackdrop = rememberMochiBackdrop()
 
                     CompositionLocalProvider(
                         LocalDatabase provides database,
@@ -1111,128 +1121,67 @@ class MainActivity : ComponentActivity() {
                                     val shouldShowBottomNav = !isTabletLandscape
 
                                     if (shouldShowBottomNav) {
-                                        NavigationBar(
-                                            modifier = Modifier
-                                                .clip(RoundedCornerShape(15.dp))
-                                                .align(Alignment.BottomCenter)
-                                                .offset {
-                                                    if (navigationBarHeight == 0.dp) {
-                                                        IntOffset(
-                                                            x = 0,
-                                                            y = (bottomInset + NavigationBarHeight).roundToPx(),
-                                                        )
-                                                    } else {
-                                                        val slideOffset =
-                                                            (bottomInset + NavigationBarHeight) *
-                                                                    playerBottomSheetState.progress.coerceIn(
-                                                                        0f,
-                                                                        1f
-                                                                    )
-                                                        val hideOffset =
-                                                            (bottomInset + NavigationBarHeight) *
-                                                                    (1 - navigationBarHeight / NavigationBarHeight)
-                                                        IntOffset(
-                                                            x = 0,
-                                                            y = (slideOffset + hideOffset).roundToPx(),
-                                                        )
-                                                    }
-                                                },
-                                            containerColor = if (pureBlack) Color.Black else MaterialTheme.colorScheme.surfaceContainer,
-                                            contentColor = if (pureBlack) Color.White else MaterialTheme.colorScheme.onSurfaceVariant
-                                        ) {
-                                            var lastTapTime by remember { mutableLongStateOf(0L) }
-                                            var lastTappedIcon by remember { mutableStateOf<Int?>(null) }
-                                            var navigateToExplore by remember { mutableStateOf(false) }
+                                        var lastTapTime by remember { mutableLongStateOf(0L) }
+                                        var lastTappedIcon by remember { mutableStateOf<Int?>(null) }
+                                        var navigateToExplore by remember { mutableStateOf(false) }
 
-                                            navigationItems.fastForEach { screen ->
-                                                val isSelected =
-                                                    navBackStackEntry?.destination?.hierarchy?.any {
-                                                        it.route == screen.route
-                                                    } == true
-
-                                                NavigationBarItem(
-                                                    selected = isSelected,
-                                                    icon = {
+                                        val tabLabels = navigationItems.map { stringResource(it.titleId) }
+                                        val tabItems = remember(navigationItems, tabLabels) {
+                                            navigationItems.mapIndexed { index, screen ->
+                                                MochiTabItem(
+                                                    label = tabLabels[index],
+                                                    selectedIcon = { tint ->
                                                         Icon(
-                                                            painter = painterResource(
-                                                                id = if (isSelected) {
-                                                                    screen.iconIdActive
-                                                                } else {
-                                                                    screen.iconIdInactive
-                                                                }
-                                                            ),
-                                                            contentDescription = stringResource(screen.titleId),
+                                                            painter = painterResource(screen.iconIdActive),
+                                                            contentDescription = tabLabels[index],
+                                                            tint = tint,
+                                                            modifier = Modifier.size(24.dp),
                                                         )
                                                     },
-                                                    label = {
-                                                        if (!slimNav) {
-                                                            Text(
-                                                                text = stringResource(screen.titleId),
-                                                                maxLines = 1,
-                                                                overflow = TextOverflow.Ellipsis
-                                                            )
-                                                        }
-                                                    },
-                                                    onClick = {
-                                                        val currentTapTime = System.currentTimeMillis()
-                                                        val timeSinceLastTap =
-                                                            currentTapTime - lastTapTime
-                                                        val isDoubleTap =
-                                                            screen.titleId == R.string.explore &&
-                                                                    lastTappedIcon == R.string.explore &&
-                                                                    timeSinceLastTap < 300L
+                                                ) { tint ->
+                                                    Icon(
+                                                        painter = painterResource(screen.iconIdInactive),
+                                                        contentDescription = tabLabels[index],
+                                                        tint = tint,
+                                                        modifier = Modifier.size(24.dp),
+                                                    )
+                                                }
+                                            }.toImmutableList()
+                                        }
 
-                                                        lastTapTime = currentTapTime
-                                                        lastTappedIcon = screen.titleId
+                                        val selectedTabIndex = remember(navBackStackEntry, navigationItems) {
+                                            val idx = navigationItems.indexOfFirst { screen ->
+                                                navBackStackEntry?.destination?.hierarchy?.any {
+                                                    it.route == screen.route
+                                                } == true
+                                            }
+                                            if (idx >= 0) idx else 0
+                                        }
 
-                                                        if (screen.titleId == R.string.explore) {
-                                                            if (isDoubleTap) {
-                                                                onActiveChange(true)
-                                                                navigateToExplore = false
-                                                            } else {
-                                                                navigateToExplore = true
-                                                                coroutineScope.launch {
-                                                                    delay(300L)
-                                                                    if (navigateToExplore) {
-                                                                        try {
-                                                                            navigateToScreen(
-                                                                                navController,
-                                                                                screen
-                                                                            )
-                                                                        } catch (e: Exception) {
-                                                                            Log.e(
-                                                                                "Navigation",
-                                                                                "Error navigating to screen",
-                                                                                e
-                                                                            )
-                                                                        }
-                                                                    }
-                                                                }
-                                                            }
-                                                        } else {
-                                                            if (isSelected) {
-                                                                // Scroll to top en la pantalla actual
-                                                                navController.currentBackStackEntry?.savedStateHandle?.set(
-                                                                    "scrollToTop",
-                                                                    true
-                                                                )
-                                                                coroutineScope.launch {
-                                                                    try {
-                                                                        searchBarScrollBehavior.state.resetHeightOffset()
-                                                                    } catch (e: Exception) {
-                                                                        Log.e(
-                                                                            "ScrollBehavior",
-                                                                            "Error resetting scroll",
-                                                                            e
-                                                                        )
-                                                                    }
-                                                                }
-                                                            } else {
+                                        val handleTabTap: (Int, Boolean) -> Unit = { index, isReselect ->
+                                            val screen = navigationItems.getOrNull(index)
+                                            if (screen != null) {
+                                                val currentTapTime = System.currentTimeMillis()
+                                                val timeSinceLastTap = currentTapTime - lastTapTime
+                                                val isDoubleTap =
+                                                    screen.titleId == R.string.explore &&
+                                                        lastTappedIcon == R.string.explore &&
+                                                        timeSinceLastTap < 300L
+
+                                                lastTapTime = currentTapTime
+                                                lastTappedIcon = screen.titleId
+
+                                                if (screen.titleId == R.string.explore) {
+                                                    if (isDoubleTap) {
+                                                        onActiveChange(true)
+                                                        navigateToExplore = false
+                                                    } else if (!isReselect) {
+                                                        navigateToExplore = true
+                                                        coroutineScope.launch {
+                                                            delay(300L)
+                                                            if (navigateToExplore) {
                                                                 try {
-                                                                    navigateToScreen(
-                                                                        navController,
-                                                                        screen
-                                                                    )
+                                                                    navigateToScreen(navController, screen)
                                                                 } catch (e: Exception) {
                                                                     Log.e(
                                                                         "Navigation",
@@ -1242,17 +1191,95 @@ class MainActivity : ComponentActivity() {
                                                                 }
                                                             }
                                                         }
-                                                    },
-                                                )
+                                                    } else {
+                                                        navController.currentBackStackEntry?.savedStateHandle?.set(
+                                                            "scrollToTop",
+                                                            true
+                                                        )
+                                                        coroutineScope.launch {
+                                                            try {
+                                                                searchBarScrollBehavior.state.resetHeightOffset()
+                                                            } catch (e: Exception) {
+                                                                Log.e(
+                                                                    "ScrollBehavior",
+                                                                    "Error resetting scroll",
+                                                                    e
+                                                                )
+                                                            }
+                                                        }
+                                                    }
+                                                } else if (isReselect) {
+                                                    navController.currentBackStackEntry?.savedStateHandle?.set(
+                                                        "scrollToTop",
+                                                        true
+                                                    )
+                                                    coroutineScope.launch {
+                                                        try {
+                                                            searchBarScrollBehavior.state.resetHeightOffset()
+                                                        } catch (e: Exception) {
+                                                            Log.e(
+                                                                "ScrollBehavior",
+                                                                "Error resetting scroll",
+                                                                e
+                                                            )
+                                                        }
+                                                    }
+                                                } else {
+                                                    try {
+                                                        navigateToScreen(navController, screen)
+                                                    } catch (e: Exception) {
+                                                        Log.e(
+                                                            "Navigation",
+                                                            "Error navigating to screen",
+                                                            e
+                                                        )
+                                                    }
+                                                }
                                             }
                                         }
 
-                                        Box(
+                                        MochiTabBar(
+                                            selectedIndex = selectedTabIndex,
+                                            onSelect = { index -> handleTabTap(index, false) },
+                                            onReselect = { index -> handleTabTap(index, true) },
+                                            items = tabItems,
+                                            material = MochiGlassDefaults.Regular,
+                                            backdrop = navBackdrop,
+                                            colors = MochiTabBarDefaults.colors(
+                                                selectedContent = MochiTheme.colorScheme.primary,
+                                                content = MochiTheme.colorScheme.onSurface,
+                                            ),
+                                            behavior = MochiTabBarDefaults.behavior(
+                                                showLabels = !slimNav,
+                                            ),
+                                            windowInsets = WindowInsets(0),
                                             modifier = Modifier
-                                                .background(insetBg)
-                                                .fillMaxWidth()
                                                 .align(Alignment.BottomCenter)
-                                                .height(bottomInsetDp)
+                                                .padding(
+                                                    start = 16.dp,
+                                                    end = 16.dp,
+                                                    bottom = bottomInset + 10.dp,
+                                                )
+                                                .offset {
+                                                    if (navigationBarHeight == 0.dp) {
+                                                        IntOffset(
+                                                            x = 0,
+                                                            y = (bottomInset + NavigationBarHeight + 16.dp).roundToPx(),
+                                                        )
+                                                    } else {
+                                                        val slideOffset =
+                                                            (bottomInset + NavigationBarHeight + 16.dp) *
+                                                                playerBottomSheetState.progress.coerceIn(0f, 1f)
+                                                        val hideOffset =
+                                                            (bottomInset + NavigationBarHeight + 16.dp) *
+                                                                (1 - navigationBarHeight / NavigationBarHeight)
+                                                        IntOffset(
+                                                            x = 0,
+                                                            y = (slideOffset + hideOffset).roundToPx(),
+                                                        )
+                                                    }
+                                                }
+                                                .testTag("bottom_nav_bar"),
                                         )
                                     } else {
                                         // En tablets en landscape, solo mostrar el BottomSheetPlayer y el Box del inset
@@ -1270,6 +1297,7 @@ class MainActivity : ComponentActivity() {
                                 .fillMaxSize()
                                 .nestedScroll(searchBarScrollBehavior.nestedScrollConnection)
                                 .background(MaterialTheme.colorScheme.surface)
+                                .mochiBackdropSource(navBackdrop)
                         ) {
                             var transitionDirection =
                                 AnimatedContentTransitionScope.SlideDirection.Left
