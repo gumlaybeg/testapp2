@@ -31,6 +31,7 @@ import io.github.gumlaybeg.op.constants.UseLoginForBrowse
 import io.github.gumlaybeg.op.constants.VisitorDataKey
 import io.github.gumlaybeg.op.extensions.toEnum
 import io.github.gumlaybeg.op.extensions.toInetSocketAddress
+import io.github.gumlaybeg.op.utils.AppLogStore
 import io.github.gumlaybeg.op.utils.CrashHandler
 import io.github.gumlaybeg.op.utils.dataStore
 import io.github.gumlaybeg.op.utils.get
@@ -57,8 +58,9 @@ class App : Application(), ImageLoaderFactory {
             return
         }
         CrashHandler.install(this)
+        AppLogStore.init(this)
         instance = this;
-        Timber.plant(Timber.DebugTree())
+        Timber.plant(Timber.DebugTree(), AppLogStore.StoreTimberTree())
 
         val locale = Locale.getDefault()
         val languageTag = locale.toLanguageTag().replace("-Hant", "") // replace zh-Hant-* to zh-*

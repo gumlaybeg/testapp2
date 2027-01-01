@@ -33,6 +33,7 @@ import io.github.gumlaybeg.op.ui.screens.settings.AccountSettings
 import io.github.gumlaybeg.op.ui.screens.settings.AppearanceSettings
 import io.github.gumlaybeg.op.ui.screens.settings.BackupAndRestore
 import io.github.gumlaybeg.op.ui.screens.settings.ContentSettings
+import io.github.gumlaybeg.op.ui.screens.settings.DebugLogsScreen
 import io.github.gumlaybeg.op.ui.screens.settings.DiscordLoginScreen
 import io.github.gumlaybeg.op.ui.screens.settings.DiscordSettings
 import io.github.gumlaybeg.op.ui.screens.settings.PlayerSettings
@@ -277,6 +278,9 @@ fun NavGraphBuilder.navigationBuilder(
     }
     composable("settings/about") {
         AboutScreen(navController, scrollBehavior)
+    }
+    composable("settings/debug_logs") {
+        DebugLogsScreen(navController, scrollBehavior)
     }
     composable("login") {
         LoginScreen(navController)

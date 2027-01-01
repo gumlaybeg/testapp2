@@ -1209,6 +1209,11 @@ class MusicService :
         super.onPlayerError(error)
 
         Log.e(TAG, "Player error: ${error.errorCodeName}, message: ${error.message}", error)
+        io.github.gumlaybeg.op.utils.AppLogStore.logException(
+            throwable = error,
+            tag = "MusicService",
+            category = io.github.gumlaybeg.op.utils.AppLogCategory.PLAYBACK,
+        )
 
         val isConnectionError = (error.cause?.cause is PlaybackException) &&
                 (error.cause?.cause as PlaybackException).errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED
@@ -1297,26 +1302,45 @@ class MusicService :
                             )
                         }
 
-                        else -> throw PlaybackException(
-                            getString(R.string.error_unknown),
-                            throwable,
-                            PlaybackException.ERROR_CODE_REMOTE_ERROR
-                        )
+                        else -> {
+                            io.github.gumlaybeg.op.utils.AppLogStore.logException(
+                                throwable = throwable,
+                                tag = "MusicService",
+                                category = io.github.gumlaybeg.op.utils.AppLogCategory.PLAYBACK,
+                            )
+                            val rootMsg = generateSequence(throwable) { it.cause }
+                                .mapNotNull { t -> t.message?.takeIf { it.isNotBlank() } }
+                                .lastOrNull()
+                                ?: "${throwable.javaClass.simpleName} (${getString(R.string.error_unknown)})"
+                            throw PlaybackException(
+                                rootMsg,
+                                throwable,
+                                PlaybackException.ERROR_CODE_REMOTE_ERROR
+                            )
+                        }
                     }
                 }
 
                 val format = playbackData.format
+                val safeMimeType = format.mimeType.substringBefore(";").ifBlank { "audio/mp4" }
+                val safeCodecs = format.mimeType
+                    .split("codecs=")
+                    .getOrNull(1)
+                    ?.removeSurrounding("\"")
+                    ?.substringBefore(";")
+                    ?.trim()
+                    .orEmpty()
 
                 database.query {
                     upsert(
                         FormatEntity(
                             id = mediaId,
                             itag = format.itag,
-                            mimeType = format.mimeType.split(";")[0],
-                            codecs = format.mimeType.split("codecs=")[1].removeSurrounding("\""),
+                            mimeType = safeMimeType,
+                            codecs = safeCodecs,
                             bitrate = format.bitrate,
                             sampleRate = format.audioSampleRate,
-                            contentLength = format.contentLength!!,
+                            contentLength = format.contentLength ?: 0L,
                             loudnessDb = playbackData.audioConfig?.loudnessDb,
                             playbackUrl = playbackData.streamUrl
                         )

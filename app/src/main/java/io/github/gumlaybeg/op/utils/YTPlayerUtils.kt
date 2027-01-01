@@ -61,14 +61,21 @@ object YTPlayerUtils {
             .d("Fetching player response for videoId: $videoId, playlistId: $playlistId")
 
         val signatureTimestamp = getSignatureTimestampOrNull(videoId)
-        Timber.tag(logTag).d("Signature timestamp: $signatureTimestamp")
+        Timber.tag(logTag).d("Signature timestamp for $videoId: $signatureTimestamp")
 
         val isLoggedIn = YouTube.cookie != null
         Timber.tag(logTag)
-            .d("Session authentication status: ${if (isLoggedIn) "Logged in" else "Not logged in"}")
+            .d("Session status for $videoId: ${if (isLoggedIn) "Logged in" else "Guest"}")
 
+        val attemptNotes = mutableListOf<String>()
         val mainPlayerResponse =
-            YouTube.player(videoId, playlistId, MAIN_CLIENT, signatureTimestamp).getOrThrow()
+            YouTube.player(videoId, playlistId, MAIN_CLIENT, signatureTimestamp)
+                .onFailure {
+                    Timber.tag(logTag).e(it, "MAIN_CLIENT (${MAIN_CLIENT.clientName}) player() failed for $videoId")
+                    attemptNotes += "${MAIN_CLIENT.clientName}: ${it.javaClass.simpleName}: ${it.message}"
+                }
+                .getOrThrow()
+
         val audioConfig = mainPlayerResponse.playerConfig?.audioConfig
         val videoDetails = mainPlayerResponse.videoDetails
         var format: PlayerResponse.StreamingData.Format? = null
@@ -77,10 +84,6 @@ object YTPlayerUtils {
         var streamPlayerResponse: PlayerResponse? = null
 
         for (clientIndex in (-1 until STREAM_FALLBACK_CLIENTS.size)) {
-            format = null
-            streamUrl = null
-            streamExpiresInSeconds = null
-
             val client: YouTubeClient
             if (clientIndex == -1) {
                 client = MAIN_CLIENT
@@ -88,10 +91,16 @@ object YTPlayerUtils {
             } else {
                 client = STREAM_FALLBACK_CLIENTS[clientIndex]
                 if (client.loginRequired && !isLoggedIn && YouTube.cookie == null) {
+                    attemptNotes += "${client.clientName}: skipped (login required)"
                     continue
                 }
                 streamPlayerResponse =
-                    YouTube.player(videoId, playlistId, client, signatureTimestamp).getOrNull()
+                    YouTube.player(videoId, playlistId, client, signatureTimestamp)
+                        .onFailure {
+                            Timber.tag(logTag).w(it, "Fallback ${client.clientName} player() failed for $videoId")
+                            attemptNotes += "${client.clientName}: ${it.javaClass.simpleName}: ${it.message}"
+                        }
+                        .getOrNull()
             }
 
             if (streamPlayerResponse?.playabilityStatus?.status == "OK") {
@@ -99,43 +108,75 @@ object YTPlayerUtils {
                     streamPlayerResponse,
                     audioQuality,
                     connectivityManager,
-                ) ?: continue
+                )
+                if (rawFormat == null) {
+                    attemptNotes += "${client.clientName}: no audio format"
+                    continue
+                }
 
-                val resolvedUrl = resolveStreamUrlOrNull(rawFormat, videoId) ?: continue
-                val expiresIn = streamPlayerResponse.streamingData?.expiresInSeconds ?: continue
+                val resolvedUrl = resolveStreamUrlOrNull(rawFormat, videoId, client.clientName)
+                if (resolvedUrl.isNullOrBlank()) {
+                    attemptNotes += "${client.clientName}: itag ${rawFormat.itag} cipher/url unresolved"
+                    continue
+                }
+                val expiresIn = streamPlayerResponse.streamingData?.expiresInSeconds
+                if (expiresIn == null) {
+                    attemptNotes += "${client.clientName}: missing expiresInSeconds"
+                    continue
+                }
 
                 format = rawFormat.copy(url = resolvedUrl)
                 streamUrl = resolvedUrl
                 streamExpiresInSeconds = expiresIn
 
-                if (clientIndex == STREAM_FALLBACK_CLIENTS.size - 1 || validateStatus(resolvedUrl)) {
+                val isLastClient = clientIndex == STREAM_FALLBACK_CLIENTS.size - 1
+                val valid = if (isLastClient) true else validateStatus(resolvedUrl, client.clientName, videoId)
+                if (valid) {
+                    Timber.tag(logTag).i("Resolved playable stream for $videoId via ${client.clientName} (itag=${rawFormat.itag})")
                     break
+                } else {
+                    attemptNotes += "${client.clientName}: stream HEAD validation failed"
                 }
             } else {
+                val status = streamPlayerResponse?.playabilityStatus?.status ?: "null"
+                val reason = streamPlayerResponse?.playabilityStatus?.reason
+                attemptNotes += "${client.clientName}: $status${reason?.let { " ($it)" }.orEmpty()}"
                 Timber.tag(logTag)
-                    .d("Player response status not OK: ${streamPlayerResponse?.playabilityStatus?.status}, reason: ${streamPlayerResponse?.playabilityStatus?.reason}")
+                    .w("Client ${client.clientName} not OK for $videoId: status=$status, reason=$reason")
             }
         }
 
         if (streamPlayerResponse == null) {
-            throw Exception("Bad stream player response")
+            val summary = attemptNotes.joinToString(" | ").ifBlank { "no player response" }
+            throw Exception("Bad stream player response ($videoId): $summary")
         }
 
         if (streamPlayerResponse.playabilityStatus.status != "OK") {
+            val status = streamPlayerResponse.playabilityStatus.status
+            val reason = streamPlayerResponse.playabilityStatus.reason
             throw PlaybackException(
-                streamPlayerResponse.playabilityStatus.reason,
+                reason?.takeIf { it.isNotBlank() } ?: "Unplayable ($status)",
                 null,
                 PlaybackException.ERROR_CODE_REMOTE_ERROR,
             )
         }
 
+        val finalFormat = format ?: throw Exception(
+            "Could not find format ($videoId): ${attemptNotes.joinToString(" | ")}"
+        )
+        val finalUrl = streamUrl ?: throw Exception(
+            "Could not find stream url ($videoId): ${attemptNotes.joinToString(" | ")}"
+        )
+        val finalExpires = streamExpiresInSeconds ?: throw Exception(
+            "Missing stream expire time ($videoId)"
+        )
+
         PlaybackData(
             audioConfig = audioConfig,
             videoDetails = videoDetails,
-            format = format ?: throw Exception("Could not find format"),
-            streamUrl = streamUrl ?: throw Exception("Could not find stream url"),
-            streamExpiresInSeconds = streamExpiresInSeconds
-                ?: throw Exception("Missing stream expire time"),
+            format = finalFormat,
+            streamUrl = finalUrl,
+            streamExpiresInSeconds = finalExpires,
         )
     }
 
@@ -144,8 +185,8 @@ object YTPlayerUtils {
         playlistId: String? = null,
     ): Result<PlayerResponse> {
         return YouTube.player(videoId, playlistId, client = MAIN_CLIENT)
-            .onSuccess { Timber.tag(logTag).d("Successfully fetched metadata") }
-            .onFailure { Timber.tag(logTag).e(it, "Failed to fetch metadata") }
+            .onSuccess { Timber.tag(logTag).d("Successfully fetched metadata for $videoId") }
+            .onFailure { Timber.tag(logTag).e(it, "Failed to fetch metadata for $videoId") }
     }
 
     private fun findFormat(
@@ -164,17 +205,20 @@ object YTPlayerUtils {
             }
     }
 
-    private fun validateStatus(url: String): Boolean {
+    private fun validateStatus(url: String, clientName: String, videoId: String): Boolean {
         try {
             val requestBuilder = okhttp3.Request.Builder()
                 .head()
                 .url(url)
             httpClient.newCall(requestBuilder.build()).execute().use { response ->
+                if (!response.isSuccessful) {
+                    Timber.tag(logTag).w("HEAD validation failed for $videoId [$clientName]: HTTP ${response.code} ${response.message}")
+                }
                 return response.isSuccessful
             }
         } catch (e: Exception) {
-            Timber.tag(logTag).e(e, "Stream URL validation failed with exception")
-            reportException(e)
+            Timber.tag(logTag).e(e, "Stream URL validation exception for $videoId [$clientName]")
+            reportException(e, tag = logTag, category = AppLogCategory.PLAYBACK)
         }
         return false
     }
@@ -183,15 +227,15 @@ object YTPlayerUtils {
         val fromInnerTubeX = runCatching {
             YouTube.ytConfigParser.fetchConfig(videoId, false).signatureTimestamp
         }.onFailure {
-            Timber.tag(logTag).w(it, "InnerTubeX signature timestamp failed, falling back to NewPipeExtractor")
+            Timber.tag(logTag).w(it, "InnerTubeX signature timestamp failed for $videoId, falling back to NewPipeExtractor")
         }.getOrNull()
 
         if (fromInnerTubeX != null) return fromInnerTubeX
 
         return NewPipeExtractor.getSignatureTimestamp(videoId)
             .onFailure {
-                Timber.tag(logTag).e(it, "NewPipeExtractor signature timestamp fallback also failed")
-                reportException(it)
+                Timber.tag(logTag).e(it, "NewPipeExtractor signature timestamp fallback also failed for $videoId")
+                reportException(it, tag = logTag, category = AppLogCategory.PLAYBACK)
             }
             .getOrNull()
     }
@@ -199,6 +243,7 @@ object YTPlayerUtils {
     private suspend fun resolveStreamUrlOrNull(
         format: PlayerResponse.StreamingData.Format,
         videoId: String,
+        clientName: String,
     ): String? {
         // Primary: InnerTubeX cipher service
         val fromInnerTubeX = runCatching {
@@ -209,7 +254,7 @@ object YTPlayerUtils {
             val xFormat = bridgeJson.decodeFromString(XFormat.serializer(), encoded)
             YouTube.cipherService.processFormats(videoId, listOf(xFormat)).firstOrNull()?.url
         }.onFailure {
-            Timber.tag(logTag).w(it, "InnerTubeX cipher resolution failed, falling back to NewPipeExtractor")
+            Timber.tag(logTag).w(it, "InnerTubeX cipher failed for $videoId [$clientName, itag=${format.itag}], trying NewPipeExtractor")
         }.getOrNull()
 
         if (!fromInnerTubeX.isNullOrBlank()) return fromInnerTubeX
@@ -218,10 +263,15 @@ object YTPlayerUtils {
         val fromNewPipe = runCatching {
             NewPipeExtractor.getStreamUrl(format, videoId)
         }.onFailure {
-            Timber.tag(logTag).e(it, "NewPipeExtractor stream URL fallback failed")
-            reportException(it)
+            Timber.tag(logTag).e(it, "NewPipeExtractor stream URL fallback failed for $videoId [$clientName, itag=${format.itag}]")
+            reportException(it, tag = logTag, category = AppLogCategory.PLAYBACK)
         }.getOrNull()
 
-        return fromNewPipe ?: format.url
+        if (!fromNewPipe.isNullOrBlank()) {
+            Timber.tag(logTag).i("Resolved stream URL for $videoId [$clientName] via NewPipeExtractor fallback")
+            return fromNewPipe
+        }
+
+        return format.url
     }
 }

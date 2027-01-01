@@ -29,6 +29,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.BugReport
+import androidx.compose.material.icons.rounded.Terminal
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -42,6 +43,8 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -67,6 +70,8 @@ import io.github.gumlaybeg.op.LocalPlayerAwareWindowInsets
 import io.github.gumlaybeg.op.R
 import io.github.gumlaybeg.op.ui.component.IconButton
 import io.github.gumlaybeg.op.ui.utils.backToMain
+import io.github.gumlaybeg.op.utils.AppLogLevel
+import io.github.gumlaybeg.op.utils.AppLogStore
 import io.github.gumlaybeg.op.utils.CrashHandler
 
 @Composable
@@ -418,6 +423,51 @@ fun AboutScreen(
                             stringResource(R.string.crash_logs_count, crashLogCount)
                         } else {
                             stringResource(R.string.crash_logs_subtitle)
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
+                    )
+                }
+            }
+        }
+        Spacer(Modifier.height(10.dp))
+        val debugEntries by AppLogStore.entries.collectAsState()
+        val debugErrorCount = debugEntries.count { it.level == AppLogLevel.ERROR }
+        Card(
+            onClick = { navController.navigate("settings/debug_logs") },
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+                .testTag("about_debug_logs_button"),
+            shape = RoundedCornerShape(20.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceVariant,
+            ),
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Terminal,
+                    contentDescription = stringResource(R.string.debug_logs_title),
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(24.dp),
+                )
+                Spacer(modifier = Modifier.width(16.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.debug_logs_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Text(
+                        text = if (debugEntries.isNotEmpty()) {
+                            stringResource(R.string.debug_logs_summary_count, debugEntries.size, debugErrorCount)
+                        } else {
+                            stringResource(R.string.debug_logs_subtitle)
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),

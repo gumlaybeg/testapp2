@@ -847,6 +847,11 @@ fun SettingsScreen(
                     onClick = { navController.navigate("settings/about") }
                 ),
                 SettingsCategoryItem(
+                    icon = painterResource(R.drawable.info),
+                    title = { Text(stringResource(R.string.debug_logs_title)) },
+                    onClick = { navController.navigate("settings/debug_logs") }
+                ),
+                SettingsCategoryItem(
                     icon = painterResource(R.drawable.translate),
                     title = { Text(stringResource(R.string.Translate)) },
                     onClick = { showTranslateDialog = true }

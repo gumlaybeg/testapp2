@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.media3.common.PlaybackException
 import io.github.gumlaybeg.op.R
@@ -21,15 +22,20 @@ fun PlaybackError(
     error: PlaybackException,
     retry: () -> Unit,
 ) {
+    val displayMessage = error.cause?.cause?.message?.takeIf { it.isNotBlank() }
+        ?: error.cause?.message?.takeIf { it.isNotBlank() }
+        ?: error.message?.takeIf { it.isNotBlank() }
+        ?: error.errorCodeName.takeIf { it.isNotBlank() }
+        ?: stringResource(R.string.error_unknown)
+
     Row(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
-        modifier =
-            Modifier.pointerInput(Unit) {
-                detectTapGestures(
-                    onTap = { retry() },
-                )
-            },
+        modifier = Modifier.pointerInput(Unit) {
+            detectTapGestures(
+                onTap = { retry() },
+            )
+        },
     ) {
         Icon(
             painter = painterResource(R.drawable.info),
@@ -38,8 +44,10 @@ fun PlaybackError(
         )
 
         Text(
-            text = error.cause?.cause?.message ?: stringResource(R.string.error_unknown),
+            text = displayMessage,
             style = MaterialTheme.typography.bodyMedium,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }

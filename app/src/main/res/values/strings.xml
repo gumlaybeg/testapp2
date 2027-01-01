@@ -594,4 +594,28 @@
     <string name="artist_see_all">See all</string>
     <string name="artist_read_more">Read more</string>
     <string name="artist_show_less">Show less</string>
+    <!-- Debug & error logs -->
+    <string name="debug_logs_title">Debug &amp; Error Logs</string>
+    <string name="debug_logs_subtitle">Inspect playback, network, error, and crash logs</string>
+    <string name="debug_logs_empty">No logs recorded for this filter</string>
+    <string name="debug_logs_copy_all">Copy all logs</string>
+    <string name="debug_logs_copied">Logs copied to clipboard</string>
+    <string name="debug_logs_entry_copied">Log entry copied</string>
+    <string name="debug_logs_clear">Clear logs</string>
+    <string name="debug_logs_cleared">Debug logs cleared</string>
+    <string name="debug_logs_filter_all">All</string>
+    <string name="debug_logs_filter_errors">Errors</string>
+    <string name="debug_logs_filter_playback">Playback</string>
+    <string name="debug_logs_filter_network">Network</string>
+    <string name="debug_logs_filter_crashes">Crashes</string>
+    <string name="debug_logs_filter_debug">Debug</string>
+    <string name="debug_logs_stat_total">Total</string>
+    <string name="debug_logs_stat_errors">Errors</string>
+    <string name="debug_logs_stat_crashes">Crashes</string>
+    <string name="debug_logs_open_crash_viewer">Open crash viewer</string>
+    <string name="debug_logs_summary_count">%1$d log(s), %2$d error(s)</string>
+    <!-- Album screen -->
+    <string name="album_save_cover">Save cover image</string>
+    <string name="album_cover_saved">Cover image saved</string>
+    <string name="album_cover_save_failed">Failed to save cover image</string>
 </resources>
