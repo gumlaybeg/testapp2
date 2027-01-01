@@ -121,13 +121,14 @@ fun OnlineSearchScreen(
         .only(WindowInsetsSides.Bottom)
         .asPaddingValues()
         .calculateBottomPadding()
-    val dividerColor = MochiTheme.colorScheme.outlineVariant.copy(
-        alpha = if (MochiTheme.colorScheme.isDark) 0.32f else 0.5f,
-    )
+    val dividerColor = MochiListDefaults.colors().divider
 
     LazyColumn(
         state = lazyListState,
+        flingBehavior = ui.feice.mochi.effect.overscroll.MochiScrollDefaults.flingBehavior(),
         contentPadding = PaddingValues(
+            start = MochiDefaults.PageHorizontalPadding,
+            end = MochiDefaults.PageHorizontalPadding,
             top = 8.dp,
             bottom = bottomPadding + 24.dp,
         ),

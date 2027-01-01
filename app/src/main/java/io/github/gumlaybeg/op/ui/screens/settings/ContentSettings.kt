@@ -44,16 +44,15 @@ import io.github.gumlaybeg.op.ui.component.EditTextPreference
 import io.github.gumlaybeg.op.ui.component.LanguagePreference
 import io.github.gumlaybeg.op.ui.component.ListPreference
 import io.github.gumlaybeg.op.ui.component.MochiGroupedCard
-import io.github.gumlaybeg.op.ui.component.MochiScreenTitleBar
 import io.github.gumlaybeg.op.ui.component.SliderPreference
 import io.github.gumlaybeg.op.ui.component.SwitchPreference
+import io.github.gumlaybeg.op.ui.component.rememberExtraBottomPadding
 import io.github.gumlaybeg.op.utils.rememberEnumPreference
 import io.github.gumlaybeg.op.utils.rememberPreference
 import ui.feice.mochi.basic.MochiHorizontalDivider
 import ui.feice.mochi.list.MochiListDefaults
-import ui.feice.mochi.navigation.MochiTitleBarDefaults
-import ui.feice.mochi.theme.MochiDefaults
-import ui.feice.mochi.theme.MochiTheme
+import ui.feice.mochi.navigation.MochiBackButton
+import ui.feice.mochi.navigation.MochiCompactTitleScaffold
 import java.net.Proxy
 
 object PreferenceKeys {
@@ -129,32 +128,18 @@ fun ContentSettings(
         defaultValue = PreferredLyricsProvider.LRCLIB
     )
 
-    val statusBarTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-    val barProgress = remember(scrollState) { { (scrollState.value / 72f).coerceIn(0f, 1f) } }
-    val dividerColor = MochiTheme.colorScheme.outlineVariant.copy(
-        alpha = if (MochiTheme.colorScheme.isDark) 0.32f else 0.5f,
-    )
+    val dividerColor = MochiListDefaults.colors().divider
     val dividerStart = MochiListDefaults.RowPadding + MochiListDefaults.SymbolWidth + MochiListDefaults.SymbolGap
+    val extraBottom = rememberExtraBottomPadding()
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MochiDefaults.groupedBackground()),
+    MochiCompactTitleScaffold(
+        title = stringResource(R.string.content),
+        scrollState = scrollState,
+        navigationIcon = { MochiBackButton(onClick = { navController.navigateUp() }) },
+        modifier = Modifier.fillMaxSize(),
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .windowInsetsPadding(
-                    LocalPlayerAwareWindowInsets.current.only(
-                        WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom
-                    )
-                )
-                .verticalScroll(scrollState),
-        ) {
-            Spacer(Modifier.height(statusBarTop + MochiTitleBarDefaults.Height + 12.dp))
-
-            MochiGroupedCard(header = stringResource(R.string.general), showDividers = false) {
-                Column {
+        MochiGroupedCard(header = stringResource(R.string.general), showDividers = false) {
+            Column {
                     ListPreference(
                         title = { Text(stringResource(R.string.content_language)) },
                         icon = { Icon(painterResource(R.drawable.language), null) },
@@ -187,16 +172,12 @@ fun ContentSettings(
                 }
             }
 
-            Spacer(Modifier.height(MochiListDefaults.SectionSpacing))
+        MochiGroupedCard(header = stringResource(R.string.app_language), showDividers = false) {
+            LanguagePreference()
+        }
 
-            MochiGroupedCard(header = stringResource(R.string.app_language), showDividers = false) {
-                LanguagePreference()
-            }
-
-            Spacer(Modifier.height(MochiListDefaults.SectionSpacing))
-
-            MochiGroupedCard(header = stringResource(R.string.proxy), showDividers = false) {
-                Column {
+        MochiGroupedCard(header = stringResource(R.string.proxy), showDividers = false) {
+            Column {
                     SwitchPreference(
                         title = { Text(stringResource(R.string.enable_proxy)) },
                         icon = { Icon(painterResource(R.drawable.wifi_proxy), null) },
@@ -222,10 +203,8 @@ fun ContentSettings(
                 }
             }
 
-            Spacer(Modifier.height(MochiListDefaults.SectionSpacing))
-
-            MochiGroupedCard(header = stringResource(R.string.lyrics), showDividers = false) {
-                Column {
+        MochiGroupedCard(header = stringResource(R.string.lyrics), showDividers = false) {
+            Column {
                     SwitchPreference(
                         title = { Text(stringResource(R.string.enable_lrclib)) },
                         icon = { Icon(painterResource(R.drawable.lyrics), null) },
@@ -254,10 +233,8 @@ fun ContentSettings(
                 }
             }
 
-            Spacer(Modifier.height(MochiListDefaults.SectionSpacing))
-
-            MochiGroupedCard(header = stringResource(R.string.misc), showDividers = false) {
-                Column {
+        MochiGroupedCard(header = stringResource(R.string.misc), showDividers = false) {
+            Column {
                     EditTextPreference(
                         title = { Text(stringResource(R.string.top_length)) },
                         icon = { Icon(painterResource(R.drawable.trending_up), null) },
@@ -289,14 +266,8 @@ fun ContentSettings(
                 }
             }
 
-            Spacer(Modifier.height(32.dp))
+        if (extraBottom > 0.dp) {
+            Spacer(Modifier.height(extraBottom))
         }
-
-        MochiScreenTitleBar(
-            title = stringResource(R.string.content),
-            onBack = { navController.navigateUp() },
-            backgroundProgress = barProgress,
-            modifier = Modifier.align(Alignment.TopCenter),
-        )
     }
 }

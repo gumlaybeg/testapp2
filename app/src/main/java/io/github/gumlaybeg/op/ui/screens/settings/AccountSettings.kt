@@ -47,18 +47,17 @@ import io.github.gumlaybeg.op.innertube.YouTube
 import io.github.gumlaybeg.op.innertube.utils.parseCookieString
 import io.github.gumlaybeg.op.ui.component.InfoLabel
 import io.github.gumlaybeg.op.ui.component.MochiGroupedCard
-import io.github.gumlaybeg.op.ui.component.MochiScreenTitleBar
 import io.github.gumlaybeg.op.ui.component.PreferenceEntry
 import io.github.gumlaybeg.op.ui.component.SwitchPreference
 import io.github.gumlaybeg.op.ui.component.TextFieldDialog
+import io.github.gumlaybeg.op.ui.component.rememberExtraBottomPadding
 import io.github.gumlaybeg.op.utils.rememberPreference
 import ui.feice.mochi.basic.MochiButton
 import ui.feice.mochi.basic.MochiButtonStyle
 import ui.feice.mochi.basic.MochiHorizontalDivider
 import ui.feice.mochi.list.MochiListDefaults
-import ui.feice.mochi.navigation.MochiTitleBarDefaults
-import ui.feice.mochi.theme.MochiDefaults
-import ui.feice.mochi.theme.MochiTheme
+import ui.feice.mochi.navigation.MochiBackButton
+import ui.feice.mochi.navigation.MochiCompactTitleScaffold
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -109,32 +108,18 @@ fun AccountSettings(
     var showToken by remember { mutableStateOf(false) }
     var showTokenEditor by remember { mutableStateOf(false) }
 
-    val statusBarTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-    val barProgress = remember(scrollState) { { (scrollState.value / 72f).coerceIn(0f, 1f) } }
-    val dividerColor = MochiTheme.colorScheme.outlineVariant.copy(
-        alpha = if (MochiTheme.colorScheme.isDark) 0.32f else 0.5f,
-    )
+    val dividerColor = MochiListDefaults.colors().divider
     val dividerStart = MochiListDefaults.RowPadding + MochiListDefaults.SymbolWidth + MochiListDefaults.SymbolGap
+    val extraBottom = rememberExtraBottomPadding()
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MochiDefaults.groupedBackground()),
+    MochiCompactTitleScaffold(
+        title = stringResource(R.string.account),
+        scrollState = scrollState,
+        navigationIcon = { MochiBackButton(onClick = { navController.navigateUp() }) },
+        modifier = Modifier.fillMaxSize(),
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .windowInsetsPadding(
-                    LocalPlayerAwareWindowInsets.current.only(
-                        WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom
-                    )
-                )
-                .verticalScroll(scrollState),
-        ) {
-            Spacer(Modifier.height(statusBarTop + MochiTitleBarDefaults.Height + 12.dp))
-
-            MochiGroupedCard(header = stringResource(R.string.google), showDividers = false) {
-                Column {
+        MochiGroupedCard(header = stringResource(R.string.google), showDividers = false) {
+            Column {
                     PreferenceEntry(
                         title = {
                             Text(
@@ -230,25 +215,17 @@ fun AccountSettings(
                 }
             }
 
-            Spacer(Modifier.height(MochiListDefaults.SectionSpacing))
-
-            MochiGroupedCard(header = stringResource(R.string.discord), showDividers = false) {
-                PreferenceEntry(
-                    title = { Text(stringResource(R.string.discord_integration)) },
-                    icon = { Icon(painterResource(R.drawable.discord), null) },
-                    onClick = { navController.navigate("settings/discord") },
-                )
-            }
-
-            Spacer(Modifier.height(32.dp))
+        MochiGroupedCard(header = stringResource(R.string.discord), showDividers = false) {
+            PreferenceEntry(
+                title = { Text(stringResource(R.string.discord_integration)) },
+                icon = { Icon(painterResource(R.drawable.discord), null) },
+                onClick = { navController.navigate("settings/discord") },
+            )
         }
 
-        MochiScreenTitleBar(
-            title = stringResource(R.string.account),
-            onBack = { navController.navigateUp() },
-            backgroundProgress = barProgress,
-            modifier = Modifier.align(Alignment.TopCenter),
-        )
+        if (extraBottom > 0.dp) {
+            Spacer(Modifier.height(extraBottom))
+        }
     }
 
     if (showTokenEditor) {

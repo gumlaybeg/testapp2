@@ -189,17 +189,16 @@ fun AboutScreen(
     val uriHandler = LocalUriHandler.current
     val shimmerBrush = shimmerEffect()
 
-    androidx.compose.foundation.layout.Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(ui.feice.mochi.theme.MochiDefaults.groupedBackground()),
+    val extraBottom = io.github.gumlaybeg.op.ui.component.rememberExtraBottomPadding()
+    ui.feice.mochi.navigation.MochiCompactTitleScaffold(
+        title = stringResource(R.string.about),
+        navigationIcon = { ui.feice.mochi.navigation.MochiBackButton(onClick = { navController.navigateUp() }) },
+        contentSpacing = 0.dp,
+        modifier = Modifier.fillMaxSize(),
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .windowInsetsPadding(LocalPlayerAwareWindowInsets.current)
-                .verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.CenterHorizontally
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Spacer(Modifier.height(20.dp))
 
@@ -397,7 +396,6 @@ fun AboutScreen(
             onClick = { CrashHandler.openCrashHistory(context) },
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp)
                 .testTag("about_crash_logs_button"),
             shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(
@@ -442,7 +440,6 @@ fun AboutScreen(
             onClick = { navController.navigate("settings/debug_logs") },
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp)
                 .testTag("about_debug_logs_button"),
             shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(
@@ -506,13 +503,10 @@ fun AboutScreen(
         UserCards(uriHandler)
         Spacer(modifier = Modifier.width(12.dp))
 
+        if (extraBottom > 0.dp) {
+            Spacer(Modifier.height(extraBottom))
         }
-
-        io.github.gumlaybeg.op.ui.component.MochiScreenTitleBar(
-            title = stringResource(R.string.about),
-            onBack = { navController.navigateUp() },
-            modifier = Modifier.align(Alignment.TopCenter),
-        )
+        }
     }
 }
 
@@ -566,9 +560,7 @@ fun CardItem(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .height(120.dp)
-//            .shadow(8.dp, RoundedCornerShape(16.dp))
-            .padding(horizontal = 16.dp),
+            .height(120.dp),
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceVariant,

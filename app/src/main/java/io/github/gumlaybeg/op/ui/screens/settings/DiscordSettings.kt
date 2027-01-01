@@ -181,26 +181,13 @@ fun DiscordSettings(
         )
     }
 
-    androidx.compose.foundation.layout.Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(ui.feice.mochi.theme.MochiDefaults.groupedBackground()),
+    val extraBottom = io.github.gumlaybeg.op.ui.component.rememberExtraBottomPadding()
+    ui.feice.mochi.navigation.MochiCompactTitleScaffold(
+        title = stringResource(R.string.discord_integration),
+        navigationIcon = { ui.feice.mochi.navigation.MochiBackButton(onClick = { navController.navigateUp() }) },
+        contentSpacing = 0.dp,
+        modifier = Modifier.fillMaxSize(),
     ) {
-        Column(
-            Modifier
-                .fillMaxSize()
-                .windowInsetsPadding(
-                    LocalPlayerAwareWindowInsets.current.only(
-                        WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom
-                    )
-                )
-                .verticalScroll(rememberScrollState())
-        ) {
-        Spacer(
-            Modifier.windowInsetsPadding(
-                LocalPlayerAwareWindowInsets.current.only(WindowInsetsSides.Top)
-            )
-        )
 
         // Banner informativo mejorado
         AnimatedVisibility(
@@ -260,7 +247,7 @@ fun DiscordSettings(
         Card(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp),
+                .padding(vertical = 8.dp),
             colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surfaceVariant
             )
@@ -367,14 +354,7 @@ fun DiscordSettings(
             sliderStyle = sliderStyle
         )
 
-        Spacer(Modifier.height(16.dp))
-        }
-
-        io.github.gumlaybeg.op.ui.component.MochiScreenTitleBar(
-            title = stringResource(R.string.discord_integration),
-            onBack = { navController.navigateUp() },
-            modifier = Modifier.align(Alignment.TopCenter),
-        )
+        Spacer(Modifier.height(16.dp + extraBottom))
     }
 }
 
@@ -398,7 +378,7 @@ fun EnhancedRichPresence(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .padding(vertical = 8.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface

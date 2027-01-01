@@ -16,10 +16,16 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import io.github.gumlaybeg.op.LocalPlayerAwareWindowInsets
 import ui.feice.mochi.list.MochiListCard
 import ui.feice.mochi.list.MochiListDefaults
 import ui.feice.mochi.list.MochiListIconTile
+import ui.feice.mochi.list.MochiListSection
 import ui.feice.mochi.list.MochiListSectionFooter
 import ui.feice.mochi.list.MochiListSectionHeader
 import ui.feice.mochi.navigation.MochiBackButton
@@ -72,6 +78,18 @@ fun MochiScreenTitleBar(
 }
 
 /**
+ * Extra bottom clearance needed inside Mochi title scaffolds when the app's bottom
+ * bar or MiniPlayer is visible (subtracts system navigation bars, which Mochi
+ * scaffolds already reserve internally).
+ */
+@Composable
+fun rememberExtraBottomPadding(): Dp {
+    val playerBottom = LocalPlayerAwareWindowInsets.current.asPaddingValues().calculateBottomPadding()
+    val systemBottom = WindowInsets.systemBars.asPaddingValues().calculateBottomPadding()
+    return (playerBottom - systemBottom).coerceAtLeast(0.dp)
+}
+
+/**
  * Native Mochi grouped card container with optional header and footer aligned to
  * [MochiListDefaults.RowPadding] (`16.dp`) and `26.dp` G2 continuous corners.
  */
@@ -83,20 +101,25 @@ fun MochiGroupedCard(
     showDividers: Boolean = true,
     content: @Composable () -> Unit,
 ) {
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = MochiDefaults.PageHorizontalPadding),
-    ) {
-        if (header != null) {
-            MochiListSectionHeader(text = header)
-        }
-        MochiListCard(
-            showDividers = showDividers,
+    if (showDividers) {
+        MochiListSection(
+            header = header,
+            footer = footer,
+            modifier = modifier,
             content = content,
         )
-        if (footer != null) {
-            MochiListSectionFooter(text = footer)
+    } else {
+        Column(modifier = modifier.fillMaxWidth()) {
+            if (header != null) {
+                MochiListSectionHeader(text = header)
+            }
+            MochiListCard(
+                showDividers = false,
+                content = content,
+            )
+            if (footer != null) {
+                MochiListSectionFooter(text = footer)
+            }
         }
     }
 }

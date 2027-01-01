@@ -105,6 +105,7 @@ innertubex = { group = "com.github.MetrolistGroup.innertubex", name = "innertube
 newpipeextractor = { group = "com.github.TeamNewPipe", name = "NewPipeExtractor", version.ref = "newpipeextractor" }
 mochi-compose = { group = "io.github.feice11", name = "mochi-compose", version.ref = "mochi" }
 mochi-material3 = { group = "io.github.feice11", name = "mochi-material3", version.ref = "mochi" }
+mochi-ios = { group = "io.github.feice11", name = "mochi-ios", version.ref = "mochi" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }

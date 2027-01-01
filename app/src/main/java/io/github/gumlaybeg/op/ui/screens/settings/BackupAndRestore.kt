@@ -70,10 +70,12 @@ import androidx.navigation.NavController
 import io.github.gumlaybeg.op.R
 import io.github.gumlaybeg.op.db.entities.Song
 import io.github.gumlaybeg.op.ui.component.IconButton
-import io.github.gumlaybeg.op.ui.component.MochiScreenTitleBar
+import io.github.gumlaybeg.op.ui.component.rememberExtraBottomPadding
 import io.github.gumlaybeg.op.ui.menu.OnlinePlaylistAdder
 import io.github.gumlaybeg.op.ui.utils.backToMain
 import io.github.gumlaybeg.op.viewmodels.BackupRestoreViewModel
+import ui.feice.mochi.navigation.MochiBackButton
+import ui.feice.mochi.navigation.MochiCompactTitleScaffold
 import ui.feice.mochi.shape.G2RoundedShape
 import ui.feice.mochi.theme.MochiDefaults
 import kotlinx.coroutines.Dispatchers
@@ -158,12 +160,14 @@ fun BackupAndRestore(
             }
         }
 
-    Scaffold(
-        containerColor = MochiDefaults.groupedBackground(),
-        topBar = {
-            MochiScreenTitleBar(
-                title = stringResource(R.string.backup_restore),
-                onBack = {
+    val extraBottom = rememberExtraBottomPadding()
+
+    MochiCompactTitleScaffold(
+        title = stringResource(R.string.backup_restore),
+        contentSpacing = 0.dp,
+        navigationIcon = {
+            MochiBackButton(
+                onClick = {
                     try {
                         if (navController.previousBackStackEntry != null) {
                             navController.navigateUp()
@@ -174,78 +178,71 @@ fun BackupAndRestore(
                         Log.w("BackupRestore", "Error en navegación: ${e.message}")
                         navController.popBackStack()
                     }
-                },
+                }
             )
-        }
-    ) { paddingValues ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .verticalScroll(rememberScrollState())
+        },
+    ) {
+        // Sección: Backup y Restore
+        SectionHeader(
+            icon = painterResource(R.drawable.backup),
+            title = "Respaldo y Restauración"
+        )
+
+        ActionCard(
+            icon = painterResource(R.drawable.backup),
+            title = stringResource(R.string.backup),
+            description = stringResource(R.string.backup_description),
+            color = MaterialTheme.colorScheme.primaryContainer,
+            isEnabled = uploadStatus !is UploadStatus.Uploading,
+            onClick = {
+                val formatter = DateTimeFormatter.ofPattern("yyyyMMddHHmmss")
+                backupLauncher.launch(
+                    "${context.getString(R.string.app_name)}_${
+                        LocalDateTime.now().format(formatter)
+                    }.backup"
+                )
+            }
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        ActionCard(
+            icon = painterResource(R.drawable.restore),
+            title = stringResource(R.string.restore),
+            description = stringResource(R.string.restore_description),
+            color = MaterialTheme.colorScheme.secondaryContainer,
+            isEnabled = uploadStatus !is UploadStatus.Uploading,
+            onClick = {
+                restoreLauncher.launch(arrayOf("application/octet-stream"))
+            }
+        )
+
+
+        // Sección: VISITOR_DATA
+        SectionHeader(
+            icon = painterResource(R.drawable.replay),
+            title = stringResource(R.string.visitor_data_title)
+        )
+
+        VisitorDataCard(
+            onResetClick = { showVisitorDataResetDialog = true },
+            onInfoClick = { showVisitorDataDialog = true }
+        )
+
+        // Estado de carga
+        AnimatedVisibility(
+            visible = uploadStatus != null,
+            enter = fadeIn() + expandVertically(),
+            exit = fadeOut() + shrinkVertically()
         ) {
-            // Sección: Backup y Restore
-            SectionHeader(
-                icon = painterResource(R.drawable.backup),
-                title = "Respaldo y Restauración"
-            )
-
-            ActionCard(
-                icon = painterResource(R.drawable.backup),
-                title = stringResource(R.string.backup),
-                description = stringResource(R.string.backup_description),
-                color = MaterialTheme.colorScheme.primaryContainer,
-                isEnabled = uploadStatus !is UploadStatus.Uploading,
-                onClick = {
-                    val formatter = DateTimeFormatter.ofPattern("yyyyMMddHHmmss")
-                    backupLauncher.launch(
-                        "${context.getString(R.string.app_name)}_${
-                            LocalDateTime.now().format(formatter)
-                        }.backup"
-                    )
-                }
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            ActionCard(
-                icon = painterResource(R.drawable.restore),
-                title = stringResource(R.string.restore),
-                description = stringResource(R.string.restore_description),
-                color = MaterialTheme.colorScheme.secondaryContainer,
-                isEnabled = uploadStatus !is UploadStatus.Uploading,
-                onClick = {
-                    restoreLauncher.launch(arrayOf("application/octet-stream"))
-                }
-            )
-
-
-            // Sección: VISITOR_DATA
-            SectionHeader(
-                icon = painterResource(R.drawable.replay),
-                title = stringResource(R.string.visitor_data_title)
-            )
-
-            VisitorDataCard(
-                onResetClick = { showVisitorDataResetDialog = true },
-                onInfoClick = { showVisitorDataDialog = true }
-            )
-
-            // Estado de carga
-            AnimatedVisibility(
-                visible = uploadStatus != null,
-                enter = fadeIn() + expandVertically(),
-                exit = fadeOut() + shrinkVertically()
-            ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    UploadStatusSection(uploadStatus) {
-                        copyToClipboard(context, (uploadStatus as UploadStatus.Success).fileUrl)
-                    }
+            Column(modifier = Modifier.padding(vertical = 16.dp)) {
+                UploadStatusSection(uploadStatus) {
+                    copyToClipboard(context, (uploadStatus as UploadStatus.Success).fileUrl)
                 }
             }
-
-            Spacer(modifier = Modifier.height(24.dp))
         }
+
+        Spacer(modifier = Modifier.height(24.dp + extraBottom))
     }
 
     // Diálogos
@@ -296,7 +293,7 @@ private fun SectionHeader(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 16.dp),
+            .padding(horizontal = 4.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
@@ -328,8 +325,7 @@ private fun ActionCard(
         onClick = onClick,
         enabled = isEnabled,
         modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp),
+            .fillMaxWidth(),
         shape = G2RoundedShape(26.dp),
         colors = CardDefaults.cardColors(containerColor = color)
     ) {
@@ -431,8 +427,7 @@ private fun VisitorDataCard(
 ) {
     Card(
         modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp),
+            .fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.tertiaryContainer

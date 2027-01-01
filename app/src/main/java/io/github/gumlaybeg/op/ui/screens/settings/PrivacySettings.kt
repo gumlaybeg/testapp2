@@ -37,9 +37,9 @@ import io.github.gumlaybeg.op.constants.DisableScreenshotKey
 import io.github.gumlaybeg.op.constants.PauseListenHistoryKey
 import io.github.gumlaybeg.op.constants.PauseSearchHistoryKey
 import io.github.gumlaybeg.op.ui.component.MochiGroupedCard
-import io.github.gumlaybeg.op.ui.component.MochiScreenTitleBar
 import io.github.gumlaybeg.op.ui.component.PreferenceEntry
 import io.github.gumlaybeg.op.ui.component.SwitchPreference
+import io.github.gumlaybeg.op.ui.component.rememberExtraBottomPadding
 import io.github.gumlaybeg.op.utils.rememberPreference
 import kotlinx.collections.immutable.persistentListOf
 import ui.feice.mochi.basic.MochiDialog
@@ -47,8 +47,8 @@ import ui.feice.mochi.basic.MochiDialogAction
 import ui.feice.mochi.basic.MochiDialogActionRole
 import ui.feice.mochi.basic.MochiHorizontalDivider
 import ui.feice.mochi.list.MochiListDefaults
-import ui.feice.mochi.navigation.MochiTitleBarDefaults
-import ui.feice.mochi.theme.MochiDefaults
+import ui.feice.mochi.navigation.MochiBackButton
+import ui.feice.mochi.navigation.MochiCompactTitleScaffold
 import ui.feice.mochi.theme.MochiTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -75,32 +75,18 @@ fun PrivacySettings(
     var showClearListenHistoryDialog by remember { mutableStateOf(false) }
     var showClearSearchHistoryDialog by remember { mutableStateOf(false) }
 
-    val statusBarTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-    val barProgress = remember(scrollState) { { (scrollState.value / 72f).coerceIn(0f, 1f) } }
-    val dividerColor = MochiTheme.colorScheme.outlineVariant.copy(
-        alpha = if (MochiTheme.colorScheme.isDark) 0.32f else 0.5f,
-    )
+    val dividerColor = MochiListDefaults.colors().divider
     val dividerStart = MochiListDefaults.RowPadding + MochiListDefaults.SymbolWidth + MochiListDefaults.SymbolGap
+    val extraBottom = rememberExtraBottomPadding()
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MochiDefaults.groupedBackground()),
+    MochiCompactTitleScaffold(
+        title = stringResource(R.string.privacy),
+        scrollState = scrollState,
+        navigationIcon = { MochiBackButton(onClick = { navController.navigateUp() }) },
+        modifier = Modifier.fillMaxSize(),
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .windowInsetsPadding(
-                    LocalPlayerAwareWindowInsets.current.only(
-                        WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom
-                    )
-                )
-                .verticalScroll(scrollState),
-        ) {
-            Spacer(Modifier.height(statusBarTop + MochiTitleBarDefaults.Height + 12.dp))
-
-            MochiGroupedCard(header = stringResource(R.string.listen_history), showDividers = false) {
-                Column {
+        MochiGroupedCard(header = stringResource(R.string.listen_history), showDividers = false) {
+            Column {
                     SwitchPreference(
                         title = { Text(stringResource(R.string.pause_listen_history)) },
                         icon = { Icon(painterResource(R.drawable.history), null) },
@@ -116,10 +102,8 @@ fun PrivacySettings(
                 }
             }
 
-            Spacer(Modifier.height(MochiListDefaults.SectionSpacing))
-
-            MochiGroupedCard(header = stringResource(R.string.search_history), showDividers = false) {
-                Column {
+        MochiGroupedCard(header = stringResource(R.string.search_history), showDividers = false) {
+            Column {
                     SwitchPreference(
                         title = { Text(stringResource(R.string.pause_search_history)) },
                         icon = { Icon(painterResource(R.drawable.search_off), null) },
@@ -135,27 +119,19 @@ fun PrivacySettings(
                 }
             }
 
-            Spacer(Modifier.height(MochiListDefaults.SectionSpacing))
-
-            MochiGroupedCard(header = stringResource(R.string.misc), showDividers = false) {
-                SwitchPreference(
-                    title = { Text(stringResource(R.string.disable_screenshot)) },
-                    description = stringResource(R.string.disable_screenshot_desc),
-                    icon = { Icon(painterResource(R.drawable.screenshot), null) },
-                    checked = disableScreenshot,
-                    onCheckedChange = onDisableScreenshotChange,
-                )
-            }
-
-            Spacer(Modifier.height(32.dp))
+        MochiGroupedCard(header = stringResource(R.string.misc), showDividers = false) {
+            SwitchPreference(
+                title = { Text(stringResource(R.string.disable_screenshot)) },
+                description = stringResource(R.string.disable_screenshot_desc),
+                icon = { Icon(painterResource(R.drawable.screenshot), null) },
+                checked = disableScreenshot,
+                onCheckedChange = onDisableScreenshotChange,
+            )
         }
 
-        MochiScreenTitleBar(
-            title = stringResource(R.string.privacy),
-            onBack = { navController.navigateUp() },
-            backgroundProgress = barProgress,
-            modifier = Modifier.align(Alignment.TopCenter),
-        )
+        if (extraBottom > 0.dp) {
+            Spacer(Modifier.height(extraBottom))
+        }
     }
 
     MochiDialog(

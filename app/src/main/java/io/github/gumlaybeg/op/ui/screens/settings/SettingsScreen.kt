@@ -91,10 +91,10 @@ import io.github.gumlaybeg.op.ui.component.AvatarPreferenceManager
 import io.github.gumlaybeg.op.ui.component.AvatarSelection
 import io.github.gumlaybeg.op.ui.component.ChangelogScreen
 import io.github.gumlaybeg.op.ui.component.MochiDisclosureChevron
-import io.github.gumlaybeg.op.ui.component.MochiScreenTitleBar
 import io.github.gumlaybeg.op.ui.component.MochiTileColors
 import io.github.gumlaybeg.op.ui.component.SettingsCategory
 import io.github.gumlaybeg.op.ui.component.SettingsCategoryItem
+import io.github.gumlaybeg.op.ui.component.rememberExtraBottomPadding
 import io.github.gumlaybeg.op.utils.rememberPreference
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.Dispatchers
@@ -115,7 +115,8 @@ import ui.feice.mochi.list.MochiListCard
 import ui.feice.mochi.list.MochiListDefaults
 import ui.feice.mochi.list.MochiListIconTile
 import ui.feice.mochi.list.MochiListSectionFooter
-import ui.feice.mochi.navigation.MochiTitleBarDefaults
+import ui.feice.mochi.navigation.MochiBackButton
+import ui.feice.mochi.navigation.MochiLargeTitleScaffold
 import ui.feice.mochi.shape.G2RoundedShape
 import ui.feice.mochi.theme.MochiDefaults
 import ui.feice.mochi.theme.MochiTheme
@@ -156,21 +157,8 @@ fun VersionCard(uriHandler: UriHandler) {
             SettingsCategoryItem(
                 icon = painterResource(R.drawable.info),
                 iconContainerColor = MochiTileColors.Slate,
-                title = { Text(stringResource(R.string.Version)) },
-                trailingContent = {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Text(
-                            text = appVersion,
-                            style = MochiTheme.textStyles.body,
-                            color = MochiTheme.colorScheme.onSurfaceVariant,
-                            fontFamily = FontFamily.Monospace,
-                        )
-                        MochiDisclosureChevron()
-                    }
-                },
+                titleText = stringResource(R.string.Version),
+                valueText = appVersion,
                 onClick = { uriHandler.openUri("https://github.com/Arturo254/OpenTune/releases/latest") },
             )
         ),
@@ -206,7 +194,6 @@ fun UpdateCard(latestVersion: String = "") {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = MochiDefaults.PageHorizontalPadding)
                 .testTag("update_available_card"),
         ) {
             MochiListCard(showDividers = false) {
@@ -610,7 +597,7 @@ fun SettingsScreen(
             item = SettingsCategoryItem(
                 icon = painterResource(R.drawable.palette),
                 iconContainerColor = MochiTileColors.Indigo,
-                title = { Text(appearanceLabel) },
+                titleText = appearanceLabel,
                 onClick = { navController.navigate("settings/appearance") },
             ),
         ),
@@ -619,7 +606,7 @@ fun SettingsScreen(
             item = SettingsCategoryItem(
                 icon = painterResource(R.drawable.language),
                 iconContainerColor = MochiTileColors.Blue,
-                title = { Text(contentLabel) },
+                titleText = contentLabel,
                 onClick = { navController.navigate("settings/content") },
             ),
         ),
@@ -628,7 +615,7 @@ fun SettingsScreen(
             item = SettingsCategoryItem(
                 icon = painterResource(R.drawable.play),
                 iconContainerColor = MochiTileColors.Pink,
-                title = { Text(playerLabel) },
+                titleText = playerLabel,
                 onClick = { navController.navigate("settings/player") },
             ),
         ),
@@ -640,7 +627,7 @@ fun SettingsScreen(
             item = SettingsCategoryItem(
                 icon = painterResource(R.drawable.storage),
                 iconContainerColor = MochiTileColors.Slate,
-                title = { Text(storageLabel) },
+                titleText = storageLabel,
                 onClick = { navController.navigate("settings/storage") },
             ),
         ),
@@ -649,7 +636,7 @@ fun SettingsScreen(
             item = SettingsCategoryItem(
                 icon = painterResource(R.drawable.security),
                 iconContainerColor = MochiTileColors.Green,
-                title = { Text(privacyLabel) },
+                titleText = privacyLabel,
                 onClick = { navController.navigate("settings/privacy") },
             ),
         ),
@@ -658,7 +645,7 @@ fun SettingsScreen(
             item = SettingsCategoryItem(
                 icon = painterResource(R.drawable.restore),
                 iconContainerColor = MochiTileColors.Teal,
-                title = { Text(backupLabel) },
+                titleText = backupLabel,
                 onClick = { navController.navigate("settings/backup_restore") },
             ),
         ),
@@ -670,7 +657,7 @@ fun SettingsScreen(
             item = SettingsCategoryItem(
                 icon = painterResource(R.drawable.info),
                 iconContainerColor = MochiTileColors.Slate,
-                title = { Text(aboutLabel) },
+                titleText = aboutLabel,
                 onClick = { navController.navigate("settings/about") },
             ),
         ),
@@ -679,7 +666,7 @@ fun SettingsScreen(
             item = SettingsCategoryItem(
                 icon = painterResource(R.drawable.info),
                 iconContainerColor = MochiTileColors.Orange,
-                title = { Text(debugLogsLabel) },
+                titleText = debugLogsLabel,
                 onClick = { navController.navigate("settings/debug_logs") },
             ),
         ),
@@ -688,7 +675,7 @@ fun SettingsScreen(
             item = SettingsCategoryItem(
                 icon = painterResource(R.drawable.translate),
                 iconContainerColor = MochiTileColors.Cyan,
-                title = { Text(translateLabel) },
+                titleText = translateLabel,
                 onClick = { showTranslateDialog = true },
             ),
         ),
@@ -700,7 +687,7 @@ fun SettingsScreen(
             item = SettingsCategoryItem(
                 icon = painterResource(R.drawable.schedule),
                 iconContainerColor = MochiTileColors.Purple,
-                title = { Text(changelogLabel) },
+                titleText = changelogLabel,
                 onClick = { showChangelogSheet = true },
             ),
         ),
@@ -709,7 +696,7 @@ fun SettingsScreen(
             item = SettingsCategoryItem(
                 icon = painterResource(R.drawable.paypal),
                 iconContainerColor = MochiTileColors.Pink,
-                title = { Text(donateLabel) },
+                titleText = donateLabel,
                 isHighlighted = true,
                 onClick = { uriHandler.openUri("https://www.paypal.com/paypalme/opentune") },
             ),
@@ -719,7 +706,7 @@ fun SettingsScreen(
             item = SettingsCategoryItem(
                 icon = painterResource(R.drawable.telegram),
                 iconContainerColor = MochiTileColors.Blue,
-                title = { Text(telegramLabel) },
+                titleText = telegramLabel,
                 onClick = { uriHandler.openUri("https://t.me/opentune_updates") },
             ),
         ),
@@ -730,7 +717,7 @@ fun SettingsScreen(
         item = SettingsCategoryItem(
             icon = painterResource(R.drawable.person),
             iconContainerColor = MochiTileColors.Blue,
-            title = { Text(accountLabel) },
+            titleText = accountLabel,
             onClick = { navController.navigate("settings/account") },
         ),
     )
@@ -758,113 +745,80 @@ fun SettingsScreen(
         }
     }
 
-    val statusBarTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-    val barProgress = remember(scrollState) {
-        { (scrollState.value / 72f).coerceIn(0f, 1f) }
-    }
+    val extraBottom = rememberExtraBottomPadding()
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MochiDefaults.groupedBackground())
-            .testTag("settings_screen"),
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .windowInsetsPadding(
-                    LocalPlayerAwareWindowInsets.current.only(
-                        WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom
-                    )
-                )
-                .verticalScroll(scrollState),
-        ) {
-            Spacer(Modifier.height(statusBarTop + MochiTitleBarDefaults.Height + 8.dp))
-
-            // Native Mochi Search Bar for filtering settings rows
+    MochiLargeTitleScaffold(
+        title = stringResource(R.string.settings),
+        scrollState = scrollState,
+        navigationIcon = {
+            MochiBackButton(onClick = { navController.navigateUp() })
+        },
+        searchBar = {
             MochiSearchBar(
                 query = searchQuery,
                 onQueryChange = { searchQuery = it },
                 placeholder = stringResource(R.string.search),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = MochiDefaults.PageHorizontalPadding)
                     .testTag("settings_search_bar"),
             )
-
-            Spacer(Modifier.height(20.dp))
-
-            if (trimmedQuery.isNotEmpty()) {
-                if (filteredRows.isEmpty()) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 32.dp, vertical = 48.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.no_results_found),
-                            style = MochiTheme.textStyles.subhead,
-                            color = MochiTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                } else {
-                    SettingsCategory(items = filteredRows.map { it.item })
+        },
+        modifier = Modifier
+            .fillMaxSize()
+            .testTag("settings_screen"),
+    ) {
+        if (trimmedQuery.isNotEmpty()) {
+            if (filteredRows.isEmpty()) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 32.dp, vertical = 48.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = stringResource(R.string.no_results_found),
+                        style = MochiTheme.textStyles.subhead,
+                        color = MochiTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             } else {
-                // Sleek horizontal Mochi/iOS-style Account & Profile card
-                MochiProfileRowCard(
-                    isLoggedIn = isLoggedIn,
-                    accountName = accountName,
-                    accountEmail = accountEmail,
-                    currentSelection = currentSelection,
-                    onClick = { navController.navigate("settings/account") },
-                )
-
-                Spacer(Modifier.height(MochiListDefaults.SectionSpacing))
-
-                SettingsCategory(
-                    title = stringResource(R.string.general_settings),
-                    items = preferencesGroup.map { it.item },
-                )
-
-                Spacer(Modifier.height(MochiListDefaults.SectionSpacing))
-
-                SettingsCategory(
-                    items = dataGroup.map { it.item },
-                )
-
-                Spacer(Modifier.height(MochiListDefaults.SectionSpacing))
-
-                SettingsCategory(
-                    items = supportGroup.map { it.item },
-                )
-
-                Spacer(Modifier.height(MochiListDefaults.SectionSpacing))
-
-                SettingsCategory(
-                    title = stringResource(R.string.community),
-                    items = communityGroup.map { it.item },
-                )
-
-                Spacer(Modifier.height(MochiListDefaults.SectionSpacing))
-
-                UpdateCard()
-
-                VersionCard(uriHandler)
+                SettingsCategory(items = filteredRows.map { it.item })
             }
+        } else {
+            MochiProfileRowCard(
+                isLoggedIn = isLoggedIn,
+                accountName = accountName,
+                accountEmail = accountEmail,
+                currentSelection = currentSelection,
+                onClick = { navController.navigate("settings/account") },
+            )
 
-            Spacer(Modifier.height(32.dp))
+            SettingsCategory(
+                title = stringResource(R.string.general_settings),
+                items = preferencesGroup.map { it.item },
+            )
+
+            SettingsCategory(
+                items = dataGroup.map { it.item },
+            )
+
+            SettingsCategory(
+                items = supportGroup.map { it.item },
+            )
+
+            SettingsCategory(
+                title = stringResource(R.string.community),
+                items = communityGroup.map { it.item },
+            )
+
+            UpdateCard()
+
+            VersionCard(uriHandler)
         }
 
-        // Native Mochi compact title bar with scroll-edge fade/blur and pill back button
-        MochiScreenTitleBar(
-            title = stringResource(R.string.settings),
-            onBack = { navController.navigateUp() },
-            titleProgress = { 1f },
-            backgroundProgress = barProgress,
-            modifier = Modifier.align(Alignment.TopCenter),
-        )
+        if (extraBottom > 0.dp) {
+            Spacer(Modifier.height(extraBottom))
+        }
     }
 
     MochiDialog(
@@ -938,7 +892,6 @@ private fun MochiProfileRowCard(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = MochiDefaults.PageHorizontalPadding)
             .testTag("settings_profile_hero"),
     ) {
         MochiListCard(showDividers = false) {
@@ -1048,16 +1001,7 @@ private fun MochiProfileRowCard(
                                 Box(
                                     modifier = Modifier
                                         .fillMaxSize()
-                                        .background(
-                                            Brush.linearGradient(
-                                                colors = listOf(
-                                                    MochiTileColors.Blue,
-                                                    MochiTileColors.Indigo,
-                                                ),
-                                                start = Offset(0f, 0f),
-                                                end = Offset(100f, 100f),
-                                            )
-                                        ),
+                                        .background(MochiTileColors.Blue),
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     Text(

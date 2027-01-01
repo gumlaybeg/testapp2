@@ -114,9 +114,7 @@ fun OnlineSearchResult(
         }
     }
 
-    val dividerColor = MochiTheme.colorScheme.outlineVariant.copy(
-        alpha = if (MochiTheme.colorScheme.isDark) 0.32f else 0.5f,
-    )
+    val dividerColor = MochiListDefaults.colors().divider
 
     val ytItemRow: @Composable (YTItem) -> Unit = { item: YTItem ->
         val longClick = {
@@ -188,6 +186,7 @@ fun OnlineSearchResult(
 
     LazyColumn(
         state = lazyListState,
+        flingBehavior = ui.feice.mochi.effect.overscroll.MochiScrollDefaults.flingBehavior(),
         contentPadding = LocalPlayerAwareWindowInsets.current
             .add(WindowInsets(top = SearchFilterHeight + 12.dp, bottom = 24.dp))
             .add(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
@@ -204,6 +203,7 @@ fun OnlineSearchResult(
                     MochiGroupedCard(
                         header = summary.title,
                         showDividers = false,
+                        modifier = Modifier.padding(horizontal = MochiDefaults.PageHorizontalPadding),
                     ) {
                         Column(modifier = Modifier.fillMaxWidth()) {
                             summary.items.forEachIndexed { index, item ->

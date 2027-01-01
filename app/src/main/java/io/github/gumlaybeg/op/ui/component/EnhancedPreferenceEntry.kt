@@ -46,7 +46,10 @@ import ui.feice.mochi.shape.G2RoundedShape
 import ui.feice.mochi.theme.MochiDefaults
 import ui.feice.mochi.theme.MochiTheme
 
-/** Native Mochi preference row with solid `28.dp` `6.25.dp`-corner icon tile and chevron. */
+import ui.feice.mochi.list.MochiListLeadingStyle
+import ui.feice.mochi.list.MochiListRow
+
+/** Native Mochi preference row using [MochiListRow] with `28.dp` `6.25.dp`-corner icon tile. */
 @Composable
 fun EnhancedPreferenceEntry(
     title: String,
@@ -57,59 +60,30 @@ fun EnhancedPreferenceEntry(
     enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
-    val interactionSource = remember { MutableInteractionSource() }
-
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .heightIn(min = MochiListDefaults.RowMinHeight)
-            .clickable(
-                interactionSource = interactionSource,
-                indication = mochiPressIndication(),
-                enabled = enabled,
-                onClick = onClick,
-            )
-            .alpha(if (enabled) 1f else MochiDefaults.DisabledAlpha)
-            .padding(
-                horizontal = MochiListDefaults.RowPadding,
-                vertical = 12.dp,
-            ),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        MochiListIconTile(
-            containerColor = iconTint,
-            contentColor = Color.White,
-            size = MochiListDefaults.LeadingSize,
-            cornerRadius = MochiListDefaults.LeadingCorner,
-        ) {
-            Icon(
-                painter = painterResource(icon),
-                contentDescription = null,
-                tint = Color.White,
-                modifier = Modifier.size(17.dp),
-            )
-        }
-
-        Spacer(Modifier.width(MochiListDefaults.LeadingGap))
-
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = title,
-                style = MochiTheme.textStyles.body,
-                color = MochiTheme.colorScheme.onSurface,
-            )
-            if (subtitle != null) {
-                Text(
-                    text = subtitle,
-                    style = MochiTheme.textStyles.footnote,
-                    color = MochiTheme.colorScheme.onSurfaceVariant,
+    MochiListRow(
+        title = title,
+        subtitle = subtitle,
+        enabled = enabled,
+        chevron = true,
+        leadingStyle = MochiListLeadingStyle.Tile,
+        leading = {
+            MochiListIconTile(
+                containerColor = iconTint,
+                contentColor = Color.White,
+                size = MochiListDefaults.LeadingSize,
+                cornerRadius = MochiListDefaults.LeadingCorner,
+            ) {
+                Icon(
+                    painter = painterResource(icon),
+                    contentDescription = null,
+                    tint = Color.White,
+                    modifier = Modifier.size(17.dp),
                 )
             }
-        }
-
-        Spacer(Modifier.width(8.dp))
-        MochiDisclosureChevron()
-    }
+        },
+        modifier = modifier,
+        onClick = onClick,
+    )
 }
 
 /** Enhanced list preference using MochiDialog and MochiRadioButton. */

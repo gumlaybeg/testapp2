@@ -100,9 +100,7 @@ fun LocalSearchScreen(
         viewModel.query.value = query
     }
 
-    val dividerColor = MochiTheme.colorScheme.outlineVariant.copy(
-        alpha = if (MochiTheme.colorScheme.isDark) 0.32f else 0.5f,
-    )
+    val dividerColor = MochiListDefaults.colors().divider
 
     Column(
         modifier = Modifier
@@ -125,6 +123,7 @@ fun LocalSearchScreen(
 
         LazyColumn(
             state = lazyListState,
+            flingBehavior = ui.feice.mochi.effect.overscroll.MochiScrollDefaults.flingBehavior(),
             contentPadding = PaddingValues(top = 8.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(MochiListDefaults.SectionSpacing),
             modifier = Modifier.weight(1f),

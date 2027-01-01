@@ -141,109 +141,101 @@ fun StorageSettings(
         }
     }
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MochiDefaults.groupedBackground()),
+    val extraBottom = io.github.gumlaybeg.op.ui.component.rememberExtraBottomPadding()
+    ui.feice.mochi.navigation.MochiCompactTitleScaffold(
+        title = stringResource(R.string.storage),
+        navigationIcon = { ui.feice.mochi.navigation.MochiBackButton(onClick = { navController.navigateUp() }) },
+        contentSpacing = 16.dp,
+        modifier = Modifier.fillMaxSize(),
     ) {
-        Column(
-            modifier = Modifier
-                .windowInsetsPadding(LocalPlayerAwareWindowInsets.current)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            // Descargas
-            StorageCard(
-                title = stringResource(R.string.downloaded_songs),
-                icon = R.drawable.download,
-                usedSize = downloadCacheSize,
-                maxSize = null,
-                progress = if (downloadCacheSize > 0) animatedDownloadCacheSize else 0f,
-                onClearClick = {
-                    coroutineScope.launch(Dispatchers.IO) {
-                        try {
-                            downloadCache.keys.toList().forEach { key ->
-                                tryOrNull { downloadCache.removeResource(key) }
-                            }
-                        } catch (e: Exception) {
-                            e.printStackTrace()
+        // Descargas
+        StorageCard(
+            title = stringResource(R.string.downloaded_songs),
+            icon = R.drawable.download,
+            usedSize = downloadCacheSize,
+            maxSize = null,
+            progress = if (downloadCacheSize > 0) animatedDownloadCacheSize else 0f,
+            onClearClick = {
+                coroutineScope.launch(Dispatchers.IO) {
+                    try {
+                        downloadCache.keys.toList().forEach { key ->
+                            tryOrNull { downloadCache.removeResource(key) }
                         }
+                    } catch (e: Exception) {
+                        e.printStackTrace()
                     }
-                },
-                onManageClick = null
-            )
-
-            // Caché de canciones
-            StorageCard(
-                title = stringResource(R.string.song_cache),
-                icon = R.drawable.music_note,
-                usedSize = playerCacheSize,
-                maxSize = if (maxSongCacheSize == -1) -1L else maxSongCacheSize * 1024 * 1024L,
-                progress = animatedPlayerCacheSize,
-                onClearClick = {
-                    coroutineScope.launch(Dispatchers.IO) {
-                        try {
-                            playerCache.keys.toList().forEach { key ->
-                                tryOrNull { playerCache.removeResource(key) }
-                            }
-                        } catch (e: Exception) {
-                            e.printStackTrace()
-                        }
-                    }
-                },
-                onManageClick = { showCachedSongsSheet = true },
-                extraContent = {
-                    ListPreference(
-                        title = { Text(stringResource(R.string.max_cache_size)) },
-                        selectedValue = maxSongCacheSize,
-                        values = listOf(-1, 128, 256, 512, 1024, 2048, 4096, 8192),
-                        valueText = {
-                            if (it == -1) stringResource(R.string.unlimited)
-                            else formatFileSize(it * 1024 * 1024L)
-                        },
-                        onValueSelected = onMaxSongCacheSizeChange,
-                    )
                 }
-            )
-
-            // Caché de imágenes
-            StorageCard(
-                title = stringResource(R.string.image_cache),
-                icon = R.drawable.image,
-                usedSize = imageCacheSize,
-                maxSize = if (maxImageCacheSize == -1) -1L else maxImageCacheSize * 1024 * 1024L,
-                progress = animatedImageCacheSize,
-                onClearClick = {
-                    coroutineScope.launch(Dispatchers.IO) {
-                        try {
-                            imageDiskCache.clear()
-                        } catch (e: Exception) {
-                            e.printStackTrace()
-                        }
-                    }
-                },
-                onManageClick = null,
-                extraContent = {
-                    ListPreference(
-                        title = { Text(stringResource(R.string.max_cache_size)) },
-                        selectedValue = maxImageCacheSize,
-                        values = listOf(-1, 128, 256, 512, 1024, 2048, 4096, 8192),
-                        valueText = {
-                            if (it == -1) stringResource(R.string.unlimited)
-                            else formatFileSize(it * 1024 * 1024L)
-                        },
-                        onValueSelected = onMaxImageCacheSizeChange,
-                    )
-                }
-            )
-        }
-
-        MochiScreenTitleBar(
-            title = stringResource(R.string.storage),
-            onBack = { navController.navigateUp() },
-            modifier = Modifier.align(Alignment.TopCenter),
+            },
+            onManageClick = null
         )
+
+        // Caché de canciones
+        StorageCard(
+            title = stringResource(R.string.song_cache),
+            icon = R.drawable.music_note,
+            usedSize = playerCacheSize,
+            maxSize = if (maxSongCacheSize == -1) -1L else maxSongCacheSize * 1024 * 1024L,
+            progress = animatedPlayerCacheSize,
+            onClearClick = {
+                coroutineScope.launch(Dispatchers.IO) {
+                    try {
+                        playerCache.keys.toList().forEach { key ->
+                            tryOrNull { playerCache.removeResource(key) }
+                        }
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                }
+            },
+            onManageClick = { showCachedSongsSheet = true },
+            extraContent = {
+                ListPreference(
+                    title = { Text(stringResource(R.string.max_cache_size)) },
+                    selectedValue = maxSongCacheSize,
+                    values = listOf(-1, 128, 256, 512, 1024, 2048, 4096, 8192),
+                    valueText = {
+                        if (it == -1) stringResource(R.string.unlimited)
+                        else formatFileSize(it * 1024 * 1024L)
+                    },
+                    onValueSelected = onMaxSongCacheSizeChange,
+                )
+            }
+        )
+
+        // Caché de imágenes
+        StorageCard(
+            title = stringResource(R.string.image_cache),
+            icon = R.drawable.image,
+            usedSize = imageCacheSize,
+            maxSize = if (maxImageCacheSize == -1) -1L else maxImageCacheSize * 1024 * 1024L,
+            progress = animatedImageCacheSize,
+            onClearClick = {
+                coroutineScope.launch(Dispatchers.IO) {
+                    try {
+                        imageDiskCache.clear()
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                }
+            },
+            onManageClick = null,
+            extraContent = {
+                ListPreference(
+                    title = { Text(stringResource(R.string.max_cache_size)) },
+                    selectedValue = maxImageCacheSize,
+                    values = listOf(-1, 128, 256, 512, 1024, 2048, 4096, 8192),
+                    valueText = {
+                        if (it == -1) stringResource(R.string.unlimited)
+                        else formatFileSize(it * 1024 * 1024L)
+                    },
+                    onValueSelected = onMaxImageCacheSizeChange,
+                )
+            }
+        )
+
+        if (extraBottom > 0.dp) {
+            Spacer(Modifier.height(extraBottom))
+        }
     }
 
     // Bottom Sheet para gestionar canciones en caché

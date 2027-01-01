@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -321,17 +322,13 @@ fun AppearanceSettings(
         }
     }
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MochiDefaults.groupedBackground()),
+    val extraBottom = io.github.gumlaybeg.op.ui.component.rememberExtraBottomPadding()
+    ui.feice.mochi.navigation.MochiCompactTitleScaffold(
+        title = stringResource(R.string.appearance),
+        navigationIcon = { ui.feice.mochi.navigation.MochiBackButton(onClick = { navController.navigateUp() }) },
+        contentSpacing = 0.dp,
+        modifier = Modifier.fillMaxSize(),
     ) {
-        Column(
-            Modifier
-                .fillMaxSize()
-                .windowInsetsPadding(LocalPlayerAwareWindowInsets.current)
-                .verticalScroll(rememberScrollState()),
-        ) {
         PreferenceGroupTitle(
             title = stringResource(R.string.theme),
         )
@@ -571,13 +568,9 @@ fun AppearanceSettings(
 
         // Nuevo selector de avatar
         AvatarSelector(modifier = Modifier.padding(vertical = 8.dp))
+        if (extraBottom > 0.dp) {
+            Spacer(Modifier.height(extraBottom))
         }
-
-        MochiScreenTitleBar(
-            title = stringResource(R.string.appearance),
-            onBack = { navController.navigateUp() },
-            modifier = Modifier.align(Alignment.TopCenter),
-        )
     }
 }
 

@@ -151,21 +151,59 @@ fun DebugLogsScreen(
         Toast.makeText(context, toastRes, Toast.LENGTH_SHORT).show()
     }
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(ui.feice.mochi.theme.MochiDefaults.groupedBackground()),
+    ui.feice.mochi.navigation.MochiLazyCompactTitleScaffold(
+        title = stringResource(R.string.debug_logs_title),
+        navigationIcon = { ui.feice.mochi.navigation.MochiBackButton(onClick = { navController.navigateUp() }) },
+        contentSpacing = 10.dp,
+        modifier = Modifier.fillMaxSize(),
+        actions = {
+            IconButton(
+                onClick = {
+                    copyToClipboard(
+                        "Debug & Error Logs",
+                        AppLogStore.exportText(context),
+                        R.string.debug_logs_copied,
+                    )
+                },
+                modifier = Modifier.testTag("debug_logs_copy_all_button"),
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.ContentCopy,
+                    contentDescription = stringResource(R.string.debug_logs_copy_all),
+                )
+            }
+            IconButton(
+                onClick = {
+                    val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_SUBJECT, "YinLe Debug & Error Logs")
+                        putExtra(Intent.EXTRA_TEXT, AppLogStore.exportText(context))
+                    }
+                    context.startActivity(
+                        Intent.createChooser(shareIntent, context.getString(R.string.share))
+                    )
+                },
+                modifier = Modifier.testTag("debug_logs_share_button"),
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Share,
+                    contentDescription = stringResource(R.string.share),
+                )
+            }
+            IconButton(
+                onClick = {
+                    AppLogStore.clear(context)
+                    Toast.makeText(context, R.string.debug_logs_cleared, Toast.LENGTH_SHORT).show()
+                },
+                modifier = Modifier.testTag("debug_logs_clear_button"),
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.DeleteOutline,
+                    contentDescription = stringResource(R.string.debug_logs_clear),
+                )
+            }
+        },
     ) {
-        LazyColumn(
-            contentPadding = PaddingValues(
-                top = LocalPlayerAwareWindowInsets.current.asPaddingValues().calculateTopPadding() + 8.dp,
-                bottom = LocalPlayerAwareWindowInsets.current.asPaddingValues().calculateBottomPadding() + 24.dp,
-                start = 16.dp,
-                end = 16.dp,
-            ),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-            modifier = Modifier.fillMaxSize(),
-        ) {
             // Summary metrics card
             item(key = "summary_card") {
                 Surface(
@@ -330,60 +368,6 @@ fun DebugLogsScreen(
                     )
                 }
             }
-        }
-
-        io.github.gumlaybeg.op.ui.component.MochiScreenTitleBar(
-            title = stringResource(R.string.debug_logs_title),
-            onBack = { navController.navigateUp() },
-            modifier = Modifier.align(Alignment.TopCenter),
-            actions = {
-                IconButton(
-                    onClick = {
-                        copyToClipboard(
-                            "Debug & Error Logs",
-                            AppLogStore.exportText(context),
-                            R.string.debug_logs_copied,
-                        )
-                    },
-                    modifier = Modifier.testTag("debug_logs_copy_all_button"),
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.ContentCopy,
-                        contentDescription = stringResource(R.string.debug_logs_copy_all),
-                    )
-                }
-                IconButton(
-                    onClick = {
-                        val shareIntent = Intent(Intent.ACTION_SEND).apply {
-                            type = "text/plain"
-                            putExtra(Intent.EXTRA_SUBJECT, "YinLe Debug & Error Logs")
-                            putExtra(Intent.EXTRA_TEXT, AppLogStore.exportText(context))
-                        }
-                        context.startActivity(
-                            Intent.createChooser(shareIntent, context.getString(R.string.share))
-                        )
-                    },
-                    modifier = Modifier.testTag("debug_logs_share_button"),
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Share,
-                        contentDescription = stringResource(R.string.share),
-                    )
-                }
-                IconButton(
-                    onClick = {
-                        AppLogStore.clear(context)
-                        Toast.makeText(context, R.string.debug_logs_cleared, Toast.LENGTH_SHORT).show()
-                    },
-                    modifier = Modifier.testTag("debug_logs_clear_button"),
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.DeleteOutline,
-                        contentDescription = stringResource(R.string.debug_logs_clear),
-                    )
-                }
-            },
-        )
     }
 }
 
