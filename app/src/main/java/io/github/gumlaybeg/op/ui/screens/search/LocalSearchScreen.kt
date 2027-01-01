@@ -9,34 +9,35 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import io.github.gumlaybeg.op.LocalPlayerConnection
 import io.github.gumlaybeg.op.R
 import io.github.gumlaybeg.op.constants.CONTENT_TYPE_LIST
-import io.github.gumlaybeg.op.constants.ListItemHeight
 import io.github.gumlaybeg.op.db.entities.Album
 import io.github.gumlaybeg.op.db.entities.Artist
 import io.github.gumlaybeg.op.db.entities.Playlist
@@ -55,6 +56,10 @@ import io.github.gumlaybeg.op.ui.menu.SongMenu
 import io.github.gumlaybeg.op.viewmodels.LocalFilter
 import io.github.gumlaybeg.op.viewmodels.LocalSearchViewModel
 import kotlinx.coroutines.flow.drop
+import ui.feice.mochi.basic.MochiHorizontalDivider
+import ui.feice.mochi.basic.MochiSurface
+import ui.feice.mochi.shape.G2RoundedShape
+import ui.feice.mochi.theme.MochiTheme
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -78,6 +83,7 @@ fun LocalSearchScreen(
     val result by viewModel.result.collectAsState()
 
     val lazyListState = rememberLazyListState()
+    val sectionHeaderShape = remember { G2RoundedShape(16.dp) }
 
     LaunchedEffect(Unit) {
         snapshotFlow { lazyListState.firstVisibleItemScrollOffset }
@@ -94,7 +100,8 @@ fun LocalSearchScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(if (pureBlack) Color.Black else MaterialTheme.colorScheme.background)
+            .background(if (pureBlack) Color.Black else MochiTheme.colorScheme.background)
+            .testTag("local_search_screen")
     ) {
         ChipsRow(
             chips = listOf(
@@ -106,6 +113,13 @@ fun LocalSearchScreen(
             ),
             currentValue = searchFilter,
             onValueUpdate = { viewModel.filter.value = it },
+            modifier = Modifier.padding(top = 4.dp),
+        )
+
+        MochiHorizontalDivider(
+            thickness = 0.5.dp,
+            color = MochiTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+            modifier = Modifier.padding(top = 4.dp),
         )
 
         LazyColumn(
@@ -115,33 +129,44 @@ fun LocalSearchScreen(
             result.map.forEach { (filter, items) ->
                 if (result.filter == LocalFilter.ALL) {
                     item(key = filter) {
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(16.dp),
-                            verticalAlignment = Alignment.CenterVertically,
+                        MochiSurface(
+                            shape = sectionHeaderShape,
+                            color = MochiTheme.colorScheme.surfaceContainer,
+                            contentColor = MochiTheme.colorScheme.onSurface,
+                            onClick = { viewModel.filter.value = filter },
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(ListItemHeight)
-                                .clickable { viewModel.filter.value = filter }
-                                .padding(start = 12.dp, end = 18.dp),
+                                .padding(horizontal = 16.dp, vertical = 8.dp),
                         ) {
-                            Text(
-                                text = stringResource(
-                                    when (filter) {
-                                        LocalFilter.SONG -> R.string.filter_songs
-                                        LocalFilter.ALBUM -> R.string.filter_albums
-                                        LocalFilter.ARTIST -> R.string.filter_artists
-                                        LocalFilter.PLAYLIST -> R.string.filter_playlists
-                                        LocalFilter.ALL -> error("")
-                                    }
-                                ),
-                                style = MaterialTheme.typography.titleLarge,
-                                modifier = Modifier.weight(1f),
-                            )
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(min = 48.dp)
+                                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                            ) {
+                                Text(
+                                    text = stringResource(
+                                        when (filter) {
+                                            LocalFilter.SONG -> R.string.filter_songs
+                                            LocalFilter.ALBUM -> R.string.filter_albums
+                                            LocalFilter.ARTIST -> R.string.filter_artists
+                                            LocalFilter.PLAYLIST -> R.string.filter_playlists
+                                            LocalFilter.ALL -> error("")
+                                        }
+                                    ),
+                                    style = MochiTheme.textStyles.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                                    color = MochiTheme.colorScheme.onSurface,
+                                    modifier = Modifier.weight(1f),
+                                )
 
-                            Icon(
-                                painter = painterResource(R.drawable.navigate_next),
-                                contentDescription = null,
-                            )
+                                Icon(
+                                    painter = painterResource(R.drawable.navigate_next),
+                                    contentDescription = null,
+                                    tint = MochiTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
                         }
                     }
                 }
@@ -175,7 +200,7 @@ fun LocalSearchScreen(
                                 ) {
                                     Icon(
                                         painter = painterResource(R.drawable.more_vert),
-                                        contentDescription = null,
+                                        contentDescription = stringResource(R.string.more_options),
                                     )
                                 }
                             },

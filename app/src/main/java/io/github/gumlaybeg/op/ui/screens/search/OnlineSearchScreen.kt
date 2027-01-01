@@ -1,42 +1,43 @@
 package io.github.gumlaybeg.op.ui.screens.search
 
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
@@ -46,16 +47,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
-import io.github.gumlaybeg.op.innertube.models.AlbumItem
-import io.github.gumlaybeg.op.innertube.models.ArtistItem
-import io.github.gumlaybeg.op.innertube.models.PlaylistItem
-import io.github.gumlaybeg.op.innertube.models.SongItem
-import io.github.gumlaybeg.op.innertube.models.WatchEndpoint
 import io.github.gumlaybeg.op.LocalDatabase
 import io.github.gumlaybeg.op.LocalPlayerConnection
 import io.github.gumlaybeg.op.R
 import io.github.gumlaybeg.op.constants.SuggestionItemHeight
 import io.github.gumlaybeg.op.extensions.togglePlayPause
+import io.github.gumlaybeg.op.innertube.models.AlbumItem
+import io.github.gumlaybeg.op.innertube.models.ArtistItem
+import io.github.gumlaybeg.op.innertube.models.PlaylistItem
+import io.github.gumlaybeg.op.innertube.models.SongItem
+import io.github.gumlaybeg.op.innertube.models.WatchEndpoint
 import io.github.gumlaybeg.op.models.toMediaMetadata
 import io.github.gumlaybeg.op.playback.queues.YouTubeQueue
 import io.github.gumlaybeg.op.ui.component.LocalMenuState
@@ -66,6 +67,9 @@ import io.github.gumlaybeg.op.ui.menu.YouTubePlaylistMenu
 import io.github.gumlaybeg.op.ui.menu.YouTubeSongMenu
 import io.github.gumlaybeg.op.viewmodels.OnlineSearchSuggestionViewModel
 import kotlinx.coroutines.flow.drop
+import ui.feice.mochi.basic.MochiSurface
+import ui.feice.mochi.shape.G2RoundedShape
+import ui.feice.mochi.theme.MochiTheme
 
 @OptIn(
     ExperimentalFoundationApi::class, ExperimentalComposeUiApi::class,
@@ -111,14 +115,14 @@ fun OnlineSearchScreen(
             WindowInsets.systemBars
                 .only(WindowInsetsSides.Bottom)
                 .asPaddingValues(),
+        modifier = Modifier
+            .background(MochiTheme.colorScheme.surface)
+            .testTag("online_search_list"),
     ) {
-        item {
-            Text(
-                text = (stringResource(R.string.SearchHistory)),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
-            )
+        if (viewState.history.isNotEmpty()) {
+            item(key = "header_history") {
+                SearchSectionHeader(text = stringResource(R.string.SearchHistory))
+            }
         }
 
         items(
@@ -148,34 +152,29 @@ fun OnlineSearchScreen(
                 modifier = Modifier.animateItem(fadeInSpec = null, fadeOutSpec = null),
             )
         }
+
         if (viewState.suggestions.isNotEmpty()) {
-            item {
-                Text(
-                    text = (stringResource(R.string.Sujestions)),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
-                )
+            item(key = "header_suggestions") {
+                SearchSectionHeader(text = stringResource(R.string.Sujestions))
             }
         }
-
 
         items(
             items = viewState.suggestions,
             key = { it },
-        ) { query ->
+        ) { suggestion ->
             SuggestionItem(
-                query = query,
+                query = suggestion,
                 online = true,
                 onClick = {
-                    onSearch(query)
+                    onSearch(suggestion)
                     onDismiss()
                 },
                 onFillTextField = {
                     onQueryChange(
                         TextFieldValue(
-                            text = query,
-                            selection = TextRange(query.length),
+                            text = suggestion,
+                            selection = TextRange(suggestion.length),
                         ),
                     )
                 },
@@ -184,15 +183,11 @@ fun OnlineSearchScreen(
         }
 
         if (viewState.items.isNotEmpty()) {
-            item {
-                Text(
-                    text = (stringResource(R.string.SearchResutls)),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
-                )
+            item(key = "header_results") {
+                SearchSectionHeader(text = stringResource(R.string.SearchResutls))
             }
         }
+
         items(
             items = viewState.items,
             key = { it.id },
@@ -282,6 +277,19 @@ fun OnlineSearchScreen(
 }
 
 @Composable
+private fun SearchSectionHeader(
+    text: String,
+    modifier: Modifier = Modifier,
+) {
+    Text(
+        text = text,
+        style = MochiTheme.textStyles.footnote.copy(fontWeight = FontWeight.SemiBold),
+        color = MochiTheme.colorScheme.primary,
+        modifier = modifier.padding(start = 24.dp, end = 16.dp, top = 16.dp, bottom = 6.dp)
+    )
+}
+
+@Composable
 fun SuggestionItem(
     modifier: Modifier = Modifier,
     query: String,
@@ -290,60 +298,82 @@ fun SuggestionItem(
     onDelete: () -> Unit = {},
     onFillTextField: () -> Unit,
 ) {
-    Surface(
+    val cardShape = remember { G2RoundedShape(18.dp) }
+    val iconShape = remember { G2RoundedShape(10.dp) }
+
+    MochiSurface(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 4.dp)
-            .clip(RoundedCornerShape(18.dp))
-            .clickable(onClick = onClick),
-        color = MaterialTheme.colorScheme.surfaceVariant
+            .padding(horizontal = 16.dp, vertical = 4.dp),
+        shape = cardShape,
+        color = MochiTheme.colorScheme.surfaceContainer,
+        contentColor = MochiTheme.colorScheme.onSurface,
+        onClick = onClick,
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
-                .height(SuggestionItemHeight)
-                .padding(horizontal = 12.dp)
+                .fillMaxWidth()
+                .heightIn(min = SuggestionItemHeight)
+                .padding(start = 10.dp, end = 4.dp, top = 2.dp, bottom = 2.dp)
         ) {
-            Icon(
-                painterResource(if (online) R.drawable.search else R.drawable.history),
-                contentDescription = null,
+            Box(
                 modifier = Modifier
-                    .padding(end = 12.dp)
-                    .size(24.dp)
-                    .alpha(0.7f),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
-            )
+                    .size(34.dp)
+                    .clip(iconShape)
+                    .background(
+                        if (online) {
+                            MochiTheme.colorScheme.primary.copy(alpha = 0.12f)
+                        } else {
+                            MochiTheme.colorScheme.surfaceContainerHighest
+                        }
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    painter = painterResource(if (online) R.drawable.search else R.drawable.history),
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                    tint = if (online) {
+                        MochiTheme.colorScheme.primary
+                    } else {
+                        MochiTheme.colorScheme.onSurfaceVariant
+                    }
+                )
+            }
+
+            Spacer(Modifier.width(12.dp))
 
             Text(
                 text = query,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                style = MochiTheme.textStyles.body,
+                color = MochiTheme.colorScheme.onSurface
             )
 
             if (!online) {
                 IconButton(
                     onClick = onDelete,
-                    modifier = Modifier.alpha(0.7f),
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.close),
-                        contentDescription = "Delete",
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        contentDescription = stringResource(R.string.delete),
+                        modifier = Modifier.size(20.dp),
+                        tint = MochiTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
 
             IconButton(
                 onClick = onFillTextField,
-                modifier = Modifier.alpha(0.7f),
             ) {
                 Icon(
                     painter = painterResource(R.drawable.arrow_top_left),
-                    contentDescription = "Fill",
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    contentDescription = stringResource(R.string.search),
+                    modifier = Modifier.size(20.dp),
+                    tint = MochiTheme.colorScheme.onSurfaceVariant
                 )
             }
         }

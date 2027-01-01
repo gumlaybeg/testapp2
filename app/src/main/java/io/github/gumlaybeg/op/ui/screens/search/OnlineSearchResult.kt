@@ -3,6 +3,7 @@ package io.github.gumlaybeg.op.ui.screens.search
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.add
@@ -18,7 +19,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -30,10 +30,18 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
+import io.github.gumlaybeg.op.LocalPlayerAwareWindowInsets
+import io.github.gumlaybeg.op.LocalPlayerConnection
+import io.github.gumlaybeg.op.R
+import io.github.gumlaybeg.op.constants.AppBarHeight
+import io.github.gumlaybeg.op.constants.SearchFilterHeight
+import io.github.gumlaybeg.op.extensions.togglePlayPause
 import io.github.gumlaybeg.op.innertube.YouTube.SearchFilter.Companion.FILTER_ALBUM
 import io.github.gumlaybeg.op.innertube.YouTube.SearchFilter.Companion.FILTER_ARTIST
 import io.github.gumlaybeg.op.innertube.YouTube.SearchFilter.Companion.FILTER_COMMUNITY_PLAYLIST
@@ -46,12 +54,6 @@ import io.github.gumlaybeg.op.innertube.models.PlaylistItem
 import io.github.gumlaybeg.op.innertube.models.SongItem
 import io.github.gumlaybeg.op.innertube.models.WatchEndpoint
 import io.github.gumlaybeg.op.innertube.models.YTItem
-import io.github.gumlaybeg.op.LocalPlayerAwareWindowInsets
-import io.github.gumlaybeg.op.LocalPlayerConnection
-import io.github.gumlaybeg.op.R
-import io.github.gumlaybeg.op.constants.AppBarHeight
-import io.github.gumlaybeg.op.constants.SearchFilterHeight
-import io.github.gumlaybeg.op.extensions.togglePlayPause
 import io.github.gumlaybeg.op.models.toMediaMetadata
 import io.github.gumlaybeg.op.playback.queues.YouTubeQueue
 import io.github.gumlaybeg.op.ui.component.ChipsRow
@@ -67,6 +69,8 @@ import io.github.gumlaybeg.op.ui.menu.YouTubePlaylistMenu
 import io.github.gumlaybeg.op.ui.menu.YouTubeSongMenu
 import io.github.gumlaybeg.op.viewmodels.OnlineSearchViewModel
 import kotlinx.coroutines.launch
+import ui.feice.mochi.basic.MochiHorizontalDivider
+import ui.feice.mochi.theme.MochiTheme
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
 @Composable
@@ -151,7 +155,7 @@ fun OnlineSearchResult(
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.more_vert),
-                        contentDescription = null,
+                        contentDescription = stringResource(R.string.more_options),
                     )
                 }
             },
@@ -191,6 +195,9 @@ fun OnlineSearchResult(
                 .add(WindowInsets(top = SearchFilterHeight))
                 .add(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
                 .asPaddingValues(),
+        modifier = Modifier
+            .background(MochiTheme.colorScheme.background)
+            .testTag("online_search_results_list"),
     ) {
         if (searchFilter == null) {
             searchSummary?.summaries?.forEach { summary ->
@@ -251,34 +258,41 @@ fun OnlineSearchResult(
         }
     }
 
-    ChipsRow(
-        chips =
-            listOf(
-                null to stringResource(R.string.filter_all),
-                FILTER_SONG to stringResource(R.string.filter_songs),
-                FILTER_VIDEO to stringResource(R.string.filter_videos),
-                FILTER_ALBUM to stringResource(R.string.filter_albums),
-                FILTER_ARTIST to stringResource(R.string.filter_artists),
-                FILTER_COMMUNITY_PLAYLIST to stringResource(R.string.filter_community_playlists),
-                FILTER_FEATURED_PLAYLIST to stringResource(R.string.filter_featured_playlists),
-            ),
-        currentValue = searchFilter,
-        onValueUpdate = {
-            if (viewModel.filter.value != it) {
-                viewModel.filter.value = it
-            }
-            coroutineScope.launch {
-                lazyListState.animateScrollToItem(0)
-            }
-        },
-        modifier =
-            Modifier
-                .background(MaterialTheme.colorScheme.surface)
-                .windowInsetsPadding(
-                    WindowInsets.safeDrawing
-                        .only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
-                        .add(WindowInsets(top = AppBarHeight))
-                )
-                .fillMaxWidth()
-    )
+    Column(
+        modifier = Modifier
+            .background(MochiTheme.colorScheme.surface.copy(alpha = 0.96f))
+            .windowInsetsPadding(
+                WindowInsets.safeDrawing
+                    .only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
+                    .add(WindowInsets(top = AppBarHeight))
+            )
+            .fillMaxWidth()
+    ) {
+        ChipsRow(
+            chips =
+                listOf(
+                    null to stringResource(R.string.filter_all),
+                    FILTER_SONG to stringResource(R.string.filter_songs),
+                    FILTER_VIDEO to stringResource(R.string.filter_videos),
+                    FILTER_ALBUM to stringResource(R.string.filter_albums),
+                    FILTER_ARTIST to stringResource(R.string.filter_artists),
+                    FILTER_COMMUNITY_PLAYLIST to stringResource(R.string.filter_community_playlists),
+                    FILTER_FEATURED_PLAYLIST to stringResource(R.string.filter_featured_playlists),
+                ),
+            currentValue = searchFilter,
+            onValueUpdate = {
+                if (viewModel.filter.value != it) {
+                    viewModel.filter.value = it
+                }
+                coroutineScope.launch {
+                    lazyListState.animateScrollToItem(0)
+                }
+            },
+            modifier = Modifier.fillMaxWidth()
+        )
+        MochiHorizontalDivider(
+            thickness = 0.5.dp,
+            color = MochiTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
+        )
+    }
 }

@@ -12,23 +12,16 @@ import androidx.compose.animation.shrinkOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -36,6 +29,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -44,6 +38,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.gumlaybeg.op.R
 import io.github.gumlaybeg.op.ui.screens.OptionStats
+import ui.feice.mochi.basic.MochiChip
+import ui.feice.mochi.basic.MochiChipGroup
+import ui.feice.mochi.shape.G2RoundedShape
+import ui.feice.mochi.theme.MochiTheme
 
 @Composable
 fun <E> ChipsRow(
@@ -51,29 +49,20 @@ fun <E> ChipsRow(
     currentValue: E,
     onValueUpdate: (E) -> Unit,
     modifier: Modifier = Modifier,
-    containerColor: Color = MaterialTheme.colorScheme.surfaceContainer,
+    containerColor: Color = MochiTheme.colorScheme.surfaceContainer,
 ) {
-    Row(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState()),
+    MochiChipGroup(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp),
+        contentPadding = PaddingValues(horizontal = 16.dp),
     ) {
-        Spacer(Modifier.width(12.dp))
-
         chips.forEach { (value, label) ->
-            FilterChip(
-                label = { Text(label) },
+            MochiChip(
+                label = label,
                 selected = currentValue == value,
-                colors = FilterChipDefaults.filterChipColors(
-                    containerColor = containerColor,
-                ),
                 onClick = { onValueUpdate(value) },
-                shape = RoundedCornerShape(16.dp),
-                border = null
             )
-
-            Spacer(Modifier.width(8.dp))
         }
     }
 }
@@ -88,7 +77,7 @@ fun <Int> ChoiceChipsRow(
     currentValue: Int,
     onValueUpdate: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    containerColor: Color = MaterialTheme.colorScheme.surfaceContainer,
+    containerColor: Color = MochiTheme.colorScheme.surfaceContainer,
 ) {
     var expandIconDegree by remember { mutableFloatStateOf(0f) }
     val rotationAnimation by animateFloatAsState(
@@ -98,10 +87,10 @@ fun <Int> ChoiceChipsRow(
     )
 
     Row(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .padding(start = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(start = 12.dp),
     ) {
         var expanded by remember { mutableStateOf(false) }
 
@@ -113,13 +102,13 @@ fun <Int> ChoiceChipsRow(
                 },
                 label = {
                     Text(
-                        text =
-                            when (selectedOption) {
-                                OptionStats.WEEKS -> stringResource(id = R.string.weeks)
-                                OptionStats.MONTHS -> stringResource(id = R.string.months)
-                                OptionStats.YEARS -> stringResource(id = R.string.years)
-                                OptionStats.CONTINUOUS -> stringResource(id = R.string.continuous)
-                            },
+                        text = when (selectedOption) {
+                            OptionStats.WEEKS -> stringResource(id = R.string.weeks)
+                            OptionStats.MONTHS -> stringResource(id = R.string.months)
+                            OptionStats.YEARS -> stringResource(id = R.string.years)
+                            OptionStats.CONTINUOUS -> stringResource(id = R.string.continuous)
+                        },
+                        style = MochiTheme.textStyles.labelLarge,
                     )
                 },
                 trailingIcon = {
@@ -129,11 +118,11 @@ fun <Int> ChoiceChipsRow(
                         modifier = Modifier.graphicsLayer(rotationZ = rotationAnimation),
                     )
                 },
-                shape = RoundedCornerShape(16.dp),
+                shape = G2RoundedShape(16.dp),
                 border = null,
                 colors = AssistChipDefaults.assistChipColors(
                     containerColor = containerColor,
-                    labelColor = MaterialTheme.colorScheme.onSurface
+                    labelColor = MochiTheme.colorScheme.onSurface
                 )
             )
 
@@ -169,24 +158,15 @@ fun <Int> ChoiceChipsRow(
             transitionSpec = { slideInHorizontally() + fadeIn() togetherWith slideOutHorizontally() + fadeOut() },
             label = "",
         ) {
-            Row(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState()),
+            MochiChipGroup(
+                modifier = Modifier.fillMaxWidth(),
+                contentPadding = PaddingValues(start = 8.dp, end = 16.dp),
             ) {
                 chips.forEach { (value, label) ->
-                    Spacer(Modifier.width(8.dp))
-
-                    FilterChip(
-                        label = { Text(label) },
+                    MochiChip(
+                        label = label,
                         selected = currentValue == value,
-                        colors = FilterChipDefaults.filterChipColors(
-                            containerColor = containerColor,
-                        ),
                         onClick = { onValueUpdate(value) },
-                        shape = RoundedCornerShape(16.dp),
-                        border = null
                     )
                 }
             }

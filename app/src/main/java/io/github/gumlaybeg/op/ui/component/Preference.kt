@@ -2,6 +2,7 @@ package io.github.gumlaybeg.op.ui.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,19 +10,13 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Slider
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -33,7 +28,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
@@ -41,6 +35,12 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.gumlaybeg.op.R
+import ui.feice.mochi.basic.MochiRadioButton
+import ui.feice.mochi.basic.MochiSlider
+import ui.feice.mochi.basic.MochiSwitch
+import ui.feice.mochi.effect.glow.mochiPressIndication
+import ui.feice.mochi.shape.G2RoundedShape
+import ui.feice.mochi.theme.MochiTheme
 import kotlin.math.roundToInt
 
 @Composable
@@ -54,41 +54,50 @@ fun PreferenceEntry(
     onClick: (() -> Unit)? = null,
     isEnabled: Boolean = true,
 ) {
+    val rowShape = remember { G2RoundedShape(14.dp) }
+    val iconShape = remember { G2RoundedShape(12.dp) }
+    val interactionSource = remember { MutableInteractionSource() }
+
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .heightIn(min = 56.dp)
+            .clip(rowShape)
             .clickable(
+                interactionSource = interactionSource,
+                indication = mochiPressIndication(shape = rowShape),
                 enabled = isEnabled && onClick != null,
                 onClick = onClick ?: {},
             )
-            .alpha(if (isEnabled) 1f else 0.5f)
-            .padding(horizontal = 20.dp, vertical = 16.dp),
+            .alpha(if (isEnabled) 1f else 0.45f)
+            .padding(horizontal = 20.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Icon with background
         if (icon != null) {
             Box(
                 modifier = Modifier
-                    .size(40.dp)
-                    .clip(RoundedCornerShape(12.dp))
+                    .size(38.dp)
+                    .clip(iconShape)
                     .background(
-                        MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)
+                        MochiTheme.colorScheme.primary.copy(alpha = 0.12f)
                     ),
                 contentAlignment = Alignment.Center
             ) {
                 icon()
             }
 
-            Spacer(Modifier.width(16.dp))
+            Spacer(Modifier.width(14.dp))
         }
 
-        // Title, description and content
         Column(
             verticalArrangement = Arrangement.Center,
             modifier = Modifier.weight(1f),
         ) {
-            ProvideTextStyle(MaterialTheme.typography.titleMedium) {
+            ProvideTextStyle(
+                MochiTheme.textStyles.body.copy(
+                    color = MochiTheme.colorScheme.onSurface
+                )
+            ) {
                 title()
             }
 
@@ -96,17 +105,16 @@ fun PreferenceEntry(
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = description,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MochiTheme.textStyles.footnote,
+                    color = MochiTheme.colorScheme.onSurfaceVariant,
                 )
             }
 
             content?.invoke()
         }
 
-        // Trailing content
         if (trailingContent != null) {
-            Spacer(Modifier.width(8.dp))
+            Spacer(Modifier.width(10.dp))
             trailingContent()
         }
     }
@@ -132,25 +140,40 @@ fun <T> ListPreference(
             onDismiss = { showDialog = false },
         ) {
             items(values) { value ->
+                val itemShape = remember { G2RoundedShape(12.dp) }
+                val interactionSource = remember { MutableInteractionSource() }
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable {
+                        .heightIn(min = 48.dp)
+                        .clip(itemShape)
+                        .clickable(
+                            interactionSource = interactionSource,
+                            indication = mochiPressIndication(shape = itemShape),
+                        ) {
                             showDialog = false
                             onValueSelected(value)
                         }
                         .padding(horizontal = 16.dp, vertical = 12.dp),
                 ) {
-                    RadioButton(
+                    MochiRadioButton(
                         selected = value == selectedValue,
-                        onClick = null,
+                        onClick = {
+                            showDialog = false
+                            onValueSelected(value)
+                        },
                     )
 
                     Text(
                         text = valueText(value),
-                        style = MaterialTheme.typography.bodyLarge,
-                        modifier = Modifier.padding(start = 16.dp),
+                        style = MochiTheme.textStyles.body,
+                        color = if (value == selectedValue) {
+                            MochiTheme.colorScheme.primary
+                        } else {
+                            MochiTheme.colorScheme.onSurface
+                        },
+                        modifier = Modifier.padding(start = 14.dp),
                     )
                 }
             }
@@ -206,19 +229,10 @@ fun SwitchPreference(
         description = description,
         icon = icon,
         trailingContent = {
-            Switch(
+            MochiSwitch(
                 checked = checked,
                 onCheckedChange = onCheckedChange,
                 enabled = isEnabled,
-                thumbContent = {
-                    Icon(
-                        painter = painterResource(
-                            id = if (checked) R.drawable.check else R.drawable.close
-                        ),
-                        contentDescription = null,
-                        modifier = Modifier.size(SwitchDefaults.IconSize),
-                    )
-                }
             )
         },
         onClick = { onCheckedChange(!checked) },
@@ -294,7 +308,8 @@ fun SliderPreference(
                         text = stringResource(R.string.history_duration),
                         overflow = TextOverflow.Ellipsis,
                         maxLines = 1,
-                        style = MaterialTheme.typography.headlineSmall,
+                        style = MochiTheme.textStyles.headlineSmall,
+                        color = MochiTheme.colorScheme.onSurface,
                     )
                 }
             },
@@ -318,12 +333,13 @@ fun SliderPreference(
                             sliderValue.roundToInt(),
                             sliderValue.roundToInt()
                         ),
-                        style = MaterialTheme.typography.bodyLarge,
+                        style = MochiTheme.textStyles.body,
+                        color = MochiTheme.colorScheme.onSurface,
                     )
 
                     Spacer(Modifier.height(16.dp))
 
-                    Slider(
+                    MochiSlider(
                         value = sliderValue,
                         onValueChange = { sliderValue = it },
                         valueRange = 15f..60f,
@@ -351,8 +367,8 @@ fun PreferenceGroupTitle(
 ) {
     Text(
         text = title,
-        style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = modifier.padding(start = 16.dp, bottom = 8.dp, top = 8.dp),
+        style = MochiTheme.textStyles.footnote,
+        color = MochiTheme.colorScheme.primary,
+        modifier = modifier.padding(start = 20.dp, bottom = 6.dp, top = 16.dp),
     )
 }

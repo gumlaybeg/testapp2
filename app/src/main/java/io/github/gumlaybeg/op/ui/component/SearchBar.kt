@@ -3,8 +3,9 @@
 package io.github.gumlaybeg.op.ui.component
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -35,7 +36,6 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SearchBarColors
@@ -77,6 +77,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.util.lerp
 import io.github.gumlaybeg.op.constants.AppBarHeight
+import ui.feice.mochi.basic.MochiHorizontalDivider
+import ui.feice.mochi.shape.G2RoundedShape
+import ui.feice.mochi.theme.MochiTheme
 import kotlin.math.max
 
 @ExperimentalMaterial3Api
@@ -94,7 +97,7 @@ fun TopSearch(
     trailingIcon: @Composable (() -> Unit)? = null,
     shape: Shape = SearchBarDefaults.inputFieldShape,
     colors: SearchBarColors = SearchBarDefaults.colors(
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+        containerColor = MochiTheme.colorScheme.surfaceContainer
     ),
     tonalElevation: Dp = SearchBarDefaults.TonalElevation,
     windowInsets: WindowInsets = WindowInsets.safeDrawing,
@@ -104,7 +107,10 @@ fun TopSearch(
 ) {
     val animationProgress: Float by animateFloatAsState(
         targetValue = if (active) 1f else 0f,
-        animationSpec = tween(durationMillis = AnimationDurationMillis),
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioNoBouncy,
+            stiffness = Spring.StiffnessMediumLow,
+        ),
         label = "SearchBarAnimation",
     )
 
@@ -115,7 +121,7 @@ fun TopSearch(
             when {
                 shape == defaultInputFieldShape -> {
                     val animatedRadius = SearchBarCornerRadius * (1 - animationProgress)
-                    RoundedCornerShape(CornerSize(animatedRadius))
+                    G2RoundedShape(animatedRadius)
                 }
 
                 animationProgress == 1f -> defaultFullScreenShape
@@ -220,7 +226,10 @@ fun TopSearch(
 
                 if (animationProgress > 0) {
                     Column(Modifier.alpha(animationProgress)) {
-                        HorizontalDivider(color = colors.dividerColor)
+                        MochiHorizontalDivider(
+                            thickness = 0.5.dp,
+                            color = MochiTheme.colorScheme.outlineVariant.copy(alpha = 0.45f),
+                        )
                         content()
                     }
                 }

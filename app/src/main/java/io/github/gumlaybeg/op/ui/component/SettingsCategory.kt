@@ -3,6 +3,7 @@ package io.github.gumlaybeg.op.ui.component
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,22 +13,23 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.unit.dp
+import ui.feice.mochi.basic.MochiHorizontalDivider
+import ui.feice.mochi.effect.glow.mochiPressIndication
+import ui.feice.mochi.list.MochiListCard
+import ui.feice.mochi.shape.G2RoundedShape
+import ui.feice.mochi.theme.MochiTheme
 
 @Composable
 fun SettingsCategory(
@@ -39,30 +41,23 @@ fun SettingsCategory(
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
     ) {
-        // Section title
         title?.let {
             Text(
                 text = it,
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(start = 0.dp, bottom = 8.dp, top = 8.dp)
+                style = MochiTheme.textStyles.footnote,
+                color = MochiTheme.colorScheme.primary,
+                modifier = Modifier.padding(start = 12.dp, bottom = 8.dp, top = 8.dp)
             )
         }
 
-        // Settings card
-        Card(
+        MochiListCard(
             modifier = Modifier
                 .fillMaxWidth()
-                .animateContentSize(),
-            shape = RoundedCornerShape(24.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
-            ),
-            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+                .animateContentSize()
         ) {
             Column {
                 items.forEachIndexed { index, item ->
-                    Material3SettingsItemRow(
+                    MochiSettingsItemRow(
                         item = item,
                         showDivider = index < items.size - 1
                     )
@@ -72,109 +67,120 @@ fun SettingsCategory(
     }
 }
 
-/** Individual settings item row with Material 3 styling */
+/** Individual settings item row styled with Mochi Compose continuous corners and glow feedback. */
 @Composable
-private fun Material3SettingsItemRow(
+private fun MochiSettingsItemRow(
     item: SettingsCategoryItem,
     showDivider: Boolean
 ) {
+    val rowShape = remember { G2RoundedShape(12.dp) }
+    val iconShape = remember { G2RoundedShape(12.dp) }
+    val interactionSource = remember { MutableInteractionSource() }
+
     Column {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
+                .clip(rowShape)
                 .clickable(
+                    interactionSource = interactionSource,
+                    indication = mochiPressIndication(shape = rowShape),
                     enabled = item.onClick != null,
                     onClick = { item.onClick?.invoke() }
                 )
-                .padding(horizontal = 20.dp, vertical = 16.dp),
+                .padding(horizontal = 16.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Icon with background
             item.icon?.let { icon ->
                 Box(
                     modifier = Modifier
-                        .size(40.dp)
-                        .clip(RoundedCornerShape(12.dp))
+                        .size(38.dp)
+                        .clip(iconShape)
                         .background(
-                            MaterialTheme.colorScheme.primary.copy(
-                                alpha = if (item.isHighlighted) 0.15f else 0.1f
-                            )
+                            if (item.isHighlighted) {
+                                MochiTheme.colorScheme.primaryContainer
+                            } else {
+                                MochiTheme.colorScheme.primary.copy(alpha = 0.12f)
+                            }
                         ),
                     contentAlignment = Alignment.Center
                 ) {
+                    val iconTint = if (item.isHighlighted) {
+                        MochiTheme.colorScheme.onPrimaryContainer
+                    } else {
+                        MochiTheme.colorScheme.primary
+                    }
                     if (item.showBadge) {
                         BadgedBox(
                             badge = {
                                 Badge(
-                                    containerColor = MaterialTheme.colorScheme.error
+                                    containerColor = MochiTheme.colorScheme.error
                                 )
                             }
                         ) {
                             Icon(
                                 painter = icon,
                                 contentDescription = null,
-                                tint = if (item.isHighlighted)
-                                    MaterialTheme.colorScheme.primary
-                                else
-                                    MaterialTheme.colorScheme.primary.copy(alpha = 0.9f),
-                                modifier = Modifier.size(24.dp)
+                                tint = iconTint,
+                                modifier = Modifier.size(22.dp)
                             )
                         }
                     } else {
                         Icon(
                             painter = icon,
                             contentDescription = null,
-                            tint = if (item.isHighlighted)
-                                MaterialTheme.colorScheme.primary
-                            else
-                                MaterialTheme.colorScheme.primary.copy(alpha = 0.9f),
-                            modifier = Modifier.size(24.dp)
+                            tint = iconTint,
+                            modifier = Modifier.size(22.dp)
                         )
                     }
                 }
 
-                Spacer(modifier = Modifier.width(16.dp))
+                Spacer(modifier = Modifier.width(14.dp))
             }
 
-            // Title and description
             Column(
                 modifier = Modifier.weight(1f)
             ) {
-                // Title content
-                ProvideTextStyle(MaterialTheme.typography.titleMedium) {
+                ProvideTextStyle(
+                    MochiTheme.textStyles.body.copy(
+                        color = MochiTheme.colorScheme.onSurface
+                    )
+                ) {
                     item.title()
                 }
 
-                // Description if provided
                 item.description?.let { desc ->
                     Spacer(modifier = Modifier.height(2.dp))
-                    desc()
+                    ProvideTextStyle(
+                        MochiTheme.textStyles.footnote.copy(
+                            color = MochiTheme.colorScheme.onSurfaceVariant
+                        )
+                    ) {
+                        desc()
+                    }
                 }
             }
 
-            // Trailing content
             item.trailingContent?.let { trailing ->
                 Spacer(modifier = Modifier.width(8.dp))
                 trailing()
             }
         }
 
-        // Divider
         if (showDivider) {
-            HorizontalDivider(
+            MochiHorizontalDivider(
                 modifier = Modifier.padding(
-                    start = if (item.icon != null) 76.dp else 20.dp,
-                    end = 20.dp
+                    start = if (item.icon != null) 68.dp else 16.dp,
+                    end = 16.dp
                 ),
                 thickness = 0.5.dp,
-                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
+                color = MochiTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)
             )
         }
     }
 }
 
-/** Data class for Material 3 settings item */
+/** Data class for settings item */
 data class SettingsCategoryItem(
     val icon: Painter? = null,
     val title: @Composable () -> Unit,
