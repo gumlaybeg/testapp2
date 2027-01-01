@@ -102,7 +102,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
-import me.saket.squiggles.SquigglySlider
+import io.github.gumlaybeg.op.ui.component.SquigglySlider
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

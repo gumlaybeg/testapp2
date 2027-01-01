@@ -119,7 +119,6 @@ dependencies {
     implementation(libs.media3)
     implementation(libs.media3.session)
     implementation(libs.media3.okhttp)
-    implementation(libs.squigglyslider)
 
     implementation(libs.room.runtime)
     implementation(libs.kotlinx.serialization.json)

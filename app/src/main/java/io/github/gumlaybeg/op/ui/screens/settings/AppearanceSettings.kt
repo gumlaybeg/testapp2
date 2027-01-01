@@ -81,7 +81,7 @@ import io.github.gumlaybeg.op.ui.component.ThumbnailCornerRadiusSelectorButton
 import io.github.gumlaybeg.op.ui.utils.backToMain
 import io.github.gumlaybeg.op.utils.rememberEnumPreference
 import io.github.gumlaybeg.op.utils.rememberPreference
-import me.saket.squiggles.SquigglySlider
+import io.github.gumlaybeg.op.ui.component.SquigglySlider
 import timber.log.Timber
 
 @OptIn(ExperimentalMaterial3Api::class)
