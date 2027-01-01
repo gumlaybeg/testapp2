@@ -17,20 +17,23 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -43,8 +46,6 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -54,12 +55,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
@@ -71,7 +74,6 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.core.content.FileProvider
 import androidx.core.net.toUri
@@ -81,16 +83,18 @@ import coil.request.ImageRequest
 import io.github.gumlaybeg.op.BuildConfig
 import io.github.gumlaybeg.op.LocalPlayerAwareWindowInsets
 import io.github.gumlaybeg.op.R
+import io.github.gumlaybeg.op.constants.AccountEmailKey
 import io.github.gumlaybeg.op.constants.AccountNameKey
 import io.github.gumlaybeg.op.constants.InnerTubeCookieKey
 import io.github.gumlaybeg.op.innertube.utils.parseCookieString
 import io.github.gumlaybeg.op.ui.component.AvatarPreferenceManager
 import io.github.gumlaybeg.op.ui.component.AvatarSelection
 import io.github.gumlaybeg.op.ui.component.ChangelogScreen
-import io.github.gumlaybeg.op.ui.component.IconButton
+import io.github.gumlaybeg.op.ui.component.MochiDisclosureChevron
+import io.github.gumlaybeg.op.ui.component.MochiScreenTitleBar
+import io.github.gumlaybeg.op.ui.component.MochiTileColors
 import io.github.gumlaybeg.op.ui.component.SettingsCategory
 import io.github.gumlaybeg.op.ui.component.SettingsCategoryItem
-import io.github.gumlaybeg.op.ui.utils.backToMain
 import io.github.gumlaybeg.op.utils.rememberPreference
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.Dispatchers
@@ -104,12 +108,19 @@ import ui.feice.mochi.basic.MochiDialog
 import ui.feice.mochi.basic.MochiDialogAction
 import ui.feice.mochi.basic.MochiDialogActionRole
 import ui.feice.mochi.basic.MochiProgressRing
+import ui.feice.mochi.basic.MochiSearchBar
 import ui.feice.mochi.basic.MochiSurface
+import ui.feice.mochi.effect.glow.mochiPressIndication
+import ui.feice.mochi.list.MochiListCard
+import ui.feice.mochi.list.MochiListDefaults
+import ui.feice.mochi.list.MochiListIconTile
+import ui.feice.mochi.list.MochiListSectionFooter
+import ui.feice.mochi.navigation.MochiTitleBarDefaults
 import ui.feice.mochi.shape.G2RoundedShape
+import ui.feice.mochi.theme.MochiDefaults
 import ui.feice.mochi.theme.MochiTheme
 import java.io.File
 import java.net.URL
-
 
 @SuppressLint("ObsoleteSdkInt")
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
@@ -139,39 +150,30 @@ fun VersionCard(uriHandler: UriHandler) {
     val context = LocalContext.current
     val appVersion = remember { getAppVersion(context) }
 
-    Spacer(Modifier.height(16.dp))
-
     SettingsCategory(
         title = stringResource(R.string.app_info),
         items = listOf(
             SettingsCategoryItem(
                 icon = painterResource(R.drawable.info),
-                title = {
-                    Column {
-                        Text(
-                            text = stringResource(R.string.Version),
-                            style = MochiTheme.textStyles.body,
-                            color = MochiTheme.colorScheme.onSurface
-                        )
+                iconContainerColor = MochiTileColors.Slate,
+                title = { Text(stringResource(R.string.Version)) },
+                trailingContent = {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
                         Text(
                             text = appVersion,
-                            style = MochiTheme.textStyles.footnote,
+                            style = MochiTheme.textStyles.body,
                             color = MochiTheme.colorScheme.onSurfaceVariant,
-                            fontFamily = FontFamily.Monospace
+                            fontFamily = FontFamily.Monospace,
                         )
+                        MochiDisclosureChevron()
                     }
                 },
-                trailingContent = {
-                    Icon(
-                        painter = painterResource(R.drawable.arrow_forward),
-                        contentDescription = null,
-                        tint = MochiTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(20.dp)
-                    )
-                },
-                onClick = { uriHandler.openUri("https://github.com/Arturo254/OpenTune/releases/latest") }
+                onClick = { uriHandler.openUri("https://github.com/Arturo254/OpenTune/releases/latest") },
             )
-        )
+        ),
     )
 }
 
@@ -197,48 +199,63 @@ fun UpdateCard(latestVersion: String = "") {
     }
 
     if (showUpdateCard) {
-        Spacer(Modifier.height(16.dp))
-        MochiSurface(
+        val newVersion = stringResource(R.string.NewVersion)
+        val tapToUpdate = stringResource(R.string.tap_to_update)
+        val warn = stringResource(R.string.warn)
+
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp)
+                .padding(horizontal = MochiDefaults.PageHorizontalPadding)
                 .testTag("update_available_card"),
-            shape = G2RoundedShape(28.dp),
-            color = MochiTheme.colorScheme.primaryContainer.copy(alpha = 0.72f),
-            contentColor = MochiTheme.colorScheme.onPrimaryContainer,
-            onClick = { showDownloadDialog = true },
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                val newVersion = stringResource(R.string.NewVersion)
-                val tapToUpdate = stringResource(R.string.tap_to_update)
-                val warn = stringResource(R.string.warn)
+            MochiListCard(showDividers = false) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = mochiPressIndication(),
+                            onClick = { showDownloadDialog = true },
+                        )
+                        .padding(horizontal = MochiListDefaults.RowPadding, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    MochiListIconTile(
+                        containerColor = MochiTileColors.Green,
+                        contentColor = Color.White,
+                        size = MochiListDefaults.LeadingSize,
+                        cornerRadius = MochiListDefaults.LeadingCorner,
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.download),
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier.size(17.dp),
+                        )
+                    }
 
-                Text(
-                    text = "$newVersion: $currentLatestVersion",
-                    style = MochiTheme.textStyles.titleMedium.copy(
-                        fontFamily = FontFamily.Monospace,
-                        fontWeight = FontWeight.SemiBold,
-                    ),
-                    color = MochiTheme.colorScheme.onPrimaryContainer,
-                )
+                    Spacer(Modifier.width(MochiListDefaults.LeadingGap))
 
-                Text(
-                    text = warn,
-                    style = MochiTheme.textStyles.footnote,
-                    color = MochiTheme.colorScheme.error,
-                )
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "$newVersion: $currentLatestVersion",
+                            style = MochiTheme.textStyles.body.copy(fontWeight = FontWeight.SemiBold),
+                            color = MochiTheme.colorScheme.onSurface,
+                        )
+                        Spacer(Modifier.height(2.dp))
+                        Text(
+                            text = tapToUpdate,
+                            style = MochiTheme.textStyles.footnote,
+                            color = MochiTheme.colorScheme.primary,
+                        )
+                    }
 
-                Text(
-                    text = tapToUpdate,
-                    style = MochiTheme.textStyles.subhead.copy(fontWeight = FontWeight.Medium),
-                    color = MochiTheme.colorScheme.primary,
-                )
+                    Spacer(Modifier.width(8.dp))
+                    MochiDisclosureChevron()
+                }
             }
+            MochiListSectionFooter(text = warn, color = MochiTheme.colorScheme.error)
         }
     }
 }
@@ -273,8 +290,8 @@ fun UpdateDownloadDialog(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(8.dp),
-            shape = G2RoundedShape(28.dp),
-            color = MochiTheme.colorScheme.surfaceContainerHigh,
+            shape = G2RoundedShape(26.dp),
+            color = MochiDefaults.groupedContainer(),
             contentColor = MochiTheme.colorScheme.onSurface,
         ) {
             Column(
@@ -283,17 +300,17 @@ fun UpdateDownloadDialog(
             ) {
                 Text(
                     text = stringResource(id = R.string.update_version, latestVersion),
-                    style = MochiTheme.textStyles.headlineSmall,
+                    style = MochiTheme.textStyles.navTitle,
                     color = MochiTheme.colorScheme.onSurface,
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(14.dp))
 
                 when (downloadStatus) {
                     DownloadStatus.NOT_STARTED -> {
                         Text(
                             text = stringResource(R.string.download_question),
-                            style = MochiTheme.textStyles.body,
+                            style = MochiTheme.textStyles.subhead,
                             color = MochiTheme.colorScheme.onSurfaceVariant,
                         )
                         Spacer(modifier = Modifier.height(20.dp))
@@ -330,7 +347,7 @@ fun UpdateDownloadDialog(
                     DownloadStatus.DOWNLOADING -> {
                         Text(
                             text = stringResource(R.string.downloadingup),
-                            style = MochiTheme.textStyles.body,
+                            style = MochiTheme.textStyles.subhead,
                             color = MochiTheme.colorScheme.onSurfaceVariant,
                         )
                         Spacer(modifier = Modifier.height(16.dp))
@@ -340,7 +357,7 @@ fun UpdateDownloadDialog(
                                 .fillMaxWidth()
                                 .clip(G2RoundedShape(8.dp)),
                             color = MochiTheme.colorScheme.primary,
-                            trackColor = MochiTheme.colorScheme.surfaceContainerHighest,
+                            trackColor = MochiDefaults.fill(),
                         )
                         Text(
                             text = "${(downloadProgress * 100).toInt()}%",
@@ -353,7 +370,7 @@ fun UpdateDownloadDialog(
                     DownloadStatus.COMPLETED -> {
                         Text(
                             text = stringResource(R.string.download_completed),
-                            style = MochiTheme.textStyles.body,
+                            style = MochiTheme.textStyles.subhead,
                             color = MochiTheme.colorScheme.onSurfaceVariant,
                         )
                         Spacer(modifier = Modifier.height(20.dp))
@@ -395,7 +412,7 @@ fun UpdateDownloadDialog(
                     DownloadStatus.ERROR -> {
                         Text(
                             text = stringResource(R.string.download_errorup),
-                            style = MochiTheme.textStyles.body,
+                            style = MochiTheme.textStyles.subhead,
                             color = MochiTheme.colorScheme.error,
                         )
                         Spacer(modifier = Modifier.height(20.dp))
@@ -544,6 +561,11 @@ fun isNewerVersion(remoteVersion: String, currentVersion: String): Boolean {
     return false
 }
 
+private data class IndexedSettingRow(
+    val label: String,
+    val item: SettingsCategoryItem,
+)
+
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -553,375 +575,296 @@ fun SettingsScreen(
     scrollBehavior: TopAppBarScrollBehavior,
 ) {
     val uriHandler = LocalUriHandler.current
+    val context = LocalContext.current
+    val scrollState = rememberScrollState()
     var showTranslateDialog by remember { mutableStateOf(false) }
     var showChangelogSheet by remember { mutableStateOf(false) }
+    var searchQuery by rememberSaveable { mutableStateOf("") }
 
-    Column(
-        Modifier
-            .fillMaxSize()
-            .background(MochiTheme.colorScheme.background)
-            .windowInsetsPadding(LocalPlayerAwareWindowInsets.current.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
-            .verticalScroll(rememberScrollState())
+    val avatarManager = remember { AvatarPreferenceManager(context) }
+    val currentSelection by avatarManager.getAvatarSelection.collectAsState(initial = AvatarSelection.Default)
+    val accountName by rememberPreference(AccountNameKey, "")
+    val accountEmail by rememberPreference(AccountEmailKey, "")
+    val innerTubeCookie by rememberPreference(InnerTubeCookieKey, "")
+    val isLoggedIn = remember(innerTubeCookie) {
+        "SAPISID" in parseCookieString(innerTubeCookie)
+    }
+
+    val appearanceLabel = stringResource(R.string.appearance)
+    val contentLabel = stringResource(R.string.content)
+    val playerLabel = stringResource(R.string.player_and_audio)
+    val storageLabel = stringResource(R.string.storage)
+    val privacyLabel = stringResource(R.string.privacy)
+    val backupLabel = stringResource(R.string.backup_restore)
+    val aboutLabel = stringResource(R.string.about)
+    val debugLogsLabel = stringResource(R.string.debug_logs_title)
+    val translateLabel = stringResource(R.string.Translate)
+    val changelogLabel = stringResource(R.string.Changelog)
+    val donateLabel = stringResource(R.string.Donate)
+    val telegramLabel = stringResource(R.string.Telegramchanel)
+    val accountLabel = stringResource(R.string.account)
+
+    val preferencesGroup = listOf(
+        IndexedSettingRow(
+            label = appearanceLabel,
+            item = SettingsCategoryItem(
+                icon = painterResource(R.drawable.palette),
+                iconContainerColor = MochiTileColors.Indigo,
+                title = { Text(appearanceLabel) },
+                onClick = { navController.navigate("settings/appearance") },
+            ),
+        ),
+        IndexedSettingRow(
+            label = contentLabel,
+            item = SettingsCategoryItem(
+                icon = painterResource(R.drawable.language),
+                iconContainerColor = MochiTileColors.Blue,
+                title = { Text(contentLabel) },
+                onClick = { navController.navigate("settings/content") },
+            ),
+        ),
+        IndexedSettingRow(
+            label = playerLabel,
+            item = SettingsCategoryItem(
+                icon = painterResource(R.drawable.play),
+                iconContainerColor = MochiTileColors.Pink,
+                title = { Text(playerLabel) },
+                onClick = { navController.navigate("settings/player") },
+            ),
+        ),
+    )
+
+    val dataGroup = listOf(
+        IndexedSettingRow(
+            label = storageLabel,
+            item = SettingsCategoryItem(
+                icon = painterResource(R.drawable.storage),
+                iconContainerColor = MochiTileColors.Slate,
+                title = { Text(storageLabel) },
+                onClick = { navController.navigate("settings/storage") },
+            ),
+        ),
+        IndexedSettingRow(
+            label = privacyLabel,
+            item = SettingsCategoryItem(
+                icon = painterResource(R.drawable.security),
+                iconContainerColor = MochiTileColors.Green,
+                title = { Text(privacyLabel) },
+                onClick = { navController.navigate("settings/privacy") },
+            ),
+        ),
+        IndexedSettingRow(
+            label = backupLabel,
+            item = SettingsCategoryItem(
+                icon = painterResource(R.drawable.restore),
+                iconContainerColor = MochiTileColors.Teal,
+                title = { Text(backupLabel) },
+                onClick = { navController.navigate("settings/backup_restore") },
+            ),
+        ),
+    )
+
+    val supportGroup = listOf(
+        IndexedSettingRow(
+            label = aboutLabel,
+            item = SettingsCategoryItem(
+                icon = painterResource(R.drawable.info),
+                iconContainerColor = MochiTileColors.Slate,
+                title = { Text(aboutLabel) },
+                onClick = { navController.navigate("settings/about") },
+            ),
+        ),
+        IndexedSettingRow(
+            label = debugLogsLabel,
+            item = SettingsCategoryItem(
+                icon = painterResource(R.drawable.info),
+                iconContainerColor = MochiTileColors.Orange,
+                title = { Text(debugLogsLabel) },
+                onClick = { navController.navigate("settings/debug_logs") },
+            ),
+        ),
+        IndexedSettingRow(
+            label = translateLabel,
+            item = SettingsCategoryItem(
+                icon = painterResource(R.drawable.translate),
+                iconContainerColor = MochiTileColors.Cyan,
+                title = { Text(translateLabel) },
+                onClick = { showTranslateDialog = true },
+            ),
+        ),
+    )
+
+    val communityGroup = listOf(
+        IndexedSettingRow(
+            label = changelogLabel,
+            item = SettingsCategoryItem(
+                icon = painterResource(R.drawable.schedule),
+                iconContainerColor = MochiTileColors.Purple,
+                title = { Text(changelogLabel) },
+                onClick = { showChangelogSheet = true },
+            ),
+        ),
+        IndexedSettingRow(
+            label = donateLabel,
+            item = SettingsCategoryItem(
+                icon = painterResource(R.drawable.paypal),
+                iconContainerColor = MochiTileColors.Pink,
+                title = { Text(donateLabel) },
+                isHighlighted = true,
+                onClick = { uriHandler.openUri("https://www.paypal.com/paypalme/opentune") },
+            ),
+        ),
+        IndexedSettingRow(
+            label = telegramLabel,
+            item = SettingsCategoryItem(
+                icon = painterResource(R.drawable.telegram),
+                iconContainerColor = MochiTileColors.Blue,
+                title = { Text(telegramLabel) },
+                onClick = { uriHandler.openUri("https://t.me/opentune_updates") },
+            ),
+        ),
+    )
+
+    val accountRow = IndexedSettingRow(
+        label = accountLabel,
+        item = SettingsCategoryItem(
+            icon = painterResource(R.drawable.person),
+            iconContainerColor = MochiTileColors.Blue,
+            title = { Text(accountLabel) },
+            onClick = { navController.navigate("settings/account") },
+        ),
+    )
+
+    val trimmedQuery = searchQuery.trim()
+    val filteredRows = remember(
+        trimmedQuery,
+        accountRow,
+        preferencesGroup,
+        dataGroup,
+        supportGroup,
+        communityGroup,
     ) {
-        Spacer(
-            Modifier.windowInsetsPadding(
-                LocalPlayerAwareWindowInsets.current.only(
-                    WindowInsetsSides.Top
-                )
-            )
-        )
-        val context = LocalContext.current
-        val avatarManager = remember { AvatarPreferenceManager(context) }
-        val currentSelection by avatarManager.getAvatarSelection.collectAsState(initial = AvatarSelection.Default)
-        val accountName by rememberPreference(AccountNameKey, "")
-        val innerTubeCookie by rememberPreference(InnerTubeCookieKey, "")
-        val isLoggedIn = remember(innerTubeCookie) {
-            "SAPISID" in parseCookieString(innerTubeCookie)
+        if (trimmedQuery.isEmpty()) {
+            emptyList()
+        } else {
+            val allRows = buildList {
+                add(accountRow)
+                addAll(preferencesGroup)
+                addAll(dataGroup)
+                addAll(supportGroup)
+                addAll(communityGroup)
+            }
+            allRows.filter { it.label.contains(trimmedQuery, ignoreCase = true) }
         }
+    }
 
-        // Mochi Hero Card
-        MochiSurface(
+    val statusBarTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val barProgress = remember(scrollState) {
+        { (scrollState.value / 72f).coerceIn(0f, 1f) }
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MochiDefaults.groupedBackground())
+            .testTag("settings_screen"),
+    ) {
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 16.dp)
-                .testTag("settings_profile_hero"),
-            shape = G2RoundedShape(28.dp),
-            color = MochiTheme.colorScheme.surfaceContainer,
-            contentColor = MochiTheme.colorScheme.onSurface,
+                .fillMaxSize()
+                .windowInsetsPadding(
+                    LocalPlayerAwareWindowInsets.current.only(
+                        WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom
+                    )
+                )
+                .verticalScroll(scrollState),
         ) {
-            Column(
+            Spacer(Modifier.height(statusBarTop + MochiTitleBarDefaults.Height + 8.dp))
+
+            // Native Mochi Search Bar for filtering settings rows
+            MochiSearchBar(
+                query = searchQuery,
+                onQueryChange = { searchQuery = it },
+                placeholder = stringResource(R.string.search),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(
-                        Brush.verticalGradient(
-                            colors = listOf(
-                                MochiTheme.colorScheme.primaryContainer.copy(alpha = 0.28f),
-                                MochiTheme.colorScheme.surfaceContainer.copy(alpha = 0f),
-                            )
-                        )
-                    )
-                    .padding(vertical = 26.dp, horizontal = 20.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                if (isLoggedIn) {
-                    var imageLoadError by remember { mutableStateOf(false) }
-                    var isImageLoading by remember { mutableStateOf(false) }
+                    .padding(horizontal = MochiDefaults.PageHorizontalPadding)
+                    .testTag("settings_search_bar"),
+            )
 
-                    Box(contentAlignment = Alignment.Center) {
-                        Box(
-                            modifier = Modifier
-                                .size(92.dp)
-                                .clip(CircleShape)
-                                .background(MochiTheme.colorScheme.surfaceVariant)
-                                .border(
-                                    width = 3.dp,
-                                    brush = Brush.linearGradient(
-                                        colors = listOf(
-                                            MochiTheme.colorScheme.primary.copy(alpha = 0.7f),
-                                            MochiTheme.colorScheme.tertiary.copy(alpha = 0.45f)
-                                        )
-                                    ),
-                                    shape = CircleShape
-                                ),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            when {
-                                currentSelection is AvatarSelection.Custom && !imageLoadError -> {
-                                    AsyncImage(
-                                        model = ImageRequest.Builder(LocalContext.current)
-                                            .data((currentSelection as AvatarSelection.Custom).uri.toUri())
-                                            .crossfade(true)
-                                            .listener(
-                                                onStart = { isImageLoading = true },
-                                                onSuccess = { _, _ ->
-                                                    isImageLoading = false
-                                                    imageLoadError = false
-                                                },
-                                                onError = { _, _ ->
-                                                    isImageLoading = false
-                                                    imageLoadError = true
-                                                }
-                                            )
-                                            .build(),
-                                        contentDescription = accountName,
-                                        modifier = Modifier
-                                            .fillMaxSize()
-                                            .clip(CircleShape),
-                                        contentScale = ContentScale.Crop
-                                    )
+            Spacer(Modifier.height(20.dp))
 
-                                    if (isImageLoading) {
-                                        Box(
-                                            modifier = Modifier
-                                                .fillMaxSize()
-                                                .background(MochiTheme.colorScheme.surface.copy(alpha = 0.85f)),
-                                            contentAlignment = Alignment.Center
-                                        ) {
-                                            MochiProgressRing(
-                                                progress = null,
-                                                modifier = Modifier.size(24.dp),
-                                                strokeWidth = 2.5.dp,
-                                                color = MochiTheme.colorScheme.primary,
-                                            )
-                                        }
-                                    }
-                                }
-
-                                currentSelection is AvatarSelection.DiceBear && !imageLoadError -> {
-                                    AsyncImage(
-                                        model = ImageRequest.Builder(LocalContext.current)
-                                            .data((currentSelection as AvatarSelection.DiceBear).url)
-                                            .crossfade(true)
-                                            .listener(
-                                                onStart = { isImageLoading = true },
-                                                onSuccess = { _, _ ->
-                                                    isImageLoading = false
-                                                    imageLoadError = false
-                                                },
-                                                onError = { _, _ ->
-                                                    isImageLoading = false
-                                                    imageLoadError = true
-                                                }
-                                            )
-                                            .build(),
-                                        contentDescription = accountName,
-                                        modifier = Modifier
-                                            .fillMaxSize()
-                                            .clip(CircleShape),
-                                        contentScale = ContentScale.Crop
-                                    )
-
-                                    if (isImageLoading) {
-                                        Box(
-                                            modifier = Modifier
-                                                .fillMaxSize()
-                                                .background(MochiTheme.colorScheme.surface.copy(alpha = 0.85f)),
-                                            contentAlignment = Alignment.Center
-                                        ) {
-                                            MochiProgressRing(
-                                                progress = null,
-                                                modifier = Modifier.size(24.dp),
-                                                strokeWidth = 2.5.dp,
-                                                color = MochiTheme.colorScheme.primary,
-                                            )
-                                        }
-                                    }
-                                }
-
-                                else -> {
-                                    val initials = remember(accountName) {
-                                        val cleanName = accountName.replace("@", "").trim()
-                                        when {
-                                            cleanName.isEmpty() -> "?"
-                                            cleanName.contains(" ") -> {
-                                                val parts = cleanName.split(" ")
-                                                "${parts.first().firstOrNull()?.uppercase() ?: ""}${
-                                                    parts.last().firstOrNull()?.uppercase() ?: ""
-                                                }"
-                                            }
-                                            else -> cleanName.take(2).uppercase()
-                                        }
-                                    }
-
-                                    Box(
-                                        modifier = Modifier
-                                            .fillMaxSize()
-                                            .background(
-                                                brush = Brush.linearGradient(
-                                                    colors = listOf(
-                                                        MochiTheme.colorScheme.primary,
-                                                        MochiTheme.colorScheme.tertiary
-                                                    ),
-                                                    start = Offset(0f, 0f),
-                                                    end = Offset(120f, 120f)
-                                                )
-                                            ),
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        Text(
-                                            text = initials,
-                                            color = MochiTheme.colorScheme.onPrimary,
-                                            style = MochiTheme.textStyles.headlineMedium,
-                                            fontWeight = FontWeight.Bold
-                                        )
-                                    }
-                                }
-                            }
-                        }
-
-                        Box(
-                            modifier = Modifier
-                                .size(20.dp)
-                                .offset(x = 31.dp, y = 31.dp)
-                                .clip(CircleShape)
-                                .background(MochiTheme.colorScheme.surfaceContainer)
-                                .padding(3.dp)
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .clip(CircleShape)
-                                    .background(MochiTheme.colorScheme.primary)
-                            )
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(14.dp))
-
-                    AnimatedContent(
-                        targetState = accountName.replace("@", "").takeIf { it.isNotBlank() } ?: "",
-                        transitionSpec = { fadeIn() togetherWith fadeOut() },
-                        label = "username"
-                    ) { name ->
+            if (trimmedQuery.isNotEmpty()) {
+                if (filteredRows.isEmpty()) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 32.dp, vertical = 48.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
                         Text(
-                            text = name,
-                            style = MochiTheme.textStyles.headlineSmall.copy(fontWeight = FontWeight.Bold),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            color = MochiTheme.colorScheme.onSurface
+                            text = stringResource(R.string.no_results_found),
+                            style = MochiTheme.textStyles.subhead,
+                            color = MochiTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                 } else {
-                    val appName = stringResource(R.string.app_name)
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(76.dp)
-                                .clip(G2RoundedShape(24.dp))
-                                .background(
-                                    brush = Brush.radialGradient(
-                                        colors = listOf(
-                                            MochiTheme.colorScheme.primaryContainer.copy(alpha = 0.7f),
-                                            MochiTheme.colorScheme.primary.copy(alpha = 0.14f)
-                                        )
-                                    )
-                                )
-                                .border(
-                                    width = 1.dp,
-                                    color = MochiTheme.colorScheme.primary.copy(alpha = 0.25f),
-                                    shape = G2RoundedShape(24.dp)
-                                )
-                                .padding(18.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                painter = painterResource(R.drawable.opentune_monochrome),
-                                contentDescription = appName,
-                                modifier = Modifier.fillMaxSize(),
-                                tint = MochiTheme.colorScheme.primary
-                            )
-                        }
-
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            Text(
-                                text = appName,
-                                style = MochiTheme.textStyles.headlineMedium.copy(fontWeight = FontWeight.Bold),
-                                color = MochiTheme.colorScheme.onSurface
-                            )
-
-                            Text(
-                                text = "v${BuildConfig.VERSION_NAME}",
-                                style = MochiTheme.textStyles.footnote,
-                                fontFamily = FontFamily.Monospace,
-                                color = MochiTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
+                    SettingsCategory(items = filteredRows.map { it.item })
                 }
+            } else {
+                // Sleek horizontal Mochi/iOS-style Account & Profile card
+                MochiProfileRowCard(
+                    isLoggedIn = isLoggedIn,
+                    accountName = accountName,
+                    accountEmail = accountEmail,
+                    currentSelection = currentSelection,
+                    onClick = { navController.navigate("settings/account") },
+                )
+
+                Spacer(Modifier.height(MochiListDefaults.SectionSpacing))
+
+                SettingsCategory(
+                    title = stringResource(R.string.general_settings),
+                    items = preferencesGroup.map { it.item },
+                )
+
+                Spacer(Modifier.height(MochiListDefaults.SectionSpacing))
+
+                SettingsCategory(
+                    items = dataGroup.map { it.item },
+                )
+
+                Spacer(Modifier.height(MochiListDefaults.SectionSpacing))
+
+                SettingsCategory(
+                    items = supportGroup.map { it.item },
+                )
+
+                Spacer(Modifier.height(MochiListDefaults.SectionSpacing))
+
+                SettingsCategory(
+                    title = stringResource(R.string.community),
+                    items = communityGroup.map { it.item },
+                )
+
+                Spacer(Modifier.height(MochiListDefaults.SectionSpacing))
+
+                UpdateCard()
+
+                VersionCard(uriHandler)
             }
+
+            Spacer(Modifier.height(32.dp))
         }
 
-        SettingsCategory(
-            title = stringResource(R.string.general_settings),
-            items = listOf(
-                SettingsCategoryItem(
-                    icon = painterResource(R.drawable.palette),
-                    title = { Text(stringResource(R.string.appearance)) },
-                    onClick = { navController.navigate("settings/appearance") }
-                ),
-                SettingsCategoryItem(
-                    icon = painterResource(R.drawable.person),
-                    title = { Text(stringResource(R.string.account)) },
-                    onClick = { navController.navigate("settings/account") }
-                ),
-                SettingsCategoryItem(
-                    icon = painterResource(R.drawable.language),
-                    title = { Text(stringResource(R.string.content)) },
-                    onClick = { navController.navigate("settings/content") }
-                ),
-                SettingsCategoryItem(
-                    icon = painterResource(R.drawable.play),
-                    title = { Text(stringResource(R.string.player_and_audio)) },
-                    onClick = { navController.navigate("settings/player") }
-                ),
-                SettingsCategoryItem(
-                    icon = painterResource(R.drawable.storage),
-                    title = { Text(stringResource(R.string.storage)) },
-                    onClick = { navController.navigate("settings/storage") }
-                ),
-                SettingsCategoryItem(
-                    icon = painterResource(R.drawable.security),
-                    title = { Text(stringResource(R.string.privacy)) },
-                    onClick = { navController.navigate("settings/privacy") }
-                ),
-                SettingsCategoryItem(
-                    icon = painterResource(R.drawable.restore),
-                    title = { Text(stringResource(R.string.backup_restore)) },
-                    onClick = { navController.navigate("settings/backup_restore") }
-                ),
-                SettingsCategoryItem(
-                    icon = painterResource(R.drawable.info),
-                    title = { Text(stringResource(R.string.about)) },
-                    onClick = { navController.navigate("settings/about") }
-                ),
-                SettingsCategoryItem(
-                    icon = painterResource(R.drawable.info),
-                    title = { Text(stringResource(R.string.debug_logs_title)) },
-                    onClick = { navController.navigate("settings/debug_logs") }
-                ),
-                SettingsCategoryItem(
-                    icon = painterResource(R.drawable.translate),
-                    title = { Text(stringResource(R.string.Translate)) },
-                    onClick = { showTranslateDialog = true }
-                )
-            )
+        // Native Mochi compact title bar with scroll-edge fade/blur and pill back button
+        MochiScreenTitleBar(
+            title = stringResource(R.string.settings),
+            onBack = { navController.navigateUp() },
+            titleProgress = { 1f },
+            backgroundProgress = barProgress,
+            modifier = Modifier.align(Alignment.TopCenter),
         )
-
-        Spacer(Modifier.height(14.dp))
-
-        SettingsCategory(
-            title = stringResource(R.string.community),
-            items = listOf(
-                SettingsCategoryItem(
-                    icon = painterResource(R.drawable.schedule),
-                    title = { Text(stringResource(R.string.Changelog)) },
-                    onClick = { showChangelogSheet = true }
-                ),
-                SettingsCategoryItem(
-                    icon = painterResource(R.drawable.paypal),
-                    title = { Text(stringResource(R.string.Donate)) },
-                    isHighlighted = true,
-                    onClick = { uriHandler.openUri("https://www.paypal.com/paypalme/opentune") }
-                ),
-                SettingsCategoryItem(
-                    icon = painterResource(R.drawable.telegram),
-                    title = { Text(stringResource(R.string.Telegramchanel)) },
-                    onClick = { uriHandler.openUri("https://t.me/opentune_updates") }
-                )
-            )
-        )
-
-        UpdateCard()
-
-        VersionCard(uriHandler)
-
-        Spacer(Modifier.height(24.dp))
     }
 
     MochiDialog(
@@ -945,7 +888,7 @@ fun SettingsScreen(
             onDismissRequest = { showChangelogSheet = false },
             sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
             shape = G2RoundedShape(28.dp),
-            containerColor = MochiTheme.colorScheme.surfaceContainer,
+            containerColor = MochiDefaults.sheetBackground(),
             contentColor = MochiTheme.colorScheme.onSurface,
             dragHandle = {
                 Surface(
@@ -969,32 +912,208 @@ fun SettingsScreen(
             }
         }
     }
+}
 
-    TopAppBar(
-        title = {
-            Text(
-                text = stringResource(R.string.settings),
-                style = MochiTheme.textStyles.navTitle,
-            )
-        },
+@Composable
+private fun MochiProfileRowCard(
+    isLoggedIn: Boolean,
+    accountName: String,
+    accountEmail: String,
+    currentSelection: AvatarSelection,
+    onClick: () -> Unit,
+) {
+    val context = LocalContext.current
+    val appName = stringResource(R.string.app_name)
+    val accountSubtitle = if (isLoggedIn) {
+        accountEmail.takeIf { it.isNotBlank() } ?: stringResource(R.string.account)
+    } else {
+        "${stringResource(R.string.login)} · v${BuildConfig.VERSION_NAME}"
+    }
+    val displayTitle = if (isLoggedIn) {
+        accountName.replace("@", "").takeIf { it.isNotBlank() } ?: appName
+    } else {
+        appName
+    }
+
+    Box(
         modifier = Modifier
-            .clip(RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp)),
-        colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = MochiTheme.colorScheme.surface.copy(alpha = 0.94f),
-            scrolledContainerColor = MochiTheme.colorScheme.surfaceContainer,
-            titleContentColor = MochiTheme.colorScheme.onSurface,
-        ),
-        navigationIcon = {
-            IconButton(
-                onClick = navController::navigateUp,
-                onLongClick = navController::backToMain,
+            .fillMaxWidth()
+            .padding(horizontal = MochiDefaults.PageHorizontalPadding)
+            .testTag("settings_profile_hero"),
+    ) {
+        MochiListCard(showDividers = false) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = mochiPressIndication(),
+                        onClick = onClick,
+                    )
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(
-                    painterResource(R.drawable.arrow_back),
-                    contentDescription = stringResource(R.string.back),
-                )
+                if (isLoggedIn) {
+                    var imageLoadError by remember { mutableStateOf(false) }
+                    var isImageLoading by remember { mutableStateOf(false) }
+
+                    Box(
+                        modifier = Modifier
+                            .size(56.dp)
+                            .clip(CircleShape)
+                            .background(MochiDefaults.fill()),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        when {
+                            currentSelection is AvatarSelection.Custom && !imageLoadError -> {
+                                AsyncImage(
+                                    model = ImageRequest.Builder(context)
+                                        .data(currentSelection.uri.toUri())
+                                        .crossfade(true)
+                                        .listener(
+                                            onStart = { isImageLoading = true },
+                                            onSuccess = { _, _ ->
+                                                isImageLoading = false
+                                                imageLoadError = false
+                                            },
+                                            onError = { _, _ ->
+                                                isImageLoading = false
+                                                imageLoadError = true
+                                            }
+                                        )
+                                        .build(),
+                                    contentDescription = displayTitle,
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .clip(CircleShape),
+                                    contentScale = ContentScale.Crop,
+                                )
+                                if (isImageLoading) {
+                                    MochiProgressRing(
+                                        progress = null,
+                                        modifier = Modifier.size(20.dp),
+                                        strokeWidth = 2.dp,
+                                        color = MochiTheme.colorScheme.primary,
+                                    )
+                                }
+                            }
+
+                            currentSelection is AvatarSelection.DiceBear && !imageLoadError -> {
+                                AsyncImage(
+                                    model = ImageRequest.Builder(context)
+                                        .data(currentSelection.url)
+                                        .crossfade(true)
+                                        .listener(
+                                            onStart = { isImageLoading = true },
+                                            onSuccess = { _, _ ->
+                                                isImageLoading = false
+                                                imageLoadError = false
+                                            },
+                                            onError = { _, _ ->
+                                                isImageLoading = false
+                                                imageLoadError = true
+                                            }
+                                        )
+                                        .build(),
+                                    contentDescription = displayTitle,
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .clip(CircleShape),
+                                    contentScale = ContentScale.Crop,
+                                )
+                                if (isImageLoading) {
+                                    MochiProgressRing(
+                                        progress = null,
+                                        modifier = Modifier.size(20.dp),
+                                        strokeWidth = 2.dp,
+                                        color = MochiTheme.colorScheme.primary,
+                                    )
+                                }
+                            }
+
+                            else -> {
+                                val initials = remember(accountName) {
+                                    val cleanName = accountName.replace("@", "").trim()
+                                    when {
+                                        cleanName.isEmpty() -> "?"
+                                        cleanName.contains(" ") -> {
+                                            val parts = cleanName.split(" ")
+                                            "${parts.first().firstOrNull()?.uppercase() ?: ""}${
+                                                parts.last().firstOrNull()?.uppercase() ?: ""
+                                            }"
+                                        }
+                                        else -> cleanName.take(2).uppercase()
+                                    }
+                                }
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .background(
+                                            Brush.linearGradient(
+                                                colors = listOf(
+                                                    MochiTileColors.Blue,
+                                                    MochiTileColors.Indigo,
+                                                ),
+                                                start = Offset(0f, 0f),
+                                                end = Offset(100f, 100f),
+                                            )
+                                        ),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Text(
+                                        text = initials,
+                                        color = Color.White,
+                                        style = MochiTheme.textStyles.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                    )
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    MochiListIconTile(
+                        containerColor = MochiTheme.colorScheme.primary,
+                        contentColor = Color.White,
+                        size = 54.dp,
+                        cornerRadius = 14.dp,
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.opentune_monochrome),
+                            contentDescription = appName,
+                            tint = Color.White,
+                            modifier = Modifier.size(30.dp),
+                        )
+                    }
+                }
+
+                Spacer(Modifier.width(14.dp))
+
+                Column(modifier = Modifier.weight(1f)) {
+                    AnimatedContent(
+                        targetState = displayTitle,
+                        transitionSpec = { fadeIn() togetherWith fadeOut() },
+                        label = "profile_name",
+                    ) { name ->
+                        Text(
+                            text = name,
+                            style = MochiTheme.textStyles.titleLarge.copy(fontWeight = FontWeight.SemiBold),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            color = MochiTheme.colorScheme.onSurface,
+                        )
+                    }
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        text = accountSubtitle,
+                        style = MochiTheme.textStyles.footnote,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        color = MochiTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+
+                Spacer(Modifier.width(8.dp))
+                MochiDisclosureChevron()
             }
-        },
-        scrollBehavior = scrollBehavior
-    )
+        }
+    }
 }

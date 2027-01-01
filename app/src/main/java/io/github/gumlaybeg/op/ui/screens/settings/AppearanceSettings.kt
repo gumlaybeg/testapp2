@@ -6,11 +6,14 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -81,8 +84,10 @@ import io.github.gumlaybeg.op.ui.component.ThumbnailCornerRadiusSelectorButton
 import io.github.gumlaybeg.op.ui.utils.backToMain
 import io.github.gumlaybeg.op.utils.rememberEnumPreference
 import io.github.gumlaybeg.op.utils.rememberPreference
+import io.github.gumlaybeg.op.ui.component.MochiScreenTitleBar
 import io.github.gumlaybeg.op.ui.component.SquigglySlider
 import timber.log.Timber
+import ui.feice.mochi.theme.MochiDefaults
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -316,11 +321,17 @@ fun AppearanceSettings(
         }
     }
 
-    Column(
-        Modifier
-            .windowInsetsPadding(LocalPlayerAwareWindowInsets.current)
-            .verticalScroll(rememberScrollState()),
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MochiDefaults.groupedBackground()),
     ) {
+        Column(
+            Modifier
+                .fillMaxSize()
+                .windowInsetsPadding(LocalPlayerAwareWindowInsets.current)
+                .verticalScroll(rememberScrollState()),
+        ) {
         PreferenceGroupTitle(
             title = stringResource(R.string.theme),
         )
@@ -560,22 +571,14 @@ fun AppearanceSettings(
 
         // Nuevo selector de avatar
         AvatarSelector(modifier = Modifier.padding(vertical = 8.dp))
-    }
+        }
 
-    TopAppBar(
-        title = { Text(stringResource(R.string.appearance)) },
-        navigationIcon = {
-            IconButton(
-                onClick = navController::navigateUp,
-                onLongClick = navController::backToMain,
-            ) {
-                Icon(
-                    painterResource(R.drawable.arrow_back),
-                    contentDescription = null,
-                )
-            }
-        },
-    )
+        MochiScreenTitleBar(
+            title = stringResource(R.string.appearance),
+            onBack = { navController.navigateUp() },
+            modifier = Modifier.align(Alignment.TopCenter),
+        )
+    }
 }
 
 enum class DarkMode {

@@ -30,14 +30,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CornerSize
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LocalTextStyle
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SearchBarColors
 import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.Surface
@@ -45,12 +42,14 @@ import androidx.compose.material3.TextFieldColors
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
@@ -77,11 +76,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.util.lerp
 import io.github.gumlaybeg.op.constants.AppBarHeight
-import ui.feice.mochi.basic.MochiHorizontalDivider
-import ui.feice.mochi.shape.G2RoundedShape
+import ui.feice.mochi.shape.MochiCapsule
+import ui.feice.mochi.theme.MochiDefaults
 import ui.feice.mochi.theme.MochiTheme
 import kotlin.math.max
 
+/**
+ * Native Mochi-styled expanding search bar.
+ * Collapsed state renders a translucent [MochiCapsule] field on [MochiDefaults.groupedBackground];
+ * active state expands smoothly onto the full grouped canvas with a floating capsule field at top.
+ */
 @ExperimentalMaterial3Api
 @Composable
 fun TopSearch(
@@ -95,11 +99,11 @@ fun TopSearch(
     placeholder: @Composable (() -> Unit)? = null,
     leadingIcon: @Composable (() -> Unit)? = null,
     trailingIcon: @Composable (() -> Unit)? = null,
-    shape: Shape = SearchBarDefaults.inputFieldShape,
+    shape: Shape = MochiCapsule,
     colors: SearchBarColors = SearchBarDefaults.colors(
-        containerColor = MochiTheme.colorScheme.surfaceContainer
+        containerColor = MochiDefaults.groupedBackground(),
     ),
-    tonalElevation: Dp = SearchBarDefaults.TonalElevation,
+    tonalElevation: Dp = 0.dp,
     windowInsets: WindowInsets = WindowInsets.safeDrawing,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     focusRequester: FocusRequester = remember { FocusRequester() },
@@ -114,22 +118,6 @@ fun TopSearch(
         label = "SearchBarAnimation",
     )
 
-    val defaultInputFieldShape = SearchBarDefaults.inputFieldShape
-    val defaultFullScreenShape = SearchBarDefaults.fullScreenShape
-    val animatedShape by remember {
-        derivedStateOf {
-            when {
-                shape == defaultInputFieldShape -> {
-                    val animatedRadius = SearchBarCornerRadius * (1 - animationProgress)
-                    G2RoundedShape(animatedRadius)
-                }
-
-                animationProgress == 1f -> defaultFullScreenShape
-                else -> shape
-            }
-        }
-    }
-
     val topInset = windowInsets.asPaddingValues().calculateTopPadding()
     val startInset =
         windowInsets.asPaddingValues().calculateStartPadding(LocalLayoutDirection.current)
@@ -140,13 +128,16 @@ fun TopSearch(
     val animatedInputFieldPadding by remember {
         derivedStateOf {
             PaddingValues(
-                start = startInset * animationProgress,
+                start = (startInset + SearchBarHorizontalPadding) * animationProgress,
                 top = topPadding * animationProgress,
-                end = endInset * animationProgress,
-                bottom = SearchBarVerticalPadding * animationProgress,
+                end = (endInset + SearchBarHorizontalPadding) * animationProgress,
+                bottom = 10.dp * animationProgress,
             )
         }
     }
+
+    val canvasColor = MochiDefaults.groupedBackground()
+    val capsuleFill = MochiDefaults.fill()
 
     BoxWithConstraints(
         modifier = modifier.offset { IntOffset(x = 0, y = 0) },
@@ -178,17 +169,18 @@ fun TopSearch(
             ).toDp()
         }
 
+        // Translucent grouped header backing for collapsed results route
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(topInset + AppBarHeight)
-                .background(color = MaterialTheme.colorScheme.surface)
+                .background(color = canvasColor.copy(alpha = 0.94f)),
         )
 
         Surface(
-            shape = animatedShape,
-            color = colors.containerColor,
-            contentColor = contentColorFor(colors.containerColor),
+            shape = if (animationProgress > 0.99f) SearchBarDefaults.fullScreenShape else shape,
+            color = if (animationProgress > 0.01f) canvasColor else Color.Transparent,
+            contentColor = contentColorFor(canvasColor),
             tonalElevation = tonalElevation,
             modifier = Modifier
                 .padding(
@@ -199,37 +191,46 @@ fun TopSearch(
                 .size(width = width, height = height),
         ) {
             Column {
-                SearchBarInputField(
-                    query = query,
-                    onQueryChange = onQueryChange,
-                    onSearch = onSearch,
-                    active = active,
-                    onActiveChange = onActiveChange,
-                    modifier = Modifier.padding(animatedInputFieldPadding),
-                    enabled = enabled,
-                    placeholder = placeholder,
-                    leadingIcon = leadingIcon,
-                    trailingIcon = trailingIcon,
-                    colors = TextFieldDefaults.colors(
-                        focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                        unfocusedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        focusedContainerColor = Color.Transparent,
-                        unfocusedContainerColor = Color.Transparent,
-                        disabledContainerColor = Color.Transparent,
-                        cursorColor = MaterialTheme.colorScheme.primary,
-                        focusedIndicatorColor = Color.Transparent,
-                        unfocusedIndicatorColor = Color.Transparent
-                    ),
-                    interactionSource = interactionSource,
-                    focusRequester = focusRequester,
-                )
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(animatedInputFieldPadding)
+                        .clip(MochiCapsule)
+                        .background(capsuleFill, MochiCapsule),
+                ) {
+                    CompositionLocalProvider(
+                        LocalTextStyle provides MochiTheme.textStyles.body.copy(
+                            color = MochiTheme.colorScheme.onSurface,
+                        )
+                    ) {
+                        SearchBarInputField(
+                            query = query,
+                            onQueryChange = onQueryChange,
+                            onSearch = onSearch,
+                            active = active,
+                            onActiveChange = onActiveChange,
+                            enabled = enabled,
+                            placeholder = placeholder,
+                            leadingIcon = leadingIcon,
+                            trailingIcon = trailingIcon,
+                            colors = TextFieldDefaults.colors(
+                                focusedTextColor = MochiTheme.colorScheme.onSurface,
+                                unfocusedTextColor = MochiTheme.colorScheme.onSurfaceVariant,
+                                focusedContainerColor = Color.Transparent,
+                                unfocusedContainerColor = Color.Transparent,
+                                disabledContainerColor = Color.Transparent,
+                                cursorColor = MochiTheme.colorScheme.primary,
+                                focusedIndicatorColor = Color.Transparent,
+                                unfocusedIndicatorColor = Color.Transparent,
+                            ),
+                            interactionSource = interactionSource,
+                            focusRequester = focusRequester,
+                        )
+                    }
+                }
 
                 if (animationProgress > 0) {
                     Column(Modifier.alpha(animationProgress)) {
-                        MochiHorizontalDivider(
-                            thickness = 0.5.dp,
-                            color = MochiTheme.colorScheme.outlineVariant.copy(alpha = 0.45f),
-                        )
                         content()
                     }
                 }
@@ -319,7 +320,7 @@ private fun SearchBarInputField(
                     visualTransformation = VisualTransformation.None,
                     interactionSource = interactionSource,
                     placeholder = placeholder,
-                    shape = SearchBarDefaults.inputFieldShape,
+                    shape = MochiCapsule,
                     colors = colors,
                     contentPadding = PaddingValues(),
                     container = {},
@@ -336,8 +337,6 @@ private fun SearchBarInputField(
 
 // Measurement specs
 val InputFieldHeight = 48.dp
-private val SearchBarCornerRadius: Dp = InputFieldHeight / 2
 internal val SearchBarVerticalPadding: Dp = 8.dp
-internal val SearchBarHorizontalPadding: Dp = 12.dp
+internal val SearchBarHorizontalPadding: Dp = 16.dp
 val SearchBarIconOffsetX: Dp = 4.dp
-private const val AnimationDurationMillis: Int = 300

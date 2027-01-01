@@ -1,29 +1,23 @@
 package io.github.gumlaybeg.op.ui.screens.settings
 
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -34,7 +28,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import io.github.gumlaybeg.op.LocalDatabase
@@ -43,9 +36,20 @@ import io.github.gumlaybeg.op.R
 import io.github.gumlaybeg.op.constants.DisableScreenshotKey
 import io.github.gumlaybeg.op.constants.PauseListenHistoryKey
 import io.github.gumlaybeg.op.constants.PauseSearchHistoryKey
-import io.github.gumlaybeg.op.ui.component.IconButton
-import io.github.gumlaybeg.op.ui.utils.backToMain
+import io.github.gumlaybeg.op.ui.component.MochiGroupedCard
+import io.github.gumlaybeg.op.ui.component.MochiScreenTitleBar
+import io.github.gumlaybeg.op.ui.component.PreferenceEntry
+import io.github.gumlaybeg.op.ui.component.SwitchPreference
 import io.github.gumlaybeg.op.utils.rememberPreference
+import kotlinx.collections.immutable.persistentListOf
+import ui.feice.mochi.basic.MochiDialog
+import ui.feice.mochi.basic.MochiDialogAction
+import ui.feice.mochi.basic.MochiDialogActionRole
+import ui.feice.mochi.basic.MochiHorizontalDivider
+import ui.feice.mochi.list.MochiListDefaults
+import ui.feice.mochi.navigation.MochiTitleBarDefaults
+import ui.feice.mochi.theme.MochiDefaults
+import ui.feice.mochi.theme.MochiTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -54,6 +58,7 @@ fun PrivacySettings(
     scrollBehavior: TopAppBarScrollBehavior,
 ) {
     val database = LocalDatabase.current
+    val scrollState = rememberScrollState()
     val (pauseListenHistory, onPauseListenHistoryChange) = rememberPreference(
         key = PauseListenHistoryKey,
         defaultValue = false
@@ -70,290 +75,118 @@ fun PrivacySettings(
     var showClearListenHistoryDialog by remember { mutableStateOf(false) }
     var showClearSearchHistoryDialog by remember { mutableStateOf(false) }
 
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.background
+    val statusBarTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val barProgress = remember(scrollState) { { (scrollState.value / 72f).coerceIn(0f, 1f) } }
+    val dividerColor = MochiTheme.colorScheme.outlineVariant.copy(
+        alpha = if (MochiTheme.colorScheme.isDark) 0.32f else 0.5f,
+    )
+    val dividerStart = MochiListDefaults.RowPadding + MochiListDefaults.SymbolWidth + MochiListDefaults.SymbolGap
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MochiDefaults.groupedBackground()),
     ) {
         Column(
             modifier = Modifier
+                .fillMaxSize()
                 .windowInsetsPadding(
                     LocalPlayerAwareWindowInsets.current.only(
                         WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom
                     )
                 )
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp)
+                .verticalScroll(scrollState),
         ) {
-            Spacer(
-                modifier = Modifier.windowInsetsPadding(
-                    LocalPlayerAwareWindowInsets.current.only(WindowInsetsSides.Top)
-                )
-            )
+            Spacer(Modifier.height(statusBarTop + MochiTitleBarDefaults.Height + 12.dp))
 
-            PrivacySection(
-                title = stringResource(R.string.listen_history),
-                content = {
-                    SwitchPreferenceCard(
-                        title = stringResource(R.string.pause_listen_history),
-                        icon = R.drawable.history,
+            MochiGroupedCard(header = stringResource(R.string.listen_history), showDividers = false) {
+                Column {
+                    SwitchPreference(
+                        title = { Text(stringResource(R.string.pause_listen_history)) },
+                        icon = { Icon(painterResource(R.drawable.history), null) },
                         checked = pauseListenHistory,
-                        onCheckedChange = onPauseListenHistoryChange
+                        onCheckedChange = onPauseListenHistoryChange,
                     )
-
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    ActionPreferenceCard(
-                        title = stringResource(R.string.clear_listen_history),
-                        icon = R.drawable.delete_history,
-                        onClick = { showClearListenHistoryDialog = true }
+                    MochiHorizontalDivider(modifier = Modifier.padding(start = dividerStart), thickness = 0.5.dp, color = dividerColor)
+                    PreferenceEntry(
+                        title = { Text(stringResource(R.string.clear_listen_history), color = MochiTheme.colorScheme.error) },
+                        icon = { Icon(painterResource(R.drawable.delete_history), null, tint = MochiTheme.colorScheme.error) },
+                        onClick = { showClearListenHistoryDialog = true },
                     )
                 }
-            )
+            }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(Modifier.height(MochiListDefaults.SectionSpacing))
 
-            PrivacySection(
-                title = stringResource(R.string.search_history),
-                content = {
-                    SwitchPreferenceCard(
-                        title = stringResource(R.string.pause_search_history),
-                        icon = R.drawable.search_off,
+            MochiGroupedCard(header = stringResource(R.string.search_history), showDividers = false) {
+                Column {
+                    SwitchPreference(
+                        title = { Text(stringResource(R.string.pause_search_history)) },
+                        icon = { Icon(painterResource(R.drawable.search_off), null) },
                         checked = pauseSearchHistory,
-                        onCheckedChange = onPauseSearchHistoryChange
+                        onCheckedChange = onPauseSearchHistoryChange,
                     )
-
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    ActionPreferenceCard(
-                        title = stringResource(R.string.clear_search_history),
-                        icon = R.drawable.clear_all,
-                        onClick = { showClearSearchHistoryDialog = true }
+                    MochiHorizontalDivider(modifier = Modifier.padding(start = dividerStart), thickness = 0.5.dp, color = dividerColor)
+                    PreferenceEntry(
+                        title = { Text(stringResource(R.string.clear_search_history), color = MochiTheme.colorScheme.error) },
+                        icon = { Icon(painterResource(R.drawable.clear_all), null, tint = MochiTheme.colorScheme.error) },
+                        onClick = { showClearSearchHistoryDialog = true },
                     )
                 }
-            )
+            }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(Modifier.height(MochiListDefaults.SectionSpacing))
 
-            PrivacySection(
-                title = stringResource(R.string.misc),
-                content = {
-                    SwitchPreferenceCard(
-                        title = stringResource(R.string.disable_screenshot),
-                        description = stringResource(R.string.disable_screenshot_desc),
-                        icon = R.drawable.screenshot,
-                        checked = disableScreenshot,
-                        onCheckedChange = onDisableScreenshotChange
-                    )
-                }
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-        }
-    }
-
-    TopAppBar(
-        title = {
-            Text(
-                text = stringResource(R.string.privacy),
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Medium
-            )
-        },
-        navigationIcon = {
-            IconButton(
-                onClick = navController::navigateUp,
-                onLongClick = navController::backToMain,
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.arrow_back),
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurface
+            MochiGroupedCard(header = stringResource(R.string.misc), showDividers = false) {
+                SwitchPreference(
+                    title = { Text(stringResource(R.string.disable_screenshot)) },
+                    description = stringResource(R.string.disable_screenshot_desc),
+                    icon = { Icon(painterResource(R.drawable.screenshot), null) },
+                    checked = disableScreenshot,
+                    onCheckedChange = onDisableScreenshotChange,
                 )
             }
-        },
-        scrollBehavior = scrollBehavior,
-        colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = MaterialTheme.colorScheme.surface,
-            titleContentColor = MaterialTheme.colorScheme.onSurface
-        )
-    )
 
-    if (showClearListenHistoryDialog) {
-        ConfirmationDialog2(
-            title = stringResource(R.string.clear_listen_history),
-            message = stringResource(R.string.clear_listen_history_confirm),
-            onDismiss = { showClearListenHistoryDialog = false },
-            onConfirm = {
+            Spacer(Modifier.height(32.dp))
+        }
+
+        MochiScreenTitleBar(
+            title = stringResource(R.string.privacy),
+            onBack = { navController.navigateUp() },
+            backgroundProgress = barProgress,
+            modifier = Modifier.align(Alignment.TopCenter),
+        )
+    }
+
+    MochiDialog(
+        visible = showClearListenHistoryDialog,
+        onDismissRequest = { showClearListenHistoryDialog = false },
+        title = stringResource(R.string.clear_listen_history),
+        message = stringResource(R.string.clear_listen_history_confirm),
+        actions = persistentListOf(
+            MochiDialogAction(stringResource(android.R.string.cancel), MochiDialogActionRole.Cancel) {
+                showClearListenHistoryDialog = false
+            },
+            MochiDialogAction(stringResource(android.R.string.ok), MochiDialogActionRole.Destructive) {
                 showClearListenHistoryDialog = false
                 database.query { clearListenHistory() }
-            }
-        )
-    }
+            },
+        ),
+    )
 
-    if (showClearSearchHistoryDialog) {
-        ConfirmationDialog2(
-            title = stringResource(R.string.clear_search_history),
-            message = stringResource(R.string.clear_search_history_confirm),
-            onDismiss = { showClearSearchHistoryDialog = false },
-            onConfirm = {
+    MochiDialog(
+        visible = showClearSearchHistoryDialog,
+        onDismissRequest = { showClearSearchHistoryDialog = false },
+        title = stringResource(R.string.clear_search_history),
+        message = stringResource(R.string.clear_search_history_confirm),
+        actions = persistentListOf(
+            MochiDialogAction(stringResource(android.R.string.cancel), MochiDialogActionRole.Cancel) {
+                showClearSearchHistoryDialog = false
+            },
+            MochiDialogAction(stringResource(android.R.string.ok), MochiDialogActionRole.Destructive) {
                 showClearSearchHistoryDialog = false
                 database.query { clearSearchHistory() }
-            }
-        )
-    }
-}
-
-@Composable
-private fun PrivacySection(
-    title: String,
-    content: @Composable () -> Unit
-) {
-    Column {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.primary,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.padding(bottom = 12.dp)
-        )
-        content()
-    }
-}
-
-@Composable
-private fun SwitchPreferenceCard(
-    title: String,
-    icon: Int,
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
-    description: String? = null
-) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainer
+            },
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Row(
-                modifier = Modifier.weight(1f),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    painter = painterResource(icon),
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(end = 16.dp)
-                )
-                Column {
-                    Text(
-                        text = title,
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        fontWeight = FontWeight.Medium
-                    )
-                    description?.let {
-                        Text(
-                            text = it,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(top = 4.dp)
-                        )
-                    }
-                }
-            }
-            Switch(
-                checked = checked,
-                onCheckedChange = onCheckedChange
-            )
-        }
-    }
-}
-
-@Composable
-private fun ActionPreferenceCard(
-    title: String,
-    icon: Int,
-    onClick: () -> Unit
-) {
-    Card(
-        onClick = onClick,
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainer
-        ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(
-                painter = painterResource(icon),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(end = 16.dp)
-            )
-            Text(
-                text = title,
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurface,
-                fontWeight = FontWeight.Medium
-            )
-        }
-    }
-}
-
-@Composable
-private fun ConfirmationDialog2(
-    title: String,
-    message: String,
-    onDismiss: () -> Unit,
-    onConfirm: () -> Unit
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Medium
-            )
-        },
-        text = {
-            Text(
-                text = message,
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        },
-        confirmButton = {
-            TextButton(onClick = onConfirm) {
-                Text(
-                    text = stringResource(android.R.string.ok),
-                    fontWeight = FontWeight.Medium
-                )
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(
-                    text = stringResource(android.R.string.cancel),
-                    fontWeight = FontWeight.Medium
-                )
-            }
-        },
-        containerColor = MaterialTheme.colorScheme.surface,
-        titleContentColor = MaterialTheme.colorScheme.onSurface,
-        textContentColor = MaterialTheme.colorScheme.onSurfaceVariant
     )
 }

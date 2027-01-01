@@ -70,9 +70,12 @@ import androidx.navigation.NavController
 import io.github.gumlaybeg.op.R
 import io.github.gumlaybeg.op.db.entities.Song
 import io.github.gumlaybeg.op.ui.component.IconButton
+import io.github.gumlaybeg.op.ui.component.MochiScreenTitleBar
 import io.github.gumlaybeg.op.ui.menu.OnlinePlaylistAdder
 import io.github.gumlaybeg.op.ui.utils.backToMain
 import io.github.gumlaybeg.op.viewmodels.BackupRestoreViewModel
+import ui.feice.mochi.shape.G2RoundedShape
+import ui.feice.mochi.theme.MochiDefaults
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -156,38 +159,22 @@ fun BackupAndRestore(
         }
 
     Scaffold(
+        containerColor = MochiDefaults.groupedBackground(),
         topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        stringResource(R.string.backup_restore),
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                },
-                navigationIcon = {
-                    IconButton(
-                        onClick = {
-                            try {
-                                if (navController.previousBackStackEntry != null) {
-                                    navController.navigateUp()
-                                } else {
-                                    navController.popBackStack()
-                                }
-                            } catch (e: Exception) {
-                                Log.w("BackupRestore", "Error en navegación: ${e.message}")
-                                navController.popBackStack()
-                            }
-                        },
-                        onLongClick = navController::backToMain,
-                    ) {
-                        Icon(
-                            painterResource(R.drawable.arrow_back),
-                            contentDescription = "Volver"
-                        )
+            MochiScreenTitleBar(
+                title = stringResource(R.string.backup_restore),
+                onBack = {
+                    try {
+                        if (navController.previousBackStackEntry != null) {
+                            navController.navigateUp()
+                        } else {
+                            navController.popBackStack()
+                        }
+                    } catch (e: Exception) {
+                        Log.w("BackupRestore", "Error en navegación: ${e.message}")
+                        navController.popBackStack()
                     }
                 },
-                scrollBehavior = scrollBehavior
             )
         }
     ) { paddingValues ->
@@ -343,7 +330,7 @@ private fun ActionCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp),
-        shape = RoundedCornerShape(20.dp),
+        shape = G2RoundedShape(26.dp),
         colors = CardDefaults.cardColors(containerColor = color)
     ) {
         Row(

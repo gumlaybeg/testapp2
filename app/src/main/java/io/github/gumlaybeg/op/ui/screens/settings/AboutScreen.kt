@@ -189,14 +189,19 @@ fun AboutScreen(
     val uriHandler = LocalUriHandler.current
     val shimmerBrush = shimmerEffect()
 
-    Column(
+    androidx.compose.foundation.layout.Box(
         modifier = Modifier
-            .fillMaxWidth()
-            .windowInsetsPadding(LocalPlayerAwareWindowInsets.current)
-            .verticalScroll(rememberScrollState()),
-        horizontalAlignment = Alignment.CenterHorizontally
+            .fillMaxSize()
+            .background(ui.feice.mochi.theme.MochiDefaults.groupedBackground()),
     ) {
-        Spacer(Modifier.height(20.dp))
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .windowInsetsPadding(LocalPlayerAwareWindowInsets.current)
+                .verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Spacer(Modifier.height(20.dp))
 
         // Image with shimmer effect
         Box(
@@ -501,35 +506,14 @@ fun AboutScreen(
         UserCards(uriHandler)
         Spacer(modifier = Modifier.width(12.dp))
 
-    }
+        }
 
-    TopAppBar(
-        title = {
-            Text(
-                stringResource(R.string.about),
-                style = MaterialTheme.typography.titleLarge.copy(
-                    fontWeight = FontWeight.Bold
-                )
-            )
-        },
-        modifier = Modifier.clip(RoundedCornerShape(16.dp)),
-        navigationIcon = {
-            IconButton(
-                onClick = navController::navigateUp,
-                onLongClick = navController::backToMain,
-            ) {
-                Icon(
-                    painterResource(R.drawable.arrow_back),
-                    contentDescription = null,
-                )
-            }
-        },
-        scrollBehavior = scrollBehavior,
-        colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = MaterialTheme.colorScheme.surface,
-            titleContentColor = MaterialTheme.colorScheme.onSurface,
+        io.github.gumlaybeg.op.ui.component.MochiScreenTitleBar(
+            title = stringResource(R.string.about),
+            onBack = { navController.navigateUp() },
+            modifier = Modifier.align(Alignment.TopCenter),
         )
-    )
+    }
 }
 
 @Composable

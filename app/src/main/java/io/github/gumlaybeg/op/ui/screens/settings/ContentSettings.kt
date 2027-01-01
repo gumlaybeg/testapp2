@@ -1,22 +1,33 @@
 package io.github.gumlaybeg.op.ui.screens.settings
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.capitalize
 import androidx.compose.ui.text.toLowerCase
+import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -30,16 +41,19 @@ import io.github.gumlaybeg.op.constants.PreferredLyricsProvider
 import io.github.gumlaybeg.op.constants.QuickPicks
 import io.github.gumlaybeg.op.constants.SYSTEM_DEFAULT
 import io.github.gumlaybeg.op.ui.component.EditTextPreference
-import io.github.gumlaybeg.op.ui.component.IconButton
 import io.github.gumlaybeg.op.ui.component.LanguagePreference
 import io.github.gumlaybeg.op.ui.component.ListPreference
-import io.github.gumlaybeg.op.ui.component.LocaleManager
-import io.github.gumlaybeg.op.ui.component.PreferenceGroupTitle
+import io.github.gumlaybeg.op.ui.component.MochiGroupedCard
+import io.github.gumlaybeg.op.ui.component.MochiScreenTitleBar
 import io.github.gumlaybeg.op.ui.component.SliderPreference
 import io.github.gumlaybeg.op.ui.component.SwitchPreference
-import io.github.gumlaybeg.op.ui.utils.backToMain
 import io.github.gumlaybeg.op.utils.rememberEnumPreference
 import io.github.gumlaybeg.op.utils.rememberPreference
+import ui.feice.mochi.basic.MochiHorizontalDivider
+import ui.feice.mochi.list.MochiListDefaults
+import ui.feice.mochi.navigation.MochiTitleBarDefaults
+import ui.feice.mochi.theme.MochiDefaults
+import ui.feice.mochi.theme.MochiTheme
 import java.net.Proxy
 
 object PreferenceKeys {
@@ -64,9 +78,7 @@ fun ContentSettings(
     navController: NavController,
     scrollBehavior: TopAppBarScrollBehavior,
 ) {
-    val context = LocalContext.current
-    val localeManager = remember { LocaleManager.getInstance(context) }
-
+    val scrollState = rememberScrollState()
 
     val (contentLanguage, onContentLanguageChange) = rememberPreference(
         key = PreferenceKeys.ContentLanguageKey,
@@ -116,148 +128,175 @@ fun ContentSettings(
         key = PreferenceKeys.PreferredLyricsProviderKey,
         defaultValue = PreferredLyricsProvider.LRCLIB
     )
-    val (selectedLanguage, setSelectedLanguage) = rememberPreference(
-        key = PreferenceKeys.AppLanguageKey,
-        defaultValue = "en"
+
+    val statusBarTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val barProgress = remember(scrollState) { { (scrollState.value / 72f).coerceIn(0f, 1f) } }
+    val dividerColor = MochiTheme.colorScheme.outlineVariant.copy(
+        alpha = if (MochiTheme.colorScheme.isDark) 0.32f else 0.5f,
     )
+    val dividerStart = MochiListDefaults.RowPadding + MochiListDefaults.SymbolWidth + MochiListDefaults.SymbolGap
 
-    Column(
-        Modifier
-            .windowInsetsPadding(LocalPlayerAwareWindowInsets.current)
-            .verticalScroll(rememberScrollState()),
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MochiDefaults.groupedBackground()),
     ) {
-        // General settings
-        PreferenceGroupTitle(title = stringResource(R.string.general))
-        ListPreference(
-            title = { Text(stringResource(R.string.content_language)) },
-            icon = { Icon(painterResource(R.drawable.language), null) },
-            selectedValue = contentLanguage,
-            values = listOf(SYSTEM_DEFAULT) + LanguageCodeToName.keys.toList(),
-            valueText = {
-                LanguageCodeToName.getOrElse(it) { stringResource(R.string.system_default) }
-            },
-            onValueSelected = onContentLanguageChange,
-        )
-        ListPreference(
-            title = { Text(stringResource(R.string.content_country)) },
-            icon = { Icon(painterResource(R.drawable.location_on), null) },
-            selectedValue = contentCountry,
-            values = listOf(SYSTEM_DEFAULT) + CountryCodeToName.keys.toList(),
-            valueText = {
-                CountryCodeToName.getOrElse(it) { stringResource(R.string.system_default) }
-            },
-            onValueSelected = onContentCountryChange,
-        )
-
-        // Hide explicit content
-        SwitchPreference(
-            title = { Text(stringResource(R.string.hide_explicit)) },
-            icon = { Icon(painterResource(R.drawable.explicit), null) },
-            checked = hideExplicit,
-            onCheckedChange = onHideExplicitChange,
-        )
-
-        NotificationPermissionPreference()
-
-        // Language settings
-        PreferenceGroupTitle(title = stringResource(R.string.app_language))
-
-        LanguagePreference()
-
-        // Proxy settings
-        PreferenceGroupTitle(title = stringResource(R.string.proxy))
-        SwitchPreference(
-            title = { Text(stringResource(R.string.enable_proxy)) },
-            icon = { Icon(painterResource(R.drawable.wifi_proxy), null) },
-            checked = proxyEnabled,
-            onCheckedChange = onProxyEnabledChange,
-        )
-        if (proxyEnabled) {
-            Column {
-                ListPreference(
-                    title = { Text(stringResource(R.string.proxy_type)) },
-                    selectedValue = proxyType,
-                    values = listOf(Proxy.Type.HTTP, Proxy.Type.SOCKS),
-                    valueText = { it.name },
-                    onValueSelected = onProxyTypeChange,
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .windowInsetsPadding(
+                    LocalPlayerAwareWindowInsets.current.only(
+                        WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom
+                    )
                 )
-                EditTextPreference(
-                    title = { Text(stringResource(R.string.proxy_url)) },
-                    value = proxyUrl,
-                    onValueChange = onProxyUrlChange,
-                )
+                .verticalScroll(scrollState),
+        ) {
+            Spacer(Modifier.height(statusBarTop + MochiTitleBarDefaults.Height + 12.dp))
+
+            MochiGroupedCard(header = stringResource(R.string.general), showDividers = false) {
+                Column {
+                    ListPreference(
+                        title = { Text(stringResource(R.string.content_language)) },
+                        icon = { Icon(painterResource(R.drawable.language), null) },
+                        selectedValue = contentLanguage,
+                        values = listOf(SYSTEM_DEFAULT) + LanguageCodeToName.keys.toList(),
+                        valueText = {
+                            LanguageCodeToName.getOrElse(it) { stringResource(R.string.system_default) }
+                        },
+                        onValueSelected = onContentLanguageChange,
+                    )
+                    MochiHorizontalDivider(modifier = Modifier.padding(start = dividerStart), thickness = 0.5.dp, color = dividerColor)
+                    ListPreference(
+                        title = { Text(stringResource(R.string.content_country)) },
+                        icon = { Icon(painterResource(R.drawable.location_on), null) },
+                        selectedValue = contentCountry,
+                        values = listOf(SYSTEM_DEFAULT) + CountryCodeToName.keys.toList(),
+                        valueText = {
+                            CountryCodeToName.getOrElse(it) { stringResource(R.string.system_default) }
+                        },
+                        onValueSelected = onContentCountryChange,
+                    )
+                    MochiHorizontalDivider(modifier = Modifier.padding(start = dividerStart), thickness = 0.5.dp, color = dividerColor)
+                    SwitchPreference(
+                        title = { Text(stringResource(R.string.hide_explicit)) },
+                        icon = { Icon(painterResource(R.drawable.explicit), null) },
+                        checked = hideExplicit,
+                        onCheckedChange = onHideExplicitChange,
+                    )
+                    NotificationPermissionPreference()
+                }
             }
+
+            Spacer(Modifier.height(MochiListDefaults.SectionSpacing))
+
+            MochiGroupedCard(header = stringResource(R.string.app_language), showDividers = false) {
+                LanguagePreference()
+            }
+
+            Spacer(Modifier.height(MochiListDefaults.SectionSpacing))
+
+            MochiGroupedCard(header = stringResource(R.string.proxy), showDividers = false) {
+                Column {
+                    SwitchPreference(
+                        title = { Text(stringResource(R.string.enable_proxy)) },
+                        icon = { Icon(painterResource(R.drawable.wifi_proxy), null) },
+                        checked = proxyEnabled,
+                        onCheckedChange = onProxyEnabledChange,
+                    )
+                    if (proxyEnabled) {
+                        MochiHorizontalDivider(modifier = Modifier.padding(start = MochiListDefaults.TextRowPadding), thickness = 0.5.dp, color = dividerColor)
+                        ListPreference(
+                            title = { Text(stringResource(R.string.proxy_type)) },
+                            selectedValue = proxyType,
+                            values = listOf(Proxy.Type.HTTP, Proxy.Type.SOCKS),
+                            valueText = { it.name },
+                            onValueSelected = onProxyTypeChange,
+                        )
+                        MochiHorizontalDivider(modifier = Modifier.padding(start = MochiListDefaults.TextRowPadding), thickness = 0.5.dp, color = dividerColor)
+                        EditTextPreference(
+                            title = { Text(stringResource(R.string.proxy_url)) },
+                            value = proxyUrl,
+                            onValueChange = onProxyUrlChange,
+                        )
+                    }
+                }
+            }
+
+            Spacer(Modifier.height(MochiListDefaults.SectionSpacing))
+
+            MochiGroupedCard(header = stringResource(R.string.lyrics), showDividers = false) {
+                Column {
+                    SwitchPreference(
+                        title = { Text(stringResource(R.string.enable_lrclib)) },
+                        icon = { Icon(painterResource(R.drawable.lyrics), null) },
+                        checked = enableLrclib,
+                        onCheckedChange = onEnableLrclibChange,
+                    )
+                    MochiHorizontalDivider(modifier = Modifier.padding(start = dividerStart), thickness = 0.5.dp, color = dividerColor)
+                    SwitchPreference(
+                        title = { Text(stringResource(R.string.enable_kugou)) },
+                        icon = { Icon(painterResource(R.drawable.lyrics), null) },
+                        checked = enableKugou,
+                        onCheckedChange = onEnableKugouChange,
+                    )
+                    MochiHorizontalDivider(modifier = Modifier.padding(start = dividerStart), thickness = 0.5.dp, color = dividerColor)
+                    ListPreference(
+                        title = { Text(stringResource(R.string.set_first_lyrics_provider)) },
+                        icon = { Icon(painterResource(R.drawable.lyrics), null) },
+                        selectedValue = preferredProvider,
+                        values = listOf(PreferredLyricsProvider.KUGOU, PreferredLyricsProvider.LRCLIB),
+                        valueText = {
+                            it.name.toLowerCase(androidx.compose.ui.text.intl.Locale.current)
+                                .capitalize(androidx.compose.ui.text.intl.Locale.current)
+                        },
+                        onValueSelected = onPreferredProviderChange,
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(MochiListDefaults.SectionSpacing))
+
+            MochiGroupedCard(header = stringResource(R.string.misc), showDividers = false) {
+                Column {
+                    EditTextPreference(
+                        title = { Text(stringResource(R.string.top_length)) },
+                        icon = { Icon(painterResource(R.drawable.trending_up), null) },
+                        value = lengthTop,
+                        isInputValid = { it.toIntOrNull()?.let { num -> num > 0 } == true },
+                        onValueChange = onLengthTopChange,
+                    )
+                    MochiHorizontalDivider(modifier = Modifier.padding(start = dividerStart), thickness = 0.5.dp, color = dividerColor)
+                    ListPreference(
+                        title = { Text(stringResource(R.string.set_quick_picks)) },
+                        icon = { Icon(painterResource(R.drawable.home_outlined), null) },
+                        selectedValue = quickPicks,
+                        values = listOf(QuickPicks.QUICK_PICKS, QuickPicks.LAST_LISTEN),
+                        valueText = {
+                            when (it) {
+                                QuickPicks.QUICK_PICKS -> stringResource(R.string.quick_picks)
+                                QuickPicks.LAST_LISTEN -> stringResource(R.string.last_song_listened)
+                            }
+                        },
+                        onValueSelected = onQuickPicksChange,
+                    )
+                    MochiHorizontalDivider(modifier = Modifier.padding(start = dividerStart), thickness = 0.5.dp, color = dividerColor)
+                    SliderPreference(
+                        title = { Text(stringResource(R.string.history_duration)) },
+                        icon = { Icon(painterResource(R.drawable.history), null) },
+                        value = historyDuration,
+                        onValueChange = onHistoryDurationChange,
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(32.dp))
         }
 
-        // Lyrics settings
-        PreferenceGroupTitle(title = stringResource(R.string.lyrics))
-        SwitchPreference(
-            title = { Text(stringResource(R.string.enable_lrclib)) },
-            icon = { Icon(painterResource(R.drawable.lyrics), null) },
-            checked = enableLrclib,
-            onCheckedChange = onEnableLrclibChange,
-        )
-        SwitchPreference(
-            title = { Text(stringResource(R.string.enable_kugou)) },
-            icon = { Icon(painterResource(R.drawable.lyrics), null) },
-            checked = enableKugou,
-            onCheckedChange = onEnableKugouChange,
-        )
-        ListPreference(
-            title = { Text(stringResource(R.string.set_first_lyrics_provider)) },
-            icon = { Icon(painterResource(R.drawable.lyrics), null) },
-            selectedValue = preferredProvider,
-            values = listOf(PreferredLyricsProvider.KUGOU, PreferredLyricsProvider.LRCLIB),
-            valueText = {
-                it.name.toLowerCase(androidx.compose.ui.text.intl.Locale.current)
-                    .capitalize(androidx.compose.ui.text.intl.Locale.current)
-            },
-            onValueSelected = onPreferredProviderChange,
-        )
-
-        // Misc settings
-        PreferenceGroupTitle(title = stringResource(R.string.misc))
-        EditTextPreference(
-            title = { Text(stringResource(R.string.top_length)) },
-            icon = { Icon(painterResource(R.drawable.trending_up), null) },
-            value = lengthTop,
-            isInputValid = { it.toIntOrNull()?.let { num -> num > 0 } == true },
-            onValueChange = onLengthTopChange,
-        )
-        ListPreference(
-            title = { Text(stringResource(R.string.set_quick_picks)) },
-            icon = { Icon(painterResource(R.drawable.home_outlined), null) },
-            selectedValue = quickPicks,
-            values = listOf(QuickPicks.QUICK_PICKS, QuickPicks.LAST_LISTEN),
-            valueText = {
-                when (it) {
-                    QuickPicks.QUICK_PICKS -> stringResource(R.string.quick_picks)
-                    QuickPicks.LAST_LISTEN -> stringResource(R.string.last_song_listened)
-                }
-            },
-            onValueSelected = onQuickPicksChange,
-        )
-        SliderPreference(
-            title = { Text(stringResource(R.string.history_duration)) },
-            icon = { Icon(painterResource(R.drawable.history), null) },
-            value = historyDuration,
-            onValueChange = onHistoryDurationChange,
+        MochiScreenTitleBar(
+            title = stringResource(R.string.content),
+            onBack = { navController.navigateUp() },
+            backgroundProgress = barProgress,
+            modifier = Modifier.align(Alignment.TopCenter),
         )
     }
-
-    TopAppBar(
-        title = { Text(stringResource(R.string.content)) },
-        navigationIcon = {
-            IconButton(
-                onClick = navController::navigateUp,
-                onLongClick = navController::backToMain,
-            ) {
-                Icon(
-                    painterResource(R.drawable.arrow_back),
-                    contentDescription = null,
-                )
-            }
-        },
-    )
 }
-

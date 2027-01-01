@@ -23,9 +23,22 @@ import com.google.material.color.dynamiccolor.DynamicScheme
 import com.google.material.color.hct.Hct
 import com.google.material.color.scheme.SchemeTonalSpot
 import com.google.material.color.score.Score
-import ui.feice.mochi.material3.MochiMaterialTheme
+import ui.feice.mochi.material3.materialMochiColorScheme
+import ui.feice.mochi.theme.LocalMochiControlPalette
+import ui.feice.mochi.theme.MochiControlPalette
+import ui.feice.mochi.theme.MochiHostTheme
+import ui.feice.mochi.theme.MochiMaterials
+import ui.feice.mochi.theme.MochiShadows
+import ui.feice.mochi.theme.defaultShapes
+import ui.feice.mochi.theme.defaultTextStyles
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
 
 val DefaultThemeColor = Color(0xFF4285F4)
+
+private val DefaultMochiMaterials = MochiMaterials()
+private val DefaultMochiShadows = MochiShadows()
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -64,11 +77,34 @@ fun OpenTuneTheme(
         shapes = MaterialTheme.shapes,
         motionScheme = motionScheme,
     ) {
-        MochiMaterialTheme(
-            dark = darkTheme,
-            useMochiControls = true,
-            content = content,
-        )
+        val mochiColors = materialMochiColorScheme(darkTheme)
+        val mochiTextStyles = remember { defaultTextStyles() }
+        val mochiShapes = remember { defaultShapes() }
+        val controlPalette = remember(colorScheme, darkTheme) {
+            MochiControlPalette(
+                thumb = Color.White,
+                inactiveTrack = colorScheme.onSurface.copy(alpha = if (darkTheme) 0.22f else 0.14f),
+                sliderThumb = Color.White,
+                listChevron = colorScheme.onSurfaceVariant.copy(alpha = if (darkTheme) 0.55f else 0.45f),
+                switchTrack = colorScheme.primary,
+                fill = colorScheme.onSurface.copy(alpha = if (darkTheme) 0.16f else 0.09f),
+                listDivider = colorScheme.outlineVariant.copy(alpha = if (darkTheme) 0.35f else 0.55f),
+                tabSelected = colorScheme.onSecondaryContainer,
+            )
+        }
+        CompositionLocalProvider(LocalMochiControlPalette provides controlPalette) {
+            MochiHostTheme(
+                colors = mochiColors,
+                textStyles = mochiTextStyles,
+                shapes = mochiShapes,
+                materials = DefaultMochiMaterials,
+                shadows = DefaultMochiShadows,
+                controls = null,
+                contentColor = LocalContentColor.current,
+                textStyle = LocalTextStyle.current,
+                content = content,
+            )
+        }
     }
 }
 

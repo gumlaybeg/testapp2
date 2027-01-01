@@ -65,9 +65,12 @@ import io.github.gumlaybeg.op.db.entities.Song
 import io.github.gumlaybeg.op.extensions.tryOrNull
 import io.github.gumlaybeg.op.ui.component.IconButton
 import io.github.gumlaybeg.op.ui.component.ListPreference
-import io.github.gumlaybeg.op.ui.utils.backToMain
+import io.github.gumlaybeg.op.ui.component.MochiScreenTitleBar
 import io.github.gumlaybeg.op.ui.utils.formatFileSize
 import io.github.gumlaybeg.op.utils.rememberPreference
+import ui.feice.mochi.theme.MochiDefaults
+import ui.feice.mochi.theme.MochiTheme
+import ui.feice.mochi.shape.G2RoundedShape
 import io.github.gumlaybeg.op.viewmodels.HistoryViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -138,12 +141,16 @@ fun StorageSettings(
         }
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MochiDefaults.groupedBackground()),
+    ) {
         Column(
             modifier = Modifier
                 .windowInsetsPadding(LocalPlayerAwareWindowInsets.current)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 8.dp),
+                .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             // Descargas
@@ -232,19 +239,10 @@ fun StorageSettings(
             )
         }
 
-        TopAppBar(
-            title = { Text(stringResource(R.string.storage)) },
-            navigationIcon = {
-                IconButton(
-                    onClick = navController::navigateUp,
-                    onLongClick = navController::backToMain,
-                ) {
-                    Icon(
-                        painterResource(R.drawable.arrow_back),
-                        contentDescription = null,
-                    )
-                }
-            },
+        MochiScreenTitleBar(
+            title = stringResource(R.string.storage),
+            onBack = { navController.navigateUp() },
+            modifier = Modifier.align(Alignment.TopCenter),
         )
     }
 
@@ -271,9 +269,9 @@ private fun StorageCard(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
+        shape = G2RoundedShape(26.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
+            containerColor = MochiDefaults.groupedContainer()
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {

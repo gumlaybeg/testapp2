@@ -1,6 +1,5 @@
 package io.github.gumlaybeg.op.ui.component
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -12,13 +11,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -39,10 +39,18 @@ import ui.feice.mochi.basic.MochiRadioButton
 import ui.feice.mochi.basic.MochiSlider
 import ui.feice.mochi.basic.MochiSwitch
 import ui.feice.mochi.effect.glow.mochiPressIndication
+import ui.feice.mochi.list.MochiListDefaults
+import ui.feice.mochi.list.MochiListSectionHeader
 import ui.feice.mochi.shape.G2RoundedShape
+import ui.feice.mochi.theme.MochiDefaults
 import ui.feice.mochi.theme.MochiTheme
 import kotlin.math.roundToInt
 
+/**
+ * Native Mochi preference row matching `MochiListDefaults` anatomy:
+ * `52.dp` minimum height, `16.dp` horizontal padding, bare `24.dp` symbol leading slot,
+ * `17sp` body title, `13sp` muted footnote description, and subtle disclosure chevron.
+ */
 @Composable
 fun PreferenceEntry(
     modifier: Modifier = Modifier,
@@ -54,39 +62,38 @@ fun PreferenceEntry(
     onClick: (() -> Unit)? = null,
     isEnabled: Boolean = true,
 ) {
-    val rowShape = remember { G2RoundedShape(14.dp) }
-    val iconShape = remember { G2RoundedShape(12.dp) }
     val interactionSource = remember { MutableInteractionSource() }
 
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 56.dp)
-            .clip(rowShape)
+            .heightIn(min = MochiListDefaults.RowMinHeight)
             .clickable(
                 interactionSource = interactionSource,
-                indication = mochiPressIndication(shape = rowShape),
+                indication = mochiPressIndication(),
                 enabled = isEnabled && onClick != null,
                 onClick = onClick ?: {},
             )
-            .alpha(if (isEnabled) 1f else 0.45f)
-            .padding(horizontal = 20.dp, vertical = 14.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .alpha(if (isEnabled) 1f else MochiDefaults.DisabledAlpha)
+            .padding(
+                horizontal = MochiListDefaults.RowPadding,
+                vertical = 12.dp,
+            ),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) {
             Box(
-                modifier = Modifier
-                    .size(38.dp)
-                    .clip(iconShape)
-                    .background(
-                        MochiTheme.colorScheme.primary.copy(alpha = 0.12f)
-                    ),
-                contentAlignment = Alignment.Center
+                modifier = Modifier.width(MochiListDefaults.SymbolWidth),
+                contentAlignment = Alignment.Center,
             ) {
-                icon()
+                CompositionLocalProvider(
+                    LocalContentColor provides MochiTheme.colorScheme.onSurfaceVariant,
+                ) {
+                    icon()
+                }
             }
 
-            Spacer(Modifier.width(14.dp))
+            Spacer(Modifier.width(MochiListDefaults.SymbolGap))
         }
 
         Column(
@@ -95,14 +102,14 @@ fun PreferenceEntry(
         ) {
             ProvideTextStyle(
                 MochiTheme.textStyles.body.copy(
-                    color = MochiTheme.colorScheme.onSurface
+                    color = MochiTheme.colorScheme.onSurface,
                 )
             ) {
                 title()
             }
 
             if (description != null) {
-                Spacer(modifier = Modifier.height(2.dp))
+                Spacer(modifier = Modifier.height(MochiListDefaults.SupportingTextGap))
                 Text(
                     text = description,
                     style = MochiTheme.textStyles.footnote,
@@ -116,6 +123,9 @@ fun PreferenceEntry(
         if (trailingContent != null) {
             Spacer(Modifier.width(10.dp))
             trailingContent()
+        } else if (onClick != null) {
+            Spacer(Modifier.width(10.dp))
+            MochiDisclosureChevron()
         }
     }
 }
@@ -131,9 +141,7 @@ fun <T> ListPreference(
     onValueSelected: (T) -> Unit,
     isEnabled: Boolean = true,
 ) {
-    var showDialog by remember {
-        mutableStateOf(false)
-    }
+    var showDialog by remember { mutableStateOf(false) }
 
     if (showDialog) {
         ListDialog(
@@ -183,8 +191,22 @@ fun <T> ListPreference(
     PreferenceEntry(
         modifier = modifier,
         title = title,
-        description = valueText(selectedValue),
         icon = icon,
+        trailingContent = {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(
+                    text = valueText(selectedValue),
+                    style = MochiTheme.textStyles.body,
+                    color = MochiTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                MochiDisclosureChevron()
+            }
+        },
         onClick = { showDialog = true },
         isEnabled = isEnabled,
     )
@@ -236,7 +258,7 @@ fun SwitchPreference(
             )
         },
         onClick = { onCheckedChange(!checked) },
-        isEnabled = isEnabled
+        isEnabled = isEnabled,
     )
 }
 
@@ -251,17 +273,14 @@ fun EditTextPreference(
     isInputValid: (String) -> Boolean = { it.isNotEmpty() },
     isEnabled: Boolean = true,
 ) {
-    var showDialog by remember {
-        mutableStateOf(false)
-    }
+    var showDialog by remember { mutableStateOf(false) }
 
     if (showDialog) {
         TextFieldDialog(
-            initialTextFieldValue =
-                TextFieldValue(
-                    text = value,
-                    selection = TextRange(value.length),
-                ),
+            initialTextFieldValue = TextFieldValue(
+                text = value,
+                selection = TextRange(value.length),
+            ),
             singleLine = singleLine,
             isInputValid = isInputValid,
             onDone = onValueChange,
@@ -289,26 +308,21 @@ fun SliderPreference(
     onValueChange: (Float) -> Unit,
     isEnabled: Boolean = true,
 ) {
-    var showDialog by remember {
-        mutableStateOf(false)
-    }
-
-    var sliderValue by remember {
-        mutableFloatStateOf(value)
-    }
+    var showDialog by remember { mutableStateOf(false) }
+    var sliderValue by remember { mutableFloatStateOf(value) }
 
     if (showDialog) {
         ActionPromptDialog(
             titleBar = {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.Center
+                    horizontalArrangement = Arrangement.Center,
                 ) {
                     Text(
                         text = stringResource(R.string.history_duration),
                         overflow = TextOverflow.Ellipsis,
                         maxLines = 1,
-                        style = MochiTheme.textStyles.headlineSmall,
+                        style = MochiTheme.textStyles.navTitle,
                         color = MochiTheme.colorScheme.onSurface,
                     )
                 }
@@ -331,7 +345,7 @@ fun SliderPreference(
                         text = pluralStringResource(
                             R.plurals.seconds,
                             sliderValue.roundToInt(),
-                            sliderValue.roundToInt()
+                            sliderValue.roundToInt(),
                         ),
                         style = MochiTheme.textStyles.body,
                         color = MochiTheme.colorScheme.onSurface,
@@ -343,32 +357,47 @@ fun SliderPreference(
                         value = sliderValue,
                         onValueChange = { sliderValue = it },
                         valueRange = 15f..60f,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth(),
                     )
                 }
-            }
+            },
         )
     }
 
     PreferenceEntry(
         modifier = modifier,
         title = title,
-        description = value.roundToInt().toString(),
         icon = icon,
+        trailingContent = {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(
+                    text = value.roundToInt().toString(),
+                    style = MochiTheme.textStyles.body,
+                    color = MochiTheme.colorScheme.onSurfaceVariant,
+                )
+                MochiDisclosureChevron()
+            }
+        },
         onClick = { showDialog = true },
         isEnabled = isEnabled,
     )
 }
 
+/** Muted `navTitle` section header matching Mochi Compose's `MochiListSectionHeader`. */
 @Composable
 fun PreferenceGroupTitle(
     title: String,
     modifier: Modifier = Modifier,
 ) {
-    Text(
+    MochiListSectionHeader(
         text = title,
-        style = MochiTheme.textStyles.footnote,
-        color = MochiTheme.colorScheme.primary,
-        modifier = modifier.padding(start = 20.dp, bottom = 6.dp, top = 16.dp),
+        modifier = modifier.padding(
+            start = MochiDefaults.PageHorizontalPadding,
+            end = MochiDefaults.PageHorizontalPadding,
+            top = 20.dp,
+        ),
     )
 }

@@ -154,7 +154,7 @@ fun DebugLogsScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.surface),
+            .background(ui.feice.mochi.theme.MochiDefaults.groupedBackground()),
     ) {
         LazyColumn(
             contentPadding = PaddingValues(
@@ -332,27 +332,10 @@ fun DebugLogsScreen(
             }
         }
 
-        TopAppBar(
-            title = {
-                Text(
-                    text = stringResource(R.string.debug_logs_title),
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            },
-            navigationIcon = {
-                IconButton(
-                    onClick = navController::navigateUp,
-                    modifier = Modifier.testTag("debug_logs_back_button"),
-                ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                        contentDescription = stringResource(R.string.crash_back),
-                    )
-                }
-            },
+        io.github.gumlaybeg.op.ui.component.MochiScreenTitleBar(
+            title = stringResource(R.string.debug_logs_title),
+            onBack = { navController.navigateUp() },
+            modifier = Modifier.align(Alignment.TopCenter),
             actions = {
                 IconButton(
                     onClick = {
@@ -400,11 +383,6 @@ fun DebugLogsScreen(
                     )
                 }
             },
-            scrollBehavior = scrollBehavior,
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.surface,
-                scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
-            ),
         )
     }
 }

@@ -2,7 +2,6 @@ package io.github.gumlaybeg.op.ui.component
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -10,10 +9,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
@@ -27,7 +28,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -40,10 +40,13 @@ import ui.feice.mochi.basic.MochiDialogActionRole
 import ui.feice.mochi.basic.MochiHorizontalDivider
 import ui.feice.mochi.basic.MochiRadioButton
 import ui.feice.mochi.effect.glow.mochiPressIndication
+import ui.feice.mochi.list.MochiListDefaults
+import ui.feice.mochi.list.MochiListIconTile
 import ui.feice.mochi.shape.G2RoundedShape
+import ui.feice.mochi.theme.MochiDefaults
 import ui.feice.mochi.theme.MochiTheme
 
-/** Enhanced preference entry styled with Mochi Compose continuous corners and glow indication. */
+/** Native Mochi preference row with solid `28.dp` `6.25.dp`-corner icon tile and chevron. */
 @Composable
 fun EnhancedPreferenceEntry(
     title: String,
@@ -54,71 +57,58 @@ fun EnhancedPreferenceEntry(
     enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
-    val rowShape = remember { G2RoundedShape(14.dp) }
-    val iconShape = remember { G2RoundedShape(12.dp) }
     val interactionSource = remember { MutableInteractionSource() }
 
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 56.dp)
-            .clip(rowShape)
+            .heightIn(min = MochiListDefaults.RowMinHeight)
             .clickable(
                 interactionSource = interactionSource,
-                indication = mochiPressIndication(shape = rowShape),
+                indication = mochiPressIndication(),
                 enabled = enabled,
                 onClick = onClick,
             )
-            .alpha(if (enabled) 1f else 0.45f)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .alpha(if (enabled) 1f else MochiDefaults.DisabledAlpha)
+            .padding(
+                horizontal = MochiListDefaults.RowPadding,
+                vertical = 12.dp,
+            ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(
-            modifier = Modifier
-                .size(38.dp)
-                .clip(iconShape)
-                .background(
-                    Brush.radialGradient(
-                        colors = listOf(
-                            iconTint.copy(alpha = 0.2f),
-                            iconTint.copy(alpha = 0.08f)
-                        )
-                    )
-                ),
-            contentAlignment = Alignment.Center
+        MochiListIconTile(
+            containerColor = iconTint,
+            contentColor = Color.White,
+            size = MochiListDefaults.LeadingSize,
+            cornerRadius = MochiListDefaults.LeadingCorner,
         ) {
             Icon(
                 painter = painterResource(icon),
                 contentDescription = null,
-                tint = iconTint,
-                modifier = Modifier.size(22.dp)
+                tint = Color.White,
+                modifier = Modifier.size(17.dp),
             )
         }
 
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .padding(start = 14.dp)
-        ) {
+        Spacer(Modifier.width(MochiListDefaults.LeadingGap))
+
+        Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
                 style = MochiTheme.textStyles.body,
-                color = MochiTheme.colorScheme.onSurface
+                color = MochiTheme.colorScheme.onSurface,
             )
             if (subtitle != null) {
                 Text(
                     text = subtitle,
                     style = MochiTheme.textStyles.footnote,
-                    color = MochiTheme.colorScheme.onSurfaceVariant
+                    color = MochiTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
 
-        Icon(
-            painter = painterResource(R.drawable.chevron_right),
-            contentDescription = null,
-            tint = MochiTheme.colorScheme.onSurfaceVariant
-        )
+        Spacer(Modifier.width(8.dp))
+        MochiDisclosureChevron()
     }
 }
 
@@ -158,7 +148,7 @@ fun <T> EnhancedListPreference(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .animateContentSize()
+                .animateContentSize(),
         ) {
             values.forEachIndexed { index, value ->
                 val isSelected = value == selectedValue
@@ -178,14 +168,14 @@ fun <T> EnhancedListPreference(
                         }
                         .padding(vertical = 10.dp, horizontal = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     MochiRadioButton(
                         selected = isSelected,
                         onClick = {
                             onValueSelected(value)
                             showDialog = false
-                        }
+                        },
                     )
                     Text(
                         text = valueText(value),
@@ -194,14 +184,14 @@ fun <T> EnhancedListPreference(
                             MochiTheme.colorScheme.primary
                         } else {
                             MochiTheme.colorScheme.onSurface
-                        }
+                        },
                     )
                 }
                 if (index < values.lastIndex) {
                     MochiHorizontalDivider(
                         modifier = Modifier.padding(horizontal = 8.dp),
                         thickness = 0.5.dp,
-                        color = MochiTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)
+                        color = MochiTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
                     )
                 }
             }
@@ -217,7 +207,7 @@ fun AnimatedIconButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     onLongClick: (() -> Unit)? = null,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     Surface(
@@ -233,21 +223,21 @@ fun AnimatedIconButton(
                         indication = mochiPressIndication(shape = CircleShape),
                         onClick = onClick,
                         onLongClick = onLongClick,
-                        enabled = enabled
+                        enabled = enabled,
                     )
                 } else {
                     Modifier.clickable(
                         interactionSource = interactionSource,
                         indication = mochiPressIndication(shape = CircleShape),
                         onClick = onClick,
-                        enabled = enabled
+                        enabled = enabled,
                     )
                 }
-            )
+            ),
     ) {
         Box(
             modifier = Modifier.fillMaxWidth(),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             content()
         }
