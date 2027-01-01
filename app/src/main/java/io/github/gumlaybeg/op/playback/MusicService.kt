@@ -1253,7 +1253,7 @@ class MusicService :
             .setFlags(FLAG_IGNORE_CACHE_ON_ERROR)
 
     private fun createDataSourceFactory(): DataSource.Factory {
-        val songUrlCache = HashMap<String, Pair<String, Long>>()
+        val songUrlCache = HashMap<String, Triple<String, Map<String, String>, Long>>()
         return ResolvingDataSource.Factory(createCacheDataSource()) { dataSpec ->
             val mediaId = dataSpec.key ?: error("No media id")
 
@@ -1268,9 +1268,13 @@ class MusicService :
                 return@Factory dataSpec
             }
 
-            songUrlCache[mediaId]?.takeIf { it.second > System.currentTimeMillis() }?.let {
+            songUrlCache[mediaId]?.takeIf { it.third > System.currentTimeMillis() }?.let { (cachedUrl, cachedHeaders, _) ->
                 scope.launch(Dispatchers.IO) { recoverSong(mediaId) }
-                return@Factory dataSpec.withUri(it.first.toUri())
+                return@Factory dataSpec.buildUpon()
+                    .setUri(cachedUrl.toUri())
+                    .setHttpRequestHeaders(cachedHeaders)
+                    .build()
+                    .subrange(dataSpec.uriPositionOffset, CHUNK_LENGTH)
             }
 
             // Intentar YouTube primero (fuente principal)
@@ -1349,11 +1353,22 @@ class MusicService :
                 scope.launch(Dispatchers.IO) { recoverSong(mediaId, playbackData) }
 
                 val streamUrl = playbackData.streamUrl
+                val streamHeaders = playbackData.headers
 
-                songUrlCache[mediaId] =
-                    streamUrl to System.currentTimeMillis() + (playbackData.streamExpiresInSeconds * 1000L)
-                return@Factory dataSpec.withUri(streamUrl.toUri())
+                songUrlCache[mediaId] = Triple(
+                    streamUrl,
+                    streamHeaders,
+                    System.currentTimeMillis() + (playbackData.streamExpiresInSeconds * 1000L),
+                )
+                return@Factory dataSpec.buildUpon()
+                    .setUri(streamUrl.toUri())
+                    .setHttpRequestHeaders(streamHeaders)
+                    .build()
                     .subrange(dataSpec.uriPositionOffset, CHUNK_LENGTH)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: InterruptedException) {
+                throw e
             } catch (e: Exception) {
                 Timber.tag(ytLogTag).e(e, "YouTube playback error, trying JossRed as fallback")
 

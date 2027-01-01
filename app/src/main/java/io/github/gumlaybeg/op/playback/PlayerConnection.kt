@@ -208,8 +208,9 @@ class PlayerConnection(
             _volume.value = player.volume
 
             // Inicializar estado de like
-            CoroutineScope(Dispatchers.IO).launch {
-                updateLikeStatusForCurrentSong()
+            val initialSongId = player.currentMediaItem?.mediaId
+            updateScope.launch(Dispatchers.IO) {
+                updateLikeStatusForCurrentSong(initialSongId)
             }
 
             updateCanSkipPreviousAndNext()
@@ -222,8 +223,9 @@ class PlayerConnection(
 
 
     fun refreshLikeStatus() {
+        val currentSongId = player.currentMediaItem?.mediaId
         updateScope.launch(Dispatchers.IO) {
-            updateLikeStatusForCurrentSong()
+            updateLikeStatusForCurrentSong(currentSongId)
         }
 
     }
@@ -525,13 +527,14 @@ class PlayerConnection(
 
     override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
         Timber.tag(TAG).d("Media item transition: ${mediaItem?.mediaId} (reason: $reason)")
+        val currentSongId = mediaItem?.mediaId ?: player.currentMediaItem?.mediaId
         _mediaMetadata.value = mediaItem?.metadata
         _currentMediaItemIndex.value = player.currentMediaItemIndex
         _currentWindowIndex.value = player.getCurrentQueueIndex()
 
         // Actualizar estado de like cuando cambia la canción
-        CoroutineScope(Dispatchers.IO).launch {
-            updateLikeStatusForCurrentSong()
+        updateScope.launch(Dispatchers.IO) {
+            updateLikeStatusForCurrentSong(currentSongId)
         }
 
         if (lastMediaItemIndex != player.currentMediaItemIndex) {
@@ -541,9 +544,8 @@ class PlayerConnection(
         }
     }
 
-    private suspend fun updateLikeStatusForCurrentSong() {
+    private suspend fun updateLikeStatusForCurrentSong(currentSongId: String?) {
         try {
-            val currentSongId = player.currentMediaItem?.mediaId
             if (currentSongId != null) {
                 // Consultar la base de datos para obtener el estado actual del like
                 // Similar a como lo hace Player.kt con currentSong?.song?.liked
@@ -554,6 +556,8 @@ class PlayerConnection(
                 _isLiked.value = false
                 Timber.tag(TAG).d("No current song, setting like status to false")
             }
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
         } catch (e: Exception) {
             Timber.tag(TAG).e(e, "Error updating like status for current song")
             _isLiked.value = false

@@ -82,16 +82,25 @@ constructor(
             }.getOrThrow()
             val format = playbackData.format
 
+            val safeMimeType = format.mimeType.substringBefore(";").ifBlank { "audio/mp4" }
+            val safeCodecs = format.mimeType
+                .split("codecs=")
+                .getOrNull(1)
+                ?.removeSurrounding("\"")
+                ?.substringBefore(";")
+                ?.trim()
+                .orEmpty()
+
             database.query {
                 upsert(
                     FormatEntity(
                         id = mediaId,
                         itag = format.itag,
-                        mimeType = format.mimeType.split(";")[0],
-                        codecs = format.mimeType.split("codecs=")[1].removeSurrounding("\""),
+                        mimeType = safeMimeType,
+                        codecs = safeCodecs,
                         bitrate = format.bitrate,
                         sampleRate = format.audioSampleRate,
-                        contentLength = format.contentLength!!,
+                        contentLength = format.contentLength ?: 0L,
                         loudnessDb = playbackData.audioConfig?.loudnessDb,
                         playbackUrl = playbackData.streamUrl
                     ),
@@ -100,12 +109,16 @@ constructor(
 
             val streamUrl = playbackData.streamUrl.let {
                 // Specify range to avoid YouTube's throttling
-                "${it}&range=0-${format.contentLength ?: 10000000}"
+                val separator = if (it.contains("?")) "&" else "?"
+                "${it}${separator}range=0-${format.contentLength ?: 10000000}"
             }
 
             songUrlCache[mediaId] =
                 streamUrl to System.currentTimeMillis() + (playbackData.streamExpiresInSeconds * 1000L)
-            dataSpec.withUri(streamUrl.toUri())
+            dataSpec.buildUpon()
+                .setUri(streamUrl.toUri())
+                .setHttpRequestHeaders(playbackData.headers)
+                .build()
         }
     val downloadNotificationHelper =
         DownloadNotificationHelper(context, ExoDownloadService.CHANNEL_ID)

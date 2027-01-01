@@ -110,6 +110,8 @@ dependencies {
     implementation(libs.viewmodel.compose)
 
     implementation(libs.material3)
+    implementation(libs.mochi.compose)
+    implementation(libs.mochi.material3)
     implementation(libs.palette)
     implementation(projects.materialColorUtilities)
 

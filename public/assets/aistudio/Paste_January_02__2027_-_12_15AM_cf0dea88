@@ -1,0 +1,1792 @@
+=== App Debug & Error Logs ===
+Exported: 01-02 00:15:40.052
+
+[01-02 00:05:17.592] [ERROR] [PLAYBACK] [PlayerConnection] Error updating like status for current song
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-4'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:58)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-4'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:58)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+
+[01-02 00:05:26.504] [ERROR] [ERROR] [ProfileIcon] Error checking for updates: The coroutine was canceled because it left the composition
+
+[01-02 00:05:39.834] [DEBUG] [PLAYBACK] [PlayerConnection] Media item transition: 7CTJcHjkq0E (reason: 3)
+
+[01-02 00:05:39.836] [ERROR] [PLAYBACK] [PlayerConnection] Error updating like status for current song
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-8'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:33)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-8'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:33)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+
+[01-02 00:05:39.853] [DEBUG] [PLAYBACK] [YTPlayerUtils] Fetching player response for videoId: 7CTJcHjkq0E, playlistId: null
+
+[01-02 00:05:48.384] [DEBUG] [PLAYBACK] [YTPlayerUtils] Signature timestamp for 7CTJcHjkq0E: 20802
+
+[01-02 00:05:48.384] [DEBUG] [PLAYBACK] [YTPlayerUtils] Session status for 7CTJcHjkq0E: Guest
+
+[01-02 00:05:56.467] [WARN] [PLAYBACK] [YTPlayerUtils] Client ANDROID_VR not OK for 7CTJcHjkq0E: status=LOGIN_REQUIRED, reason=Sign in to confirm you’re not a bot
+
+[01-02 00:05:57.122] [WARN] [PLAYBACK] [YTPlayerUtils] Fallback TVHTML5_SIMPLY_EMBEDDED_PLAYER player() failed for 7CTJcHjkq0E
+qj0: Client request(POST https://music.youtube.com/youtubei/v1/player?prettyPrint=false) invalid: 403 . Text: "{
+  "error": {
+    "code": 403,
+    "message": "The caller does not have permission",
+    "errors": [
+      {
+        "message": "The caller does not have permission",
+        "domain": "global",
+        "reason": "forbidden"
+      }
+    ],
+    "status": "PERMISSION_DENIED"
+  }
+}
+"
+	at g21.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:237)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+qj0: Client request(POST https://music.youtube.com/youtubei/v1/player?prettyPrint=false) invalid: 403 . Text: "{
+  "error": {
+    "code": 403,
+    "message": "The caller does not have permission",
+    "errors": [
+      {
+        "message": "The caller does not have permission",
+        "domain": "global",
+        "reason": "forbidden"
+      }
+    ],
+    "status": "PERMISSION_DENIED"
+  }
+}
+"
+	at g21.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:237)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+
+[01-02 00:05:57.123] [WARN] [PLAYBACK] [YTPlayerUtils] Client TVHTML5_SIMPLY_EMBEDDED_PLAYER not OK for 7CTJcHjkq0E: status=null, reason=null
+
+[01-02 00:05:59.404] [WARN] [PLAYBACK] [YTPlayerUtils] HEAD validation failed for 7CTJcHjkq0E [IOS]: HTTP 403 Forbidden
+
+[01-02 00:05:59.900] [WARN] [PLAYBACK] [YTPlayerUtils] Client WEB not OK for 7CTJcHjkq0E: status=UNPLAYABLE, reason=The page needs to be reloaded.
+
+[01-02 00:06:00.345] [DEBUG] [PLAYBACK] [PlayerConnection] Media item transition: null (reason: 3)
+
+[01-02 00:06:00.346] [WARN] [PLAYBACK] [YTPlayerUtils] Fallback ANDROID_CREATOR player() failed for 7CTJcHjkq0E
+java.util.concurrent.CancellationException
+	at sx6.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:102)
+	at zt2.k(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:13)
+	at aw2.u0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:47)
+	at aw2.J(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:182)
+	at yr5.Z(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:125)
+	at s61.h(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:135)
+	at ue5.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at b66.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at s45.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:24)
+	at og3.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:35)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+	at java.lang.Thread.run(Thread.java:1012)
+
+java.util.concurrent.CancellationException
+	at sx6.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:102)
+	at zt2.k(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:13)
+	at aw2.u0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:47)
+	at aw2.J(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:182)
+	at yr5.Z(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:125)
+	at s61.h(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:135)
+	at ue5.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at b66.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at s45.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:24)
+	at og3.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:35)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+	at java.lang.Thread.run(Thread.java:1012)
+
+
+[01-02 00:06:00.346] [WARN] [PLAYBACK] [YTPlayerUtils] Client ANDROID_CREATOR not OK for 7CTJcHjkq0E: status=null, reason=null
+
+[01-02 00:06:00.348] [ERROR] [PLAYBACK] [PlayerConnection] Error updating like status for current song
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-7'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:33)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-7'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:33)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+
+[01-02 00:06:00.373] [WARN] [PLAYBACK] [YTPlayerUtils] Fallback MWEB player() failed for 7CTJcHjkq0E
+java.util.concurrent.CancellationException
+	at sx6.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:102)
+	at zt2.k(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:13)
+	at aw2.o0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:93)
+	at aw2.u(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:15)
+	at hh2.i0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:112)
+	at zw.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:473)
+	at zw.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:59)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at ps4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:189)
+	at nj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at zw.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:217)
+	at zw.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:35)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:233)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at oj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:5)
+	at sb.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:182)
+	at sb.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:51)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:233)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at oj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:5)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:527)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:139)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:233)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at oj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:5)
+	at pj2.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:151)
+	at pj2.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:20)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.e(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:6)
+	at db1.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:541)
+	at db1.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:119)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.e(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:6)
+	at db1.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:93)
+	at db1.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:25)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at d8.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:103)
+	at d8.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:37)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at ql5.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:14)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:448)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at d8.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at d8.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at ps4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:189)
+	at bh2.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at xx3.I(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:103)
+	at bq2.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:154)
+	at bq2.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:11)
+	at iq2.e(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:107)
+	at p97.C(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:89)
+	at p97.D(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:13)
+	at w77.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:876)
+	at u77.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:13)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:106)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+java.util.concurrent.CancellationException
+	at sx6.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:102)
+	at zt2.k(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:13)
+	at aw2.o0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:93)
+	at aw2.u(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:15)
+	at hh2.i0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:112)
+	at zw.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:473)
+	at zw.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:59)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at ps4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:189)
+	at nj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at zw.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:217)
+	at zw.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:35)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:233)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at oj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:5)
+	at sb.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:182)
+	at sb.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:51)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:233)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at oj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:5)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:527)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:139)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:233)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at oj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:5)
+	at pj2.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:151)
+	at pj2.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:20)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.e(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:6)
+	at db1.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:541)
+	at db1.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:119)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.e(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:6)
+	at db1.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:93)
+	at db1.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:25)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at d8.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:103)
+	at d8.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:37)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at ql5.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:14)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:448)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at d8.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at d8.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at ps4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:189)
+	at bh2.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at xx3.I(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:103)
+	at bq2.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:154)
+	at bq2.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:11)
+	at iq2.e(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:107)
+	at p97.C(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:89)
+	at p97.D(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:13)
+	at w77.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:876)
+	at u77.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:13)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:106)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+
+[01-02 00:06:00.373] [WARN] [PLAYBACK] [YTPlayerUtils] Client MWEB not OK for 7CTJcHjkq0E: status=null, reason=null
+
+[01-02 00:06:00.374] [ERROR] [NETWORK] [YouTube] YouTube playback error, trying JossRed as fallback
+java.lang.InterruptedException
+	at yr5.Z(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:122)
+	at s61.h(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:135)
+	at ue5.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at b66.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at s45.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:24)
+	at og3.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:35)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+	at java.lang.Thread.run(Thread.java:1012)
+
+java.lang.InterruptedException
+	at yr5.Z(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:122)
+	at s61.h(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:135)
+	at ue5.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at b66.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at s45.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:24)
+	at og3.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:35)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+	at java.lang.Thread.run(Thread.java:1012)
+
+
+[01-02 00:07:12.676] [ERROR] [PLAYBACK] [PlayerConnection] Error updating like status for current song
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-4'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:58)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-4'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:58)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+
+[01-02 00:14:22.901] [ERROR] [PLAYBACK] [PlayerConnection] Error updating like status for current song
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-1'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:58)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-1'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:58)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+
+[01-02 00:14:24.082] [DEBUG] [PLAYBACK] [PlayerConnection] Media item transition: 5F28ye50-Kc (reason: 3)
+
+[01-02 00:14:24.083] [DEBUG] [PLAYBACK] [PlayerConnection] Media item transition: 5F28ye50-Kc (reason: 3)
+
+[01-02 00:14:24.083] [DEBUG] [PLAYBACK] [PlayerConnection] Media item transition: 5F28ye50-Kc (reason: 3)
+
+[01-02 00:14:24.088] [ERROR] [PLAYBACK] [PlayerConnection] Error updating like status for current song
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-5'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:33)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-5'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:33)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+
+[01-02 00:14:24.088] [ERROR] [PLAYBACK] [PlayerConnection] Error updating like status for current song
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-1'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:33)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-1'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:33)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+
+[01-02 00:14:24.090] [ERROR] [PLAYBACK] [PlayerConnection] Error updating like status for current song
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-3'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:33)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-3'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:33)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+
+[01-02 00:14:24.128] [DEBUG] [PLAYBACK] [YTPlayerUtils] Fetching player response for videoId: 5F28ye50-Kc, playlistId: null
+
+[01-02 00:14:27.383] [DEBUG] [PLAYBACK] [YTPlayerUtils] Signature timestamp for 5F28ye50-Kc: 20802
+
+[01-02 00:14:27.383] [DEBUG] [PLAYBACK] [YTPlayerUtils] Session status for 5F28ye50-Kc: Guest
+
+[01-02 00:14:29.316] [WARN] [PLAYBACK] [YTPlayerUtils] Client ANDROID_VR not OK for 5F28ye50-Kc: status=LOGIN_REQUIRED, reason=Sign in to confirm you’re not a bot
+
+[01-02 00:14:30.116] [WARN] [PLAYBACK] [YTPlayerUtils] Fallback TVHTML5_SIMPLY_EMBEDDED_PLAYER player() failed for 5F28ye50-Kc
+qj0: Client request(POST https://music.youtube.com/youtubei/v1/player?prettyPrint=false) invalid: 403 . Text: "{
+  "error": {
+    "code": 403,
+    "message": "The caller does not have permission",
+    "errors": [
+      {
+        "message": "The caller does not have permission",
+        "domain": "global",
+        "reason": "forbidden"
+      }
+    ],
+    "status": "PERMISSION_DENIED"
+  }
+}
+"
+	at g21.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:237)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+qj0: Client request(POST https://music.youtube.com/youtubei/v1/player?prettyPrint=false) invalid: 403 . Text: "{
+  "error": {
+    "code": 403,
+    "message": "The caller does not have permission",
+    "errors": [
+      {
+        "message": "The caller does not have permission",
+        "domain": "global",
+        "reason": "forbidden"
+      }
+    ],
+    "status": "PERMISSION_DENIED"
+  }
+}
+"
+	at g21.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:237)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+
+[01-02 00:14:30.119] [WARN] [PLAYBACK] [YTPlayerUtils] Client TVHTML5_SIMPLY_EMBEDDED_PLAYER not OK for 5F28ye50-Kc: status=null, reason=null
+
+[01-02 00:14:32.987] [WARN] [PLAYBACK] [YTPlayerUtils] HEAD validation failed for 5F28ye50-Kc [IOS]: HTTP 403 Forbidden
+
+[01-02 00:14:33.479] [WARN] [PLAYBACK] [YTPlayerUtils] Client WEB not OK for 5F28ye50-Kc: status=UNPLAYABLE, reason=The page needs to be reloaded.
+
+[01-02 00:14:34.109] [WARN] [PLAYBACK] [YTPlayerUtils] Client ANDROID_CREATOR not OK for 5F28ye50-Kc: status=LOGIN_REQUIRED, reason=Please sign in
+
+[01-02 00:14:54.557] [ERROR] [PLAYBACK] [PlayerConnection] Error updating like status for current song
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-1'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:58)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-1'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:58)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+
+[01-02 00:15:00.029] [DEBUG] [PLAYBACK] [YTPlayerUtils] Fetching player response for videoId: 7CTJcHjkq0E, playlistId: null
+
+[01-02 00:15:00.056] [DEBUG] [PLAYBACK] [PlayerConnection] Media item transition: 7CTJcHjkq0E (reason: 3)
+
+[01-02 00:15:00.056] [DEBUG] [PLAYBACK] [PlayerConnection] Media item transition: 7CTJcHjkq0E (reason: 3)
+
+[01-02 00:15:00.056] [DEBUG] [PLAYBACK] [PlayerConnection] Media item transition: 7CTJcHjkq0E (reason: 3)
+
+[01-02 00:15:00.057] [DEBUG] [PLAYBACK] [PlayerConnection] Media item transition: 7CTJcHjkq0E (reason: 3)
+
+[01-02 00:15:00.057] [ERROR] [PLAYBACK] [PlayerConnection] Error updating like status for current song
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-9'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:33)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-9'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:33)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+
+[01-02 00:15:00.057] [ERROR] [PLAYBACK] [PlayerConnection] Error updating like status for current song
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-10'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:33)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-10'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:33)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+
+[01-02 00:15:00.058] [ERROR] [PLAYBACK] [PlayerConnection] Error updating like status for current song
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-9'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:33)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-9'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:33)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+
+[01-02 00:15:00.058] [ERROR] [PLAYBACK] [PlayerConnection] Error updating like status for current song
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-6'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:33)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-6'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:33)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+
+[01-02 00:15:01.154] [DEBUG] [PLAYBACK] [YTPlayerUtils] Signature timestamp for 7CTJcHjkq0E: 20802
+
+[01-02 00:15:01.154] [DEBUG] [PLAYBACK] [YTPlayerUtils] Session status for 7CTJcHjkq0E: Guest
+
+[01-02 00:15:02.443] [WARN] [PLAYBACK] [YTPlayerUtils] Client ANDROID_VR not OK for 7CTJcHjkq0E: status=LOGIN_REQUIRED, reason=Sign in to confirm you’re not a bot
+
+[01-02 00:15:02.905] [WARN] [PLAYBACK] [YTPlayerUtils] Fallback TVHTML5_SIMPLY_EMBEDDED_PLAYER player() failed for 7CTJcHjkq0E
+qj0: Client request(POST https://music.youtube.com/youtubei/v1/player?prettyPrint=false) invalid: 403 . Text: "{
+  "error": {
+    "code": 403,
+    "message": "The caller does not have permission",
+    "errors": [
+      {
+        "message": "The caller does not have permission",
+        "domain": "global",
+        "reason": "forbidden"
+      }
+    ],
+    "status": "PERMISSION_DENIED"
+  }
+}
+"
+	at g21.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:237)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+qj0: Client request(POST https://music.youtube.com/youtubei/v1/player?prettyPrint=false) invalid: 403 . Text: "{
+  "error": {
+    "code": 403,
+    "message": "The caller does not have permission",
+    "errors": [
+      {
+        "message": "The caller does not have permission",
+        "domain": "global",
+        "reason": "forbidden"
+      }
+    ],
+    "status": "PERMISSION_DENIED"
+  }
+}
+"
+	at g21.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:237)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+
+[01-02 00:15:02.906] [WARN] [PLAYBACK] [YTPlayerUtils] Client TVHTML5_SIMPLY_EMBEDDED_PLAYER not OK for 7CTJcHjkq0E: status=null, reason=null
+
+[01-02 00:15:03.709] [DEBUG] [PLAYBACK] [PlayerConnection] Media item transition: Kr4EQDVETuA (reason: 3)
+
+[01-02 00:15:03.709] [DEBUG] [PLAYBACK] [PlayerConnection] Media item transition: Kr4EQDVETuA (reason: 3)
+
+[01-02 00:15:03.710] [ERROR] [PLAYBACK] [PlayerConnection] Error updating like status for current song
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-2'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:33)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-2'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:33)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+
+[01-02 00:15:03.711] [DEBUG] [PLAYBACK] [PlayerConnection] Media item transition: Kr4EQDVETuA (reason: 3)
+
+[01-02 00:15:03.712] [ERROR] [PLAYBACK] [PlayerConnection] Error updating like status for current song
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-2'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:33)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-2'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:33)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+
+[01-02 00:15:03.712] [DEBUG] [PLAYBACK] [PlayerConnection] Media item transition: Kr4EQDVETuA (reason: 3)
+
+[01-02 00:15:03.713] [DEBUG] [PLAYBACK] [YTPlayerUtils] Fetching player response for videoId: Kr4EQDVETuA, playlistId: null
+
+[01-02 00:15:03.713] [ERROR] [PLAYBACK] [PlayerConnection] Error updating like status for current song
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-2'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:33)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-2'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:33)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+
+[01-02 00:15:03.714] [ERROR] [PLAYBACK] [PlayerConnection] Error updating like status for current song
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-9'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:33)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+java.lang.IllegalStateException: Player is accessed on the wrong thread.
+Current thread: 'DefaultDispatcher-worker-9'
+Expected thread: 'main'
+See https://developer.android.com/guide/topics/media/issues/player-accessed-on-wrong-thread
+	at vu.l(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at su1.M0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at su1.y(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at su1.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:1)
+	at rv4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:62)
+	at nv4.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:33)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+
+[01-02 00:15:04.786] [DEBUG] [PLAYBACK] [YTPlayerUtils] Signature timestamp for Kr4EQDVETuA: 20802
+
+[01-02 00:15:04.786] [DEBUG] [PLAYBACK] [YTPlayerUtils] Session status for Kr4EQDVETuA: Guest
+
+[01-02 00:15:05.545] [WARN] [PLAYBACK] [YTPlayerUtils] HEAD validation failed for 7CTJcHjkq0E [IOS]: HTTP 403 Forbidden
+
+[01-02 00:15:05.563] [WARN] [PLAYBACK] [YTPlayerUtils] Fallback WEB player() failed for 7CTJcHjkq0E
+java.util.concurrent.CancellationException
+	at sx6.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:102)
+	at zt2.k(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:13)
+	at aw2.o0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:93)
+	at aw2.u(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:15)
+	at hh2.i0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:112)
+	at zw.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:473)
+	at zw.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:59)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at ps4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:189)
+	at nj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at zw.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:217)
+	at zw.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:35)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:233)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at oj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:5)
+	at sb.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:182)
+	at sb.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:51)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:233)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at oj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:5)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:527)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:139)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:233)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at oj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:5)
+	at pj2.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:151)
+	at pj2.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:20)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.e(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:6)
+	at db1.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:541)
+	at db1.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:119)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.e(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:6)
+	at db1.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:93)
+	at db1.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:25)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at d8.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:103)
+	at d8.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:37)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at ql5.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:14)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:448)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at d8.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at d8.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at ps4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:189)
+	at bh2.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at xx3.I(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:103)
+	at bq2.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:154)
+	at bq2.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:11)
+	at iq2.e(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:107)
+	at p97.C(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:89)
+	at p97.D(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:13)
+	at w77.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:876)
+	at u77.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:13)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+java.util.concurrent.CancellationException
+	at sx6.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:102)
+	at zt2.k(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:13)
+	at aw2.o0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:93)
+	at aw2.u(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:15)
+	at hh2.i0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:112)
+	at zw.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:473)
+	at zw.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:59)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at ps4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:189)
+	at nj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at zw.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:217)
+	at zw.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:35)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:233)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at oj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:5)
+	at sb.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:182)
+	at sb.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:51)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:233)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at oj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:5)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:527)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:139)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:233)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at oj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:5)
+	at pj2.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:151)
+	at pj2.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:20)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.e(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:6)
+	at db1.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:541)
+	at db1.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:119)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.e(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:6)
+	at db1.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:93)
+	at db1.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:25)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at d8.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:103)
+	at d8.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:37)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at ql5.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:14)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:448)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at d8.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at d8.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at ps4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:189)
+	at bh2.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at xx3.I(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:103)
+	at bq2.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:154)
+	at bq2.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:11)
+	at iq2.e(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:107)
+	at p97.C(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:89)
+	at p97.D(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:13)
+	at w77.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:876)
+	at u77.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:13)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+
+[01-02 00:15:05.564] [WARN] [PLAYBACK] [YTPlayerUtils] Client WEB not OK for 7CTJcHjkq0E: status=null, reason=null
+
+[01-02 00:15:05.581] [WARN] [PLAYBACK] [YTPlayerUtils] Fallback ANDROID_CREATOR player() failed for 7CTJcHjkq0E
+java.util.concurrent.CancellationException
+	at sx6.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:102)
+	at zt2.k(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:13)
+	at aw2.o0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:93)
+	at aw2.u(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:15)
+	at hh2.i0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:112)
+	at zw.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:473)
+	at zw.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:59)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at ps4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:189)
+	at nj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at zw.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:217)
+	at zw.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:35)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:233)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at oj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:5)
+	at sb.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:182)
+	at sb.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:51)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:233)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at oj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:5)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:527)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:139)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:233)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at oj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:5)
+	at pj2.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:151)
+	at pj2.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:20)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.e(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:6)
+	at db1.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:541)
+	at db1.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:119)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.e(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:6)
+	at db1.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:93)
+	at db1.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:25)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at d8.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:103)
+	at d8.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:37)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at ql5.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:14)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:448)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at d8.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at d8.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at ps4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:189)
+	at bh2.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at xx3.I(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:103)
+	at bq2.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:154)
+	at bq2.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:11)
+	at iq2.e(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:107)
+	at p97.C(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:89)
+	at p97.D(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:13)
+	at w77.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:876)
+	at u77.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:13)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+java.util.concurrent.CancellationException
+	at sx6.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:102)
+	at zt2.k(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:13)
+	at aw2.o0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:93)
+	at aw2.u(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:15)
+	at hh2.i0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:112)
+	at zw.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:473)
+	at zw.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:59)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at ps4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:189)
+	at nj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at zw.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:217)
+	at zw.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:35)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:233)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at oj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:5)
+	at sb.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:182)
+	at sb.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:51)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:233)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at oj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:5)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:527)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:139)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:233)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at oj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:5)
+	at pj2.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:151)
+	at pj2.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:20)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.e(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:6)
+	at db1.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:541)
+	at db1.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:119)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.e(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:6)
+	at db1.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:93)
+	at db1.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:25)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at d8.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:103)
+	at d8.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:37)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at ql5.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:14)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:448)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at d8.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at d8.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at ps4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:189)
+	at bh2.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at xx3.I(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:103)
+	at bq2.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:154)
+	at bq2.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:11)
+	at iq2.e(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:107)
+	at p97.C(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:89)
+	at p97.D(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:13)
+	at w77.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:876)
+	at u77.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:13)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+
+[01-02 00:15:05.582] [WARN] [PLAYBACK] [YTPlayerUtils] Client ANDROID_CREATOR not OK for 7CTJcHjkq0E: status=null, reason=null
+
+[01-02 00:15:05.591] [WARN] [PLAYBACK] [YTPlayerUtils] Fallback MWEB player() failed for 7CTJcHjkq0E
+java.util.concurrent.CancellationException
+	at sx6.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:102)
+	at zt2.k(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:13)
+	at aw2.o0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:93)
+	at aw2.u(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:15)
+	at hh2.i0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:112)
+	at zw.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:473)
+	at zw.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:59)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at ps4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:189)
+	at nj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at zw.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:217)
+	at zw.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:35)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:233)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at oj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:5)
+	at sb.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:182)
+	at sb.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:51)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:233)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at oj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:5)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:527)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:139)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:233)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at oj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:5)
+	at pj2.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:151)
+	at pj2.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:20)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.e(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:6)
+	at db1.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:541)
+	at db1.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:119)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.e(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:6)
+	at db1.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:93)
+	at db1.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:25)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at d8.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:103)
+	at d8.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:37)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at ql5.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:14)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:448)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at d8.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at d8.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at ps4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:189)
+	at bh2.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at xx3.I(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:103)
+	at bq2.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:154)
+	at bq2.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:11)
+	at iq2.e(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:107)
+	at p97.C(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:89)
+	at p97.D(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:13)
+	at w77.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:876)
+	at u77.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:13)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+java.util.concurrent.CancellationException
+	at sx6.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:102)
+	at zt2.k(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:13)
+	at aw2.o0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:93)
+	at aw2.u(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:15)
+	at hh2.i0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:112)
+	at zw.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:473)
+	at zw.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:59)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at ps4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:189)
+	at nj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:72)
+	at zw.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:217)
+	at zw.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:35)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:233)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at oj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:5)
+	at sb.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:182)
+	at sb.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:51)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:233)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at oj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:5)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:527)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:139)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:233)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at oj2.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:5)
+	at pj2.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:151)
+	at pj2.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:20)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.e(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:6)
+	at db1.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:541)
+	at db1.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:119)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.e(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:6)
+	at db1.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:93)
+	at db1.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:25)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at d8.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:103)
+	at d8.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:37)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at ql5.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:14)
+	at fs.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:448)
+	at fs.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at d8.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at d8.g(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:78)
+	at a61.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:22)
+	at a61.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at ps4.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:189)
+	at bh2.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:61)
+	at xx3.I(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:103)
+	at bq2.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:154)
+	at bq2.c(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:11)
+	at iq2.e(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:107)
+	at p97.C(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:89)
+	at p97.D(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:13)
+	at w77.d(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:876)
+	at u77.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:13)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+
+[01-02 00:15:05.591] [WARN] [PLAYBACK] [YTPlayerUtils] Client MWEB not OK for 7CTJcHjkq0E: status=null, reason=null
+
+[01-02 00:15:05.592] [ERROR] [NETWORK] [YouTube] YouTube playback error, trying JossRed as fallback
+java.lang.InterruptedException
+	at yr5.Z(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:122)
+	at s61.h(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:135)
+	at ue5.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at b66.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at s45.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:24)
+	at og3.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:35)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+	at java.lang.Thread.run(Thread.java:1012)
+
+java.lang.InterruptedException
+	at yr5.Z(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:122)
+	at s61.h(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:135)
+	at ue5.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at b66.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at s45.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:24)
+	at og3.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:35)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+	at java.lang.Thread.run(Thread.java:1012)
+
+
+[01-02 00:15:06.332] [WARN] [PLAYBACK] [YTPlayerUtils] Client ANDROID_VR not OK for Kr4EQDVETuA: status=LOGIN_REQUIRED, reason=Sign in to confirm you’re not a bot
+
+[01-02 00:15:06.848] [WARN] [PLAYBACK] [YTPlayerUtils] Fallback TVHTML5_SIMPLY_EMBEDDED_PLAYER player() failed for Kr4EQDVETuA
+qj0: Client request(POST https://music.youtube.com/youtubei/v1/player?prettyPrint=false) invalid: 403 . Text: "{
+  "error": {
+    "code": 403,
+    "message": "The caller does not have permission",
+    "errors": [
+      {
+        "message": "The caller does not have permission",
+        "domain": "global",
+        "reason": "forbidden"
+      }
+    ],
+    "status": "PERMISSION_DENIED"
+  }
+}
+"
+	at g21.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:237)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+qj0: Client request(POST https://music.youtube.com/youtubei/v1/player?prettyPrint=false) invalid: 403 . Text: "{
+  "error": {
+    "code": 403,
+    "message": "The caller does not have permission",
+    "errors": [
+      {
+        "message": "The caller does not have permission",
+        "domain": "global",
+        "reason": "forbidden"
+      }
+    ],
+    "status": "PERMISSION_DENIED"
+  }
+}
+"
+	at g21.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:237)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+
+[01-02 00:15:06.853] [WARN] [PLAYBACK] [YTPlayerUtils] Client TVHTML5_SIMPLY_EMBEDDED_PLAYER not OK for Kr4EQDVETuA: status=null, reason=null
+
+[01-02 00:15:09.325] [WARN] [PLAYBACK] [YTPlayerUtils] HEAD validation failed for Kr4EQDVETuA [IOS]: HTTP 403 Forbidden
+
+[01-02 00:15:09.854] [WARN] [PLAYBACK] [YTPlayerUtils] Client WEB not OK for Kr4EQDVETuA: status=UNPLAYABLE, reason=The page needs to be reloaded.
+
+[01-02 00:15:10.497] [WARN] [PLAYBACK] [YTPlayerUtils] Client ANDROID_CREATOR not OK for Kr4EQDVETuA: status=LOGIN_REQUIRED, reason=Please sign in
+
+[01-02 00:15:11.358] [ERROR] [ERROR] [Exception] RuntimeException: AudioEffect: set/get parameter error
+java.lang.RuntimeException: AudioEffect: set/get parameter error
+	at android.media.audiofx.AudioEffect.checkStatus(AudioEffect.java:1448)
+	at android.media.audiofx.LoudnessEnhancer.setTargetGain(LoudnessEnhancer.java:124)
+	at ql.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:371)
+	at ql.o(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:132)
+	at u52.C(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:19)
+	at yr5.g0(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:80)
+	at lw.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:231)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at android.os.Handler.handleCallback(Handler.java:938)
+	at android.os.Handler.dispatchMessage(Handler.java:99)
+	at android.os.Looper.loopOnce(Looper.java:233)
+	at android.os.Looper.loop(Looper.java:334)
+	at android.app.ActivityThread.main(ActivityThread.java:8333)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:582)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1065)
+
+
+[01-02 00:15:14.962] [ERROR] [ERROR] [Exception] IllegalStateException: Lyrics unavailable
+java.lang.IllegalStateException: Lyrics unavailable
+	at ul3.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at sl3.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:14)
+	at oz.f(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:8)
+	at sg1.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:114)
+	at o52.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:143)
+	at af6.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at fy0.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:88)
+
+
+[01-02 00:15:23.307] [ERROR] [ERROR] [Exception] cu1: Source error (root: wh2: Response code: 403)
+cu1: Source error
+	at av1.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:17)
+	at av1.handleMessage(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:453)
+	at android.os.Handler.dispatchMessage(Handler.java:102)
+	at android.os.Looper.loopOnce(Looper.java:233)
+	at android.os.Looper.loop(Looper.java:334)
+	at android.os.HandlerThread.run(HandlerThread.java:67)
+Caused by: wh2: Response code: 403
+	at xh4.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:344)
+	at o71.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:310)
+	at gf6.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at xa0.p(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:265)
+	at xa0.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:171)
+	at xa0.p(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:265)
+	at xa0.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:171)
+	at ue5.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:12)
+	at b66.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at s45.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:24)
+	at og3.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:35)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+	at java.lang.Thread.run(Thread.java:1012)
+
+
+[01-02 00:15:23.307] [ERROR] [ERROR] [Exception] cu1: Source error (root: wh2: Response code: 403)
+cu1: Source error
+	at av1.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:17)
+	at av1.handleMessage(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:453)
+	at android.os.Handler.dispatchMessage(Handler.java:102)
+	at android.os.Looper.loopOnce(Looper.java:233)
+	at android.os.Looper.loop(Looper.java:334)
+	at android.os.HandlerThread.run(HandlerThread.java:67)
+Caused by: wh2: Response code: 403
+	at xh4.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:344)
+	at o71.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:310)
+	at gf6.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at xa0.p(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:265)
+	at xa0.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:171)
+	at xa0.p(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:265)
+	at xa0.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:171)
+	at ue5.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:12)
+	at b66.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at s45.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:24)
+	at og3.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:35)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+	at java.lang.Thread.run(Thread.java:1012)
+
+
+[01-02 00:15:23.308] [ERROR] [ERROR] [Exception] cu1: Source error (root: wh2: Response code: 403)
+cu1: Source error
+	at av1.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:17)
+	at av1.handleMessage(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:453)
+	at android.os.Handler.dispatchMessage(Handler.java:102)
+	at android.os.Looper.loopOnce(Looper.java:233)
+	at android.os.Looper.loop(Looper.java:334)
+	at android.os.HandlerThread.run(HandlerThread.java:67)
+Caused by: wh2: Response code: 403
+	at xh4.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:344)
+	at o71.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:310)
+	at gf6.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at xa0.p(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:265)
+	at xa0.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:171)
+	at xa0.p(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:265)
+	at xa0.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:171)
+	at ue5.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:12)
+	at b66.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at s45.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:24)
+	at og3.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:35)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+	at java.lang.Thread.run(Thread.java:1012)
+
+
+[01-02 00:15:23.308] [ERROR] [ERROR] [Exception] cu1: Source error (root: wh2: Response code: 403)
+cu1: Source error
+	at av1.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:17)
+	at av1.handleMessage(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:453)
+	at android.os.Handler.dispatchMessage(Handler.java:102)
+	at android.os.Looper.loopOnce(Looper.java:233)
+	at android.os.Looper.loop(Looper.java:334)
+	at android.os.HandlerThread.run(HandlerThread.java:67)
+Caused by: wh2: Response code: 403
+	at xh4.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:344)
+	at o71.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:310)
+	at gf6.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at xa0.p(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:265)
+	at xa0.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:171)
+	at xa0.p(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:265)
+	at xa0.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:171)
+	at ue5.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:12)
+	at b66.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at s45.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:24)
+	at og3.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:35)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+	at java.lang.Thread.run(Thread.java:1012)
+
+
+[01-02 00:15:23.309] [ERROR] [PLAYBACK] [MusicService] cu1: Source error (root: wh2: Response code: 403)
+cu1: Source error
+	at av1.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:17)
+	at av1.handleMessage(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:453)
+	at android.os.Handler.dispatchMessage(Handler.java:102)
+	at android.os.Looper.loopOnce(Looper.java:233)
+	at android.os.Looper.loop(Looper.java:334)
+	at android.os.HandlerThread.run(HandlerThread.java:67)
+Caused by: wh2: Response code: 403
+	at xh4.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:344)
+	at o71.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:310)
+	at gf6.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at xa0.p(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:265)
+	at xa0.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:171)
+	at xa0.p(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:265)
+	at xa0.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:171)
+	at ue5.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:12)
+	at b66.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at s45.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:24)
+	at og3.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:35)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+	at java.lang.Thread.run(Thread.java:1012)
+
+
+[01-02 00:15:30.093] [ERROR] [ERROR] [ProfileIcon] Error checking for updates: The coroutine was canceled because it left the composition
+
+[01-02 00:15:33.672] [ERROR] [ERROR] [Exception] cu1: Source error (root: wh2: Response code: 403)
+cu1: Source error
+	at av1.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:17)
+	at av1.handleMessage(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:453)
+	at android.os.Handler.dispatchMessage(Handler.java:102)
+	at android.os.Looper.loopOnce(Looper.java:233)
+	at android.os.Looper.loop(Looper.java:334)
+	at android.os.HandlerThread.run(HandlerThread.java:67)
+Caused by: wh2: Response code: 403
+	at xh4.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:344)
+	at o71.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:310)
+	at gf6.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at xa0.p(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:265)
+	at xa0.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:171)
+	at xa0.p(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:265)
+	at xa0.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:171)
+	at ue5.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:12)
+	at b66.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at s45.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:24)
+	at og3.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:35)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+	at java.lang.Thread.run(Thread.java:1012)
+
+
+[01-02 00:15:33.673] [ERROR] [ERROR] [Exception] cu1: Source error (root: wh2: Response code: 403)
+cu1: Source error
+	at av1.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:17)
+	at av1.handleMessage(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:453)
+	at android.os.Handler.dispatchMessage(Handler.java:102)
+	at android.os.Looper.loopOnce(Looper.java:233)
+	at android.os.Looper.loop(Looper.java:334)
+	at android.os.HandlerThread.run(HandlerThread.java:67)
+Caused by: wh2: Response code: 403
+	at xh4.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:344)
+	at o71.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:310)
+	at gf6.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at xa0.p(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:265)
+	at xa0.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:171)
+	at xa0.p(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:265)
+	at xa0.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:171)
+	at ue5.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:12)
+	at b66.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at s45.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:24)
+	at og3.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:35)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+	at java.lang.Thread.run(Thread.java:1012)
+
+
+[01-02 00:15:33.673] [ERROR] [ERROR] [Exception] cu1: Source error (root: wh2: Response code: 403)
+cu1: Source error
+	at av1.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:17)
+	at av1.handleMessage(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:453)
+	at android.os.Handler.dispatchMessage(Handler.java:102)
+	at android.os.Looper.loopOnce(Looper.java:233)
+	at android.os.Looper.loop(Looper.java:334)
+	at android.os.HandlerThread.run(HandlerThread.java:67)
+Caused by: wh2: Response code: 403
+	at xh4.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:344)
+	at o71.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:310)
+	at gf6.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at xa0.p(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:265)
+	at xa0.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:171)
+	at xa0.p(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:265)
+	at xa0.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:171)
+	at ue5.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:12)
+	at b66.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at s45.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:24)
+	at og3.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:35)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+	at java.lang.Thread.run(Thread.java:1012)
+
+
+[01-02 00:15:33.674] [ERROR] [ERROR] [Exception] cu1: Source error (root: wh2: Response code: 403)
+cu1: Source error
+	at av1.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:17)
+	at av1.handleMessage(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:453)
+	at android.os.Handler.dispatchMessage(Handler.java:102)
+	at android.os.Looper.loopOnce(Looper.java:233)
+	at android.os.Looper.loop(Looper.java:334)
+	at android.os.HandlerThread.run(HandlerThread.java:67)
+Caused by: wh2: Response code: 403
+	at xh4.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:344)
+	at o71.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:310)
+	at gf6.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at xa0.p(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:265)
+	at xa0.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:171)
+	at xa0.p(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:265)
+	at xa0.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:171)
+	at ue5.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:12)
+	at b66.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at s45.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:24)
+	at og3.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:35)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+	at java.lang.Thread.run(Thread.java:1012)
+
+
+[01-02 00:15:33.680] [ERROR] [PLAYBACK] [MusicService] cu1: Source error (root: wh2: Response code: 403)
+cu1: Source error
+	at av1.t(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:17)
+	at av1.handleMessage(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:453)
+	at android.os.Handler.dispatchMessage(Handler.java:102)
+	at android.os.Looper.loopOnce(Looper.java:233)
+	at android.os.Looper.loop(Looper.java:334)
+	at android.os.HandlerThread.run(HandlerThread.java:67)
+Caused by: wh2: Response code: 403
+	at xh4.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:344)
+	at o71.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:310)
+	at gf6.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:3)
+	at xa0.p(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:265)
+	at xa0.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:171)
+	at xa0.p(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:265)
+	at xa0.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:171)
+	at ue5.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:12)
+	at b66.b(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:9)
+	at s45.a(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:24)
+	at og3.run(r8-map-id-3ae3876040f07ab1ca30e036f965e06f82f00b799c12494ec139f5c3d691406f:35)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+	at java.lang.Thread.run(Thread.java:1012)
+

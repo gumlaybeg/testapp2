@@ -89,11 +89,17 @@ import java.net.Proxy
 import java.util.Locale
 import kotlin.random.Random
 import com.metrolist.innertubex.InnerTube as XInnerTube
+import com.metrolist.innertubex.InnerTubeLogEvent
+import com.metrolist.innertubex.InnerTubeLogLevel
+import com.metrolist.innertubex.InnerTubeLogger
 import com.metrolist.innertubex.cipher.PlayerConfigRepository
 import com.metrolist.innertubex.cipher.RemotePlayerConfigStore
 import com.metrolist.innertubex.cipher.YouTubeCipherService
+import com.metrolist.innertubex.extraction.InnerTubeExtractor
 import com.metrolist.innertubex.extraction.YtConfigParserImpl
+import com.metrolist.innertubex.extraction.strategy.ContentAwareFallbackStrategy
 import com.metrolist.innertubex.models.YouTubeLocale as XYouTubeLocale
+import timber.log.Timber
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.compression.ContentEncoding
@@ -125,18 +131,33 @@ object YouTube {
         }
     }
 
+    private val xLogger = object : InnerTubeLogger {
+        override fun log(event: InnerTubeLogEvent) {
+            val mediaPart = event.mediaId?.let { " [$it]" }.orEmpty()
+            val detailsPart = if (event.details.isNotEmpty()) " ${event.details}" else ""
+            val message = "${event.message}$mediaPart$detailsPart"
+            val tag = "InnerTubeX:${event.tag}"
+            when (event.level) {
+                InnerTubeLogLevel.DEBUG -> Timber.tag(tag).d(message)
+                InnerTubeLogLevel.INFO -> Timber.tag(tag).i(message)
+                InnerTubeLogLevel.WARN -> Timber.tag(tag).w(message)
+                InnerTubeLogLevel.ERROR -> Timber.tag(tag).e(message)
+            }
+        }
+    }
+
     @Volatile
     private var xHttpClient: HttpClient = buildInnerTubeXClient(null)
 
     @Volatile
-    private var xInnerTube: XInnerTube = XInnerTube(xHttpClient)
+    private var xInnerTube: XInnerTube = XInnerTube(xHttpClient, logger = xLogger)
 
     @Volatile
     private var xConfigStore: RemotePlayerConfigStore =
         RemotePlayerConfigStore(xHttpClient, PlayerConfigRepository.disabled())
 
     @Volatile
-    var cipherService: YouTubeCipherService = YouTubeCipherService(xHttpClient, xConfigStore)
+    var cipherService: YouTubeCipherService = YouTubeCipherService(xHttpClient, xConfigStore, xLogger)
         private set
 
     @Volatile
@@ -148,11 +169,21 @@ object YouTube {
     )
         private set
 
+    @Volatile
+    var streamExtractor: InnerTubeExtractor = InnerTubeExtractor(
+        configParser = ytConfigParser,
+        cipherService = cipherService,
+        innerTube = xInnerTube,
+        fallbackStrategy = ContentAwareFallbackStrategy(),
+        logger = xLogger,
+    )
+        private set
+
     private fun rebuildInnerTubeX(newProxy: Proxy?) {
         val oldInnerTube = xInnerTube
         val oldHttp = xHttpClient
         val newHttp = buildInnerTubeXClient(newProxy)
-        val newXInnerTube = XInnerTube(newHttp).apply {
+        val newXInnerTube = XInnerTube(newHttp, logger = xLogger).apply {
             locale = XYouTubeLocale(gl = innerTube.locale.gl, hl = innerTube.locale.hl)
             visitorData = innerTube.visitorData
             dataSyncId = innerTube.dataSyncId
@@ -160,18 +191,26 @@ object YouTube {
             useLoginForBrowse = innerTube.useLoginForBrowse
         }
         val newConfigStore = RemotePlayerConfigStore(newHttp, PlayerConfigRepository.disabled())
-        val newCipher = YouTubeCipherService(newHttp, newConfigStore)
+        val newCipher = YouTubeCipherService(newHttp, newConfigStore, xLogger)
         val newParser = YtConfigParserImpl(
             httpClient = newHttp,
             innerTube = newXInnerTube,
             remotePlayerConfigStore = newConfigStore,
             cipherService = newCipher,
         )
+        val newExtractor = InnerTubeExtractor(
+            configParser = newParser,
+            cipherService = newCipher,
+            innerTube = newXInnerTube,
+            fallbackStrategy = ContentAwareFallbackStrategy(),
+            logger = xLogger,
+        )
         xHttpClient = newHttp
         xInnerTube = newXInnerTube
         xConfigStore = newConfigStore
         cipherService = newCipher
         ytConfigParser = newParser
+        streamExtractor = newExtractor
         runCatching { oldInnerTube.close() }
         runCatching { oldHttp.close() }
     }

@@ -1646,6 +1646,8 @@ fun ProfileIconWithUpdateBadge(
         try {
             val latestVersion = withContext(Dispatchers.IO) { checkForUpdates() }
             showUpdateBadge = latestVersion?.let { isNewerVersion(it, currentVersion) } ?: false
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
         } catch (e: Exception) {
             Timber.tag("ProfileIcon").e("Error checking for updates: ${e.message}")
         }

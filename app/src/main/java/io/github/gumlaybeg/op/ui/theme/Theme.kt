@@ -23,6 +23,7 @@ import com.google.material.color.dynamiccolor.DynamicScheme
 import com.google.material.color.hct.Hct
 import com.google.material.color.scheme.SchemeTonalSpot
 import com.google.material.color.score.Score
+import ui.feice.mochi.material3.MochiMaterialTheme
 
 val DefaultThemeColor = Color(0xFF4285F4)
 
@@ -62,8 +63,13 @@ fun OpenTuneTheme(
         typography = MaterialTheme.typography,
         shapes = MaterialTheme.shapes,
         motionScheme = motionScheme,
-        content = content
-    )
+    ) {
+        MochiMaterialTheme(
+            dark = darkTheme,
+            useMochiControls = true,
+            content = content,
+        )
+    }
 }
 
 fun Bitmap.extractThemeColor(): Color {
