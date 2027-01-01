@@ -3,21 +3,30 @@ package io.github.gumlaybeg.op.utils
 import android.net.ConnectivityManager
 import androidx.media3.common.PlaybackException
 import io.github.gumlaybeg.op.constants.AudioQuality
+import io.github.gumlaybeg.op.innertube.NewPipeExtractor
 import io.github.gumlaybeg.op.innertube.YouTube
-import com.metrolist.innertubex.models.YouTubeClient
-import com.metrolist.innertubex.models.YouTubeClient.Companion.ANDROID_CREATOR
-import com.metrolist.innertubex.models.YouTubeClient.Companion.ANDROID_VR_NO_AUTH
-import com.metrolist.innertubex.models.YouTubeClient.Companion.IOS
-import com.metrolist.innertubex.models.YouTubeClient.Companion.MWEB
-import com.metrolist.innertubex.models.YouTubeClient.Companion.TVHTML5_SIMPLY_EMBEDDED_PLAYER
-import com.metrolist.innertubex.models.YouTubeClient.Companion.WEB
-import com.metrolist.innertubex.models.YouTubeClient.Companion.WEB_REMIX
-import com.metrolist.innertubex.models.response.PlayerResponse
+import io.github.gumlaybeg.op.innertube.models.YouTubeClient
+import io.github.gumlaybeg.op.innertube.models.YouTubeClient.Companion.ANDROID_CREATOR
+import io.github.gumlaybeg.op.innertube.models.YouTubeClient.Companion.ANDROID_VR_NO_AUTH
+import io.github.gumlaybeg.op.innertube.models.YouTubeClient.Companion.IOS
+import io.github.gumlaybeg.op.innertube.models.YouTubeClient.Companion.MWEB
+import io.github.gumlaybeg.op.innertube.models.YouTubeClient.Companion.TVHTML5_SIMPLY_EMBEDDED_PLAYER
+import io.github.gumlaybeg.op.innertube.models.YouTubeClient.Companion.WEB
+import io.github.gumlaybeg.op.innertube.models.YouTubeClient.Companion.WEB_REMIX
+import io.github.gumlaybeg.op.innertube.models.response.PlayerResponse
+import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
 import timber.log.Timber
+import com.metrolist.innertubex.models.response.PlayerResponse.StreamingData.Format as XFormat
 
 object YTPlayerUtils {
     private const val logTag = "YTPlayerUtils"
+
+    private val bridgeJson = Json {
+        ignoreUnknownKeys = true
+        encodeDefaults = true
+        isLenient = true
+    }
 
     private val httpClient = OkHttpClient.Builder()
         .proxy(YouTube.proxy)
@@ -92,15 +101,14 @@ object YTPlayerUtils {
                     connectivityManager,
                 ) ?: continue
 
-                val resolvedFormat = resolveFormatOrNull(rawFormat, videoId) ?: continue
-                val url = resolvedFormat.url ?: continue
+                val resolvedUrl = resolveStreamUrlOrNull(rawFormat, videoId) ?: continue
                 val expiresIn = streamPlayerResponse.streamingData?.expiresInSeconds ?: continue
 
-                format = resolvedFormat
-                streamUrl = url
+                format = rawFormat.copy(url = resolvedUrl)
+                streamUrl = resolvedUrl
                 streamExpiresInSeconds = expiresIn
 
-                if (clientIndex == STREAM_FALLBACK_CLIENTS.size - 1 || validateStatus(url)) {
+                if (clientIndex == STREAM_FALLBACK_CLIENTS.size - 1 || validateStatus(resolvedUrl)) {
                     break
                 }
             } else {
@@ -171,22 +179,49 @@ object YTPlayerUtils {
         return false
     }
 
-    private suspend fun getSignatureTimestampOrNull(videoId: String): Int? =
-        runCatching {
+    private suspend fun getSignatureTimestampOrNull(videoId: String): Int? {
+        val fromInnerTubeX = runCatching {
             YouTube.ytConfigParser.fetchConfig(videoId, false).signatureTimestamp
         }.onFailure {
-            Timber.tag(logTag).e(it, "Failed to get signature timestamp via InnerTubeX")
+            Timber.tag(logTag).w(it, "InnerTubeX signature timestamp failed, falling back to NewPipeExtractor")
+        }.getOrNull()
+
+        if (fromInnerTubeX != null) return fromInnerTubeX
+
+        return NewPipeExtractor.getSignatureTimestamp(videoId)
+            .onFailure {
+                Timber.tag(logTag).e(it, "NewPipeExtractor signature timestamp fallback also failed")
+                reportException(it)
+            }
+            .getOrNull()
+    }
+
+    private suspend fun resolveStreamUrlOrNull(
+        format: PlayerResponse.StreamingData.Format,
+        videoId: String,
+    ): String? {
+        // Primary: InnerTubeX cipher service
+        val fromInnerTubeX = runCatching {
+            val encoded = bridgeJson.encodeToString(
+                PlayerResponse.StreamingData.Format.serializer(),
+                format,
+            )
+            val xFormat = bridgeJson.decodeFromString(XFormat.serializer(), encoded)
+            YouTube.cipherService.processFormats(videoId, listOf(xFormat)).firstOrNull()?.url
+        }.onFailure {
+            Timber.tag(logTag).w(it, "InnerTubeX cipher resolution failed, falling back to NewPipeExtractor")
+        }.getOrNull()
+
+        if (!fromInnerTubeX.isNullOrBlank()) return fromInnerTubeX
+
+        // Fallback: NewPipeExtractor
+        val fromNewPipe = runCatching {
+            NewPipeExtractor.getStreamUrl(format, videoId)
+        }.onFailure {
+            Timber.tag(logTag).e(it, "NewPipeExtractor stream URL fallback failed")
             reportException(it)
         }.getOrNull()
 
-    private suspend fun resolveFormatOrNull(
-        format: PlayerResponse.StreamingData.Format,
-        videoId: String,
-    ): PlayerResponse.StreamingData.Format? =
-        runCatching {
-            YouTube.cipherService.processFormats(videoId, listOf(format)).firstOrNull()
-        }.onFailure {
-            Timber.tag(logTag).e(it, "Failed to resolve stream URL via InnerTubeX cipher")
-            reportException(it)
-        }.getOrNull()
+        return fromNewPipe ?: format.url
+    }
 }

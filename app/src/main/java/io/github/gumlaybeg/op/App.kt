@@ -31,6 +31,7 @@ import io.github.gumlaybeg.op.constants.UseLoginForBrowse
 import io.github.gumlaybeg.op.constants.VisitorDataKey
 import io.github.gumlaybeg.op.extensions.toEnum
 import io.github.gumlaybeg.op.extensions.toInetSocketAddress
+import io.github.gumlaybeg.op.utils.CrashHandler
 import io.github.gumlaybeg.op.utils.dataStore
 import io.github.gumlaybeg.op.utils.get
 import io.github.gumlaybeg.op.utils.reportException
@@ -52,6 +53,10 @@ class App : Application(), ImageLoaderFactory {
     @OptIn(DelicateCoroutinesApi::class)
     override fun onCreate() {
         super.onCreate()
+        if (CrashHandler.isCrashProcess(this)) {
+            return
+        }
+        CrashHandler.install(this)
         instance = this;
         Timber.plant(Timber.DebugTree())
 

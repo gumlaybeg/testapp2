@@ -1,49 +1,15 @@
+/**
+ * vivimusic Project (C) 2026
+ * Licensed under GPL-3.0 | See git history for contributors
+ */
 package io.github.gumlaybeg.op.innertube.models
 
-import com.metrolist.innertubex.models.AccountInfo as XAccountInfo
-import com.metrolist.innertubex.models.BrowseEndpoint as XBrowseEndpoint
-import com.metrolist.innertubex.models.WatchEndpoint as XWatchEndpoint
-import com.metrolist.innertubex.models.YouTubeClient as XYouTubeClient
-import com.metrolist.innertubex.models.YouTubeLocale as XYouTubeLocale
-import com.metrolist.innertubex.models.response.PlayerResponse as XPlayerResponse
-
-typealias YouTubeClient = XYouTubeClient
-typealias YouTubeLocale = XYouTubeLocale
-typealias PlayerResponse = XPlayerResponse
-typealias AccountInfo = XAccountInfo
-
-data class WatchEndpoint(
-    val videoId: String? = null,
-    val playlistId: String? = null,
-    val playlistSetVideoId: String? = null,
-    val index: Int? = null,
-    val params: String? = null,
-) {
-    fun toInnerTubeX(): XWatchEndpoint = XWatchEndpoint(
-        videoId = videoId.orEmpty(),
-        playlistId = playlistId,
-        index = index,
-        params = params,
-    )
-}
-
-data class BrowseEndpoint(
-    val browseId: String,
-    val params: String? = null,
-) {
-    val isArtistEndpoint: Boolean
-        get() = browseId.startsWith("UC")
-
-    fun toInnerTubeX(): XBrowseEndpoint = XBrowseEndpoint(
-        browseId = browseId,
-        params = params,
-    )
-}
+import io.github.gumlaybeg.op.innertube.models.WatchEndpoint.WatchEndpointMusicSupportedConfigs.WatchEndpointMusicConfig.Companion.MUSIC_VIDEO_TYPE_ATV
 
 sealed class YTItem {
     abstract val id: String
     abstract val title: String
-    abstract val thumbnail: String
+    abstract val thumbnail: String?
     abstract val explicit: Boolean
     abstract val shareLink: String
 }
@@ -64,11 +30,21 @@ data class SongItem(
     val artists: List<Artist>,
     val album: Album? = null,
     val duration: Int? = null,
-    val setVideoId: String? = null,
+    val musicVideoType: String? = null,
+    val chartPosition: Int? = null,
+    val chartChange: String? = null,
     override val thumbnail: String,
     override val explicit: Boolean = false,
     val endpoint: WatchEndpoint? = null,
+    val setVideoId: String? = null,
+    val libraryAddToken: String? = null,
+    val libraryRemoveToken: String? = null,
+    val historyRemoveToken: String? = null,
+    val viewCountText: String? = null
 ) : YTItem() {
+    val isVideoSong: Boolean
+        get() = musicVideoType != null && musicVideoType != MUSIC_VIDEO_TYPE_ATV
+
     override val shareLink: String
         get() = "https://music.youtube.com/watch?v=$id"
 }
@@ -82,6 +58,7 @@ data class AlbumItem(
     val year: Int? = null,
     override val thumbnail: String,
     override val explicit: Boolean = false,
+    val description: String? = null,
 ) : YTItem() {
     override val shareLink: String
         get() = "https://music.youtube.com/playlist?list=$playlistId"
@@ -90,13 +67,15 @@ data class AlbumItem(
 data class PlaylistItem(
     override val id: String,
     override val title: String,
-    var author: Artist?,
+    val author: Artist?,
     val songCountText: String?,
-    override val thumbnail: String,
+    override val thumbnail: String?,
     val playEndpoint: WatchEndpoint?,
     val shuffleEndpoint: WatchEndpoint?,
     val radioEndpoint: WatchEndpoint?,
     val isEditable: Boolean = false,
+    val description: String? = null,
+    val authorThumbnail: String? = null,
 ) : YTItem() {
     override val explicit: Boolean
         get() = false
@@ -107,10 +86,12 @@ data class PlaylistItem(
 data class ArtistItem(
     override val id: String,
     override val title: String,
-    override val thumbnail: String,
+    override val thumbnail: String?,
     val channelId: String? = null,
+    val playEndpoint: WatchEndpoint? = null,
     val shuffleEndpoint: WatchEndpoint?,
     val radioEndpoint: WatchEndpoint?,
+    val subtext: String? = null
 ) : YTItem() {
     override val explicit: Boolean
         get() = false
@@ -118,10 +99,23 @@ data class ArtistItem(
         get() = "https://music.youtube.com/channel/$id"
 }
 
-data class SearchSuggestions(
-    val queries: List<String>,
-    val recommendedItems: List<YTItem>,
-)
+fun <T : YTItem> List<T>.filterExplicit(enabled: Boolean = true) =
+    if (enabled) {
+        filter { !it.explicit }
+    } else {
+        this
+    }
 
-fun <T : YTItem> List<T>.filterExplicit(enabled: Boolean = true): List<T> =
-    if (enabled) filter { !it.explicit } else this
+fun <T : YTItem> List<T>.filterVideoSongs(disableVideos: Boolean = false) =
+    if (disableVideos) {
+        filterNot { it is SongItem && it.isVideoSong }
+    } else {
+        this
+    }
+
+fun <T : YTItem> List<T>.filterYoutubeShorts(enabled: Boolean = false) =
+    if (enabled) {
+        filterNot { it is PlaylistItem && it.id.startsWith("SS") }
+    } else {
+        this
+    }

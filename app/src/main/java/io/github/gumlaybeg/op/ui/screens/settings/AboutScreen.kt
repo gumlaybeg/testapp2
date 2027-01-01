@@ -27,6 +27,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -49,8 +51,10 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -63,6 +67,7 @@ import io.github.gumlaybeg.op.LocalPlayerAwareWindowInsets
 import io.github.gumlaybeg.op.R
 import io.github.gumlaybeg.op.ui.component.IconButton
 import io.github.gumlaybeg.op.ui.utils.backToMain
+import io.github.gumlaybeg.op.utils.CrashHandler
 
 @Composable
 fun shimmerEffect(): Brush {
@@ -371,6 +376,51 @@ fun AboutScreen(
                         modifier = Modifier.size(22.dp),
                         contentDescription = null,
                         painter = painterResource(R.drawable.resource_public)
+                    )
+                }
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+        val context = LocalContext.current
+        val crashLogCount = CrashHandler.getCrashLogs(context).size
+        Card(
+            onClick = { CrashHandler.openCrashHistory(context) },
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+                .testTag("about_crash_logs_button"),
+            shape = RoundedCornerShape(20.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceVariant,
+            ),
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.BugReport,
+                    contentDescription = stringResource(R.string.crash_logs_title),
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(24.dp),
+                )
+                Spacer(modifier = Modifier.width(16.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.crash_logs_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Text(
+                        text = if (crashLogCount > 0) {
+                            stringResource(R.string.crash_logs_count, crashLogCount)
+                        } else {
+                            stringResource(R.string.crash_logs_subtitle)
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
                     )
                 }
             }

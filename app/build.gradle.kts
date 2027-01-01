@@ -140,6 +140,7 @@ dependencies {
     ksp(libs.hilt.compiler)
 
     implementation(libs.innertubex)
+    implementation(libs.newpipeextractor)
     implementation(projects.kugou)
     implementation(projects.lrclib)
     implementation(projects.kizzy)

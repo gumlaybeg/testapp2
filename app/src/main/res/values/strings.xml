@@ -572,4 +572,26 @@
     <string name="clear">Clear</string>
     <string name="playing_from">"Playing from: "</string>
     <string name="SmallButtonsShape">Small Buttons Shape</string>
+
+    <!-- Crash logs -->
+    <string name="crash_screen_title">App Crashed</string>
+    <string name="crash_screen_subtitle">An unexpected error occurred and the crash log has been saved. You can copy, share, or save it below.</string>
+    <string name="crash_logs_title">Crash Logs</string>
+    <string name="crash_logs_subtitle">View, share, or clear saved crash logs</string>
+    <string name="crash_logs_count">%1$d saved log(s)</string>
+    <string name="crash_logs_empty">No crash logs recorded</string>
+    <string name="crash_copy">Copy</string>
+    <string name="crash_share">Share</string>
+    <string name="crash_save">Save</string>
+    <string name="crash_restart_app">Restart App</string>
+    <string name="crash_clear_logs">Clear logs</string>
+    <string name="crash_back">Back</string>
+    <string name="crash_log_copied">Crash log copied</string>
+    <string name="crash_log_saved">Crash log saved</string>
+    <string name="crash_log_save_failed">Failed to save crash log</string>
+    <string name="crash_logs_cleared">Crash logs cleared</string>
+    <!-- Artist screen -->
+    <string name="artist_see_all">See all</string>
+    <string name="artist_read_more">Read more</string>
+    <string name="artist_show_less">Show less</string>
 </resources>
