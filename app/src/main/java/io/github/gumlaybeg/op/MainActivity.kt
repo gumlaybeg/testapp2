@@ -694,7 +694,9 @@ class MainActivity : ComponentActivity() {
                     }
                     val baseBg = if (pureBlack) Color.Black else MaterialTheme.colorScheme.surfaceContainer
                     val insetBg = if (playerBottomSheetState.progress > 0f) Color.Transparent else baseBg
-                    val navBackdrop = rememberMochiBackdrop()
+                    val navBackdrop = rememberMochiBackdrop(
+                        background = if (pureBlack) Color.Black else MaterialTheme.colorScheme.surface,
+                    )
 
                     CompositionLocalProvider(
                         LocalDatabase provides database,
@@ -1297,7 +1299,6 @@ class MainActivity : ComponentActivity() {
                                 .fillMaxSize()
                                 .nestedScroll(searchBarScrollBehavior.nestedScrollConnection)
                                 .background(MaterialTheme.colorScheme.surface)
-                                .mochiBackdropSource(navBackdrop)
                         ) {
                             var transitionDirection =
                                 AnimatedContentTransitionScope.SlideDirection.Left
@@ -1323,6 +1324,11 @@ class MainActivity : ComponentActivity() {
                                 }
                             }
 
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .mochiBackdropSource(navBackdrop)
+                            ) {
                             NavHost(
                                 navController = navController,
                                 startDestination = when (tabOpenedFromShortcut ?: defaultOpenTab) {
@@ -1404,6 +1410,7 @@ class MainActivity : ComponentActivity() {
                                     topAppBarScrollBehavior,
                                     latestVersionName
                                 )
+                            }
                             }
 
                         }

@@ -157,7 +157,7 @@ class App : Application(), ImageLoaderFactory {
         val highResInterceptor = Interceptor { chain ->
             val request = chain.request
             val data = request.data
-            if (data is String) {
+            if (data is String && (data.contains("googleusercontent.com") || data.contains("ggpht.com"))) {
                 val upgraded = data.upgradeThumbnailUrl(1200)
                 if (upgraded != data) {
                     return@Interceptor chain.proceed(
